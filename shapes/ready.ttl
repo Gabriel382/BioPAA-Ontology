@@ -1,0 +1,518 @@
+@prefix bp: <https://example.org/biopaa/ontology#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+bp:ActivityShape a sh:NodeShape ;
+    sh:property bp:Activity_correspondsToStepPS ;
+    sh:targetClass bp:RunActivity .
+
+bp:ApprovalShape a sh:NodeShape ;
+    sh:property bp:Approval_approvalStatusPS,
+        bp:Approval_approvesVersionPS,
+        bp:Approval_rationalePS,
+        bp:Approval_wasAssociatedWithPS ;
+    sh:targetClass bp:ApprovalDecision .
+
+bp:AssessmentShape a sh:NodeShape ;
+    sh:property bp:Assessment_hasAssessmentKindPS,
+        bp:Assessment_hasEvidencePS,
+        bp:Assessment_inContextPS,
+        bp:Assessment_objectPS,
+        bp:Assessment_subjectPS ;
+    sh:targetClass bp:QualifiedAssessment .
+
+bp:BindingShape a sh:NodeShape ;
+    sh:property bp:Binding_bindsTypePS,
+        bp:Binding_hasRoleTypePS ;
+    sh:targetClass bp:MaterialBinding .
+
+bp:CandidateShape a sh:NodeShape ;
+    sh:property bp:Candidate_candidateAssertionPS,
+        bp:Candidate_confidencePS,
+        bp:Candidate_wasGeneratedByPS ;
+    sh:targetClass bp:ExtractionCandidate .
+
+bp:ClaimShape a sh:NodeShape ;
+    sh:property bp:Claim_hasEvidencePS,
+        bp:Claim_hasOriginPS ;
+    sh:targetClass bp:ScientificAssertion .
+
+bp:DependencyShape a sh:NodeShape ;
+    sh:property bp:Dependency_consumerPS,
+        bp:Dependency_producerPS,
+        bp:Dependency_viaVariablePS ;
+    sh:targetClass bp:ExperimentalDependency .
+
+bp:DilutionShape a sh:NodeShape ;
+    sh:property bp:Dilution_hasBasisPS,
+        bp:Dilution_ratioDenominatorPS,
+        bp:Dilution_ratioNumeratorPS ;
+    sh:sparql [ sh:message "Ratio numerator and denominator must be positive. Stock-to-final numerator cannot exceed denominator." ;
+            sh:select """PREFIX bp: <https://example.org/biopaa/ontology#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+SELECT $this WHERE { $this bp:ratioNumerator ?a ; bp:ratioDenominator ?b ; bp:hasBasis ?basis . FILTER(?a <= 0 || ?b <= 0 || (?basis = bp:StockToFinal && ?a > ?b)) }""" ] ;
+    sh:targetClass bp:DilutionSpecification .
+
+bp:EstimateShape a sh:NodeShape ;
+    sh:property bp:Estimate_aboutPS,
+        bp:Estimate_usesAssumptionPS ;
+    sh:targetClass bp:ResourceTimeEstimate .
+
+bp:FindingShape a sh:NodeShape ;
+    sh:property bp:Finding_affectsPS,
+        bp:Finding_hasFindingKindPS,
+        bp:Finding_hasReviewStatusPS,
+        bp:Finding_severityPS ;
+    sh:targetClass bp:ValidationFinding .
+
+bp:OutcomeShape a sh:NodeShape ;
+    sh:property bp:Outcome_evaluatesCandidatePS,
+        bp:Outcome_outcomeStatusPS ;
+    sh:targetClass bp:RepairOutcome .
+
+bp:ParameterShape a sh:NodeShape ;
+    sh:property bp:Parameter_hasQuantityKindPS,
+        bp:Parameter_hasValuePS ;
+    sh:targetClass bp:ParameterBinding .
+
+bp:PassageShape a sh:NodeShape ;
+    sh:property bp:Passage_exactQuotePS,
+        bp:Passage_partOfVersionPS,
+        bp:Passage_sourceOffsetEndPS,
+        bp:Passage_sourceOffsetStartPS ;
+    sh:sparql [ sh:message "End offset must be greater than start offset." ;
+            sh:select """PREFIX bp: <https://example.org/biopaa/ontology#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+SELECT $this WHERE { $this bp:sourceOffsetStart ?a ; bp:sourceOffsetEnd ?b . FILTER(?b <= ?a) }""" ] ;
+    sh:targetClass bp:SourcePassage .
+
+bp:PatchShape a sh:NodeShape ;
+    sh:property bp:Patch_baseDigestPS,
+        bp:Patch_patchTextPS ;
+    sh:targetClass bp:PatchArtifact .
+
+bp:PlanShape a sh:NodeShape ;
+    sh:property bp:Plan_hasObjectivePS,
+        bp:Plan_hasStepPS,
+        bp:Plan_versionIdentifierPS ;
+    sh:targetClass bp:PlanVersion .
+
+bp:PreservationShape a sh:NodeShape ;
+    sh:property bp:Preservation_protectsPS ;
+    sh:targetClass bp:PreservationRequirement .
+
+bp:QuantityShape a sh:NodeShape ;
+    sh:property bp:Quantity_numericValuePS,
+        bp:Quantity_unitPS ;
+    sh:targetClass qudt:QuantityValue .
+
+bp:ReadyParameterShape a sh:NodeShape ;
+    sh:sparql [ sh:message "Parameter requires numeric value or explicit dilution before expert review." ;
+            sh:select """PREFIX bp: <https://example.org/biopaa/ontology#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+SELECT $this WHERE { FILTER NOT EXISTS { $this bp:hasValue ?v } FILTER NOT EXISTS { $this bp:hasDilution ?d } }""" ] ;
+    sh:targetClass bp:ParameterBinding .
+
+bp:ReadyUnresolvedShape a sh:NodeShape ;
+    sh:sparql [ sh:message "Unresolved fields must be adjudicated before expert review." ;
+            sh:select """PREFIX bp: <https://example.org/biopaa/ontology#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+SELECT $this WHERE { $this bp:hasStatus ?s . FILTER(?s != bp:NotApplicable) }""" ] ;
+    sh:targetClass bp:UnresolvedField .
+
+bp:RecommendationShape a sh:NodeShape ;
+    sh:property bp:Recommendation_appliesInPS,
+        bp:Recommendation_recommendsPS,
+        bp:Recommendation_supportedByPS ;
+    sh:sparql [ sh:message "Claim must link to an exact source passage." ;
+            sh:select """PREFIX bp: <https://example.org/biopaa/ontology#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+SELECT $this WHERE { $this bp:supportedBy ?claim . FILTER NOT EXISTS { ?claim prov:wasDerivedFrom ?passage . ?passage a bp:SourcePassage . } }""" ] ;
+    sh:targetClass bp:ExperimentalRecommendation .
+
+bp:ReferenceShape a sh:NodeShape ;
+    sh:property bp:Reference_externalIRIPS ;
+    sh:targetClass bp:CanonicalTypeRef .
+
+bp:RepairShape a sh:NodeShape ;
+    sh:property bp:Repair_hasJustificationPS,
+        bp:Repair_hasPatchPS,
+        bp:Repair_hasScopePS,
+        bp:Repair_targetsVersionPS ;
+    sh:sparql [ sh:message "Repair must target a scope containing elements of the base plan (V1 step/plan/parameter/binding scope)." ;
+            sh:select """PREFIX bp: <https://example.org/biopaa/ontology#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+SELECT $this WHERE { $this bp:targetsVersion ?plan ; bp:hasScope/bp:allowsEditOf ?element . FILTER(?element != ?plan) FILTER NOT EXISTS { ?plan bp:hasStep/(bp:hasParameter|bp:hasBinding)? ?element . } }""" ] ;
+    sh:targetClass bp:RepairCandidate .
+
+bp:RequirementShape a sh:NodeShape ;
+    sh:property bp:Requirement_appliesToPS,
+        bp:Requirement_hasConditionPS,
+        bp:Requirement_hasModalityPS ;
+    sh:targetClass bp:Requirement .
+
+bp:RunShape a sh:NodeShape ;
+    sh:property bp:Run_implementsVersionPS ;
+    sh:targetClass bp:RunRecord .
+
+bp:ScopeShape a sh:NodeShape ;
+    sh:property bp:Scope_allowsEditOfPS ;
+    sh:targetClass bp:RepairScope .
+
+bp:StepShape a sh:NodeShape ;
+    sh:property bp:Step_describesActionTypePS ;
+    sh:sparql [ sh:message "Direct precedence must not contain a cycle; use explicit bounded control flow for loops." ;
+            sh:select """PREFIX bp: <https://example.org/biopaa/ontology#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+SELECT $this WHERE { $this bp:directlyPrecedes+ $this . }""" ] ;
+    sh:targetClass bp:StepSpec .
+
+bp:StepStatusShape a sh:NodeShape ;
+    sh:property bp:StepStatus_aboutStepPS,
+        bp:StepStatus_hasExecutionStatusPS ;
+    sh:targetClass bp:StepExecutionStatus .
+
+bp:TransferShape a sh:NodeShape ;
+    sh:property bp:Transfer_describesStepPS,
+        bp:Transfer_destinationContainerPS,
+        bp:Transfer_sourceContainerPS ;
+    sh:targetClass bp:TransferSpec .
+
+bp:TransitionShape a sh:NodeShape ;
+    sh:property bp:Transition_expectsStatePS,
+        bp:Transition_requiresStatePS ;
+    sh:targetClass bp:StateTransition .
+
+bp:UnresolvedShape a sh:NodeShape ;
+    sh:property bp:Unresolved_aboutPS,
+        bp:Unresolved_hasStatusPS ;
+    sh:targetClass bp:UnresolvedField .
+
+bp:Activity_correspondsToStepPS sh:class bp:StepSpec ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path pplan:correspondsToStep .
+
+bp:Approval_approvalStatusPS sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:approvalStatus .
+
+bp:Approval_approvesVersionPS sh:class bp:PlanVersion ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:approvesVersion .
+
+bp:Approval_rationalePS sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:rationale .
+
+bp:Approval_wasAssociatedWithPS sh:class prov:Agent ;
+    sh:minCount 1 ;
+    sh:path prov:wasAssociatedWith .
+
+bp:Assessment_hasAssessmentKindPS sh:in ( bp:Compatible bp:Incompatible bp:Substitution ) ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:hasAssessmentKind .
+
+bp:Assessment_hasEvidencePS sh:class bp:ScientificAssertion ;
+    sh:minCount 1 ;
+    sh:path bp:hasEvidence .
+
+bp:Assessment_inContextPS sh:class bp:ExperimentalContext ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:inContext .
+
+bp:Assessment_objectPS sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:path bp:object .
+
+bp:Assessment_subjectPS sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:path bp:subject .
+
+bp:Binding_bindsTypePS sh:class bp:CanonicalTypeRef ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:bindsType .
+
+bp:Binding_hasRoleTypePS sh:class bp:RoleType ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:hasRoleType .
+
+bp:Candidate_candidateAssertionPS sh:class bp:ScientificAssertion ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:candidateAssertion .
+
+bp:Candidate_confidencePS sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:maxInclusive 1 ;
+    sh:minInclusive 0 ;
+    sh:path bp:confidence .
+
+bp:Candidate_wasGeneratedByPS sh:class bp:ExtractionActivity ;
+    sh:minCount 1 ;
+    sh:path prov:wasGeneratedBy .
+
+bp:Claim_hasEvidencePS sh:class bp:EvidenceRecord ;
+    sh:minCount 1 ;
+    sh:path bp:hasEvidence .
+
+bp:Claim_hasOriginPS sh:in ( bp:Extracted bp:Inferred bp:Curated ) ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:hasOrigin .
+
+bp:Dependency_consumerPS sh:class bp:StepSpec ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:consumer .
+
+bp:Dependency_producerPS sh:class bp:StepSpec ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:producer .
+
+bp:Dependency_viaVariablePS sh:class bp:Variable ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:viaVariable .
+
+bp:Dilution_hasBasisPS sh:in ( bp:StockToFinal bp:StockToDiluent ) ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:hasBasis .
+
+bp:Dilution_ratioDenominatorPS sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:minInclusive 0 ;
+    sh:path bp:ratioDenominator .
+
+bp:Dilution_ratioNumeratorPS sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:minInclusive 0 ;
+    sh:path bp:ratioNumerator .
+
+bp:Estimate_aboutPS sh:class bp:PlanVersion ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:about .
+
+bp:Estimate_usesAssumptionPS sh:class bp:EstimateAssumption ;
+    sh:minCount 1 ;
+    sh:path bp:usesAssumption .
+
+bp:Finding_affectsPS sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:path bp:affects .
+
+bp:Finding_hasFindingKindPS sh:class bp:FindingKind ;
+    sh:minCount 1 ;
+    sh:path bp:hasFindingKind .
+
+bp:Finding_hasReviewStatusPS sh:class bp:ReviewStatus ;
+    sh:minCount 1 ;
+    sh:path bp:hasReviewStatus .
+
+bp:Finding_severityPS sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:severity .
+
+bp:Outcome_evaluatesCandidatePS sh:class bp:RepairCandidate ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:evaluatesCandidate .
+
+bp:Outcome_outcomeStatusPS sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:outcomeStatus .
+
+bp:Parameter_hasQuantityKindPS sh:class qudt:QuantityKind ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:hasQuantityKind .
+
+bp:Parameter_hasValuePS sh:class qudt:QuantityValue ;
+    sh:maxCount 1 ;
+    sh:path bp:hasValue .
+
+bp:Passage_exactQuotePS sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:exactQuote .
+
+bp:Passage_partOfVersionPS sh:class bp:VersionedSourceDocument ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:partOfVersion .
+
+bp:Passage_sourceOffsetEndPS sh:datatype xsd:nonNegativeInteger ;
+    sh:minCount 1 ;
+    sh:path bp:sourceOffsetEnd .
+
+bp:Passage_sourceOffsetStartPS sh:datatype xsd:nonNegativeInteger ;
+    sh:minCount 1 ;
+    sh:path bp:sourceOffsetStart .
+
+bp:Patch_baseDigestPS sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:baseDigest .
+
+bp:Patch_patchTextPS sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:patchText .
+
+bp:Plan_hasObjectivePS sh:class bp:Objective ;
+    sh:minCount 1 ;
+    sh:path bp:hasObjective .
+
+bp:Plan_hasStepPS sh:class bp:StepSpec ;
+    sh:minCount 1 ;
+    sh:path bp:hasStep .
+
+bp:Plan_versionIdentifierPS sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:versionIdentifier .
+
+bp:Preservation_protectsPS sh:class bp:ProtectedCommitment ;
+    sh:minCount 1 ;
+    sh:path bp:protects .
+
+bp:Quantity_numericValuePS sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path qudt:numericValue .
+
+bp:Quantity_unitPS sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:path qudt:unit .
+
+bp:Recommendation_appliesInPS sh:class bp:ExperimentalContext ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:appliesIn .
+
+bp:Recommendation_recommendsPS sh:class bp:ParameterBinding ;
+    sh:minCount 1 ;
+    sh:path bp:recommends .
+
+bp:Recommendation_supportedByPS sh:class bp:ScientificAssertion ;
+    sh:minCount 1 ;
+    sh:path bp:supportedBy .
+
+bp:Reference_externalIRIPS sh:datatype xsd:anyURI ;
+    sh:maxCount 1 ;
+    sh:path bp:externalIRI .
+
+bp:Repair_hasJustificationPS sh:class bp:RepairJustification ;
+    sh:minCount 1 ;
+    sh:path bp:hasJustification .
+
+bp:Repair_hasPatchPS sh:class bp:PatchArtifact ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:hasPatch .
+
+bp:Repair_hasScopePS sh:class bp:RepairScope ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:hasScope .
+
+bp:Repair_targetsVersionPS sh:class bp:PlanVersion ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:targetsVersion .
+
+bp:Requirement_appliesToPS sh:class bp:PlanElement ;
+    sh:minCount 1 ;
+    sh:path bp:appliesTo .
+
+bp:Requirement_hasConditionPS sh:class bp:ConditionExpression ;
+    sh:minCount 1 ;
+    sh:path bp:hasCondition .
+
+bp:Requirement_hasModalityPS sh:in ( bp:Hard bp:Soft ) ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:hasModality .
+
+bp:Run_implementsVersionPS sh:class bp:PlanVersion ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:implementsVersion .
+
+bp:Scope_allowsEditOfPS sh:class bp:PlanElement ;
+    sh:minCount 1 ;
+    sh:path bp:allowsEditOf .
+
+bp:StepStatus_aboutStepPS sh:class bp:StepSpec ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:aboutStep .
+
+bp:StepStatus_hasExecutionStatusPS sh:in ( bp:Performed bp:Skipped bp:Modified bp:NotRecorded ) ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:hasExecutionStatus .
+
+bp:Step_describesActionTypePS sh:class bp:ActionTypeRef ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:describesActionType .
+
+bp:Transfer_describesStepPS sh:class bp:StepSpec ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:describesStep .
+
+bp:Transfer_destinationContainerPS sh:class bp:ContainerRef ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:destinationContainer .
+
+bp:Transfer_sourceContainerPS sh:class bp:ContainerRef ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:sourceContainer .
+
+bp:Transition_expectsStatePS sh:class bp:ExpectedState ;
+    sh:minCount 1 ;
+    sh:path bp:expectsState .
+
+bp:Transition_requiresStatePS sh:class bp:StateDescription ;
+    sh:minCount 1 ;
+    sh:path bp:requiresState .
+
+bp:Unresolved_aboutPS sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:path bp:about .
+
+bp:Unresolved_hasStatusPS sh:in ( bp:Missing bp:Ambiguous bp:NotApplicable bp:Unresolved ) ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path bp:hasStatus .
+

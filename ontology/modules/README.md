@@ -1,5 +1,3 @@
-# Modules
+# Module location
 
-Eight source OWL modules; import D5 rather than inventing a replacement.
-
-Status: reserved for implementation or migration; no results are claimed by this directory.
+The actual eight module pairs (`M01.owl`–`M08.owl` and corresponding `.ttl`) reside one directory above, alongside `biopaa-modular.owl` and `catalog-v001.xml`, to preserve the original D5 import catalog. The self-contained merged file is `../biopaa.owl`. See [module index](module-index.md).

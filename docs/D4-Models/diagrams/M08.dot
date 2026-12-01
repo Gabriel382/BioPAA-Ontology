@@ -1,0 +1,33 @@
+digraph G {
+graph [rankdir=LR, bgcolor="transparent", pad="0.13", nodesep="0.32", ranksep="0.76", splines=polyline, outputorder=edgesfirst];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin="0.15,0.11", penwidth=1.2];
+edge [fontname="DejaVu Sans", fontsize=10, color="#657586", fontcolor="#33465A", arrowsize=0.7, penwidth=1.05];
+plan [label="PlanVersion (M01)", fillcolor="#F0F1F4", color="#737B8B"];
+step [label="StepSpec (M01)", fillcolor="#F0F1F4", color="#737B8B"];
+run [label="RunRecord\nC066", fillcolor="#E1F2EE", color="#18766B"];
+activity [label="RunActivity", fillcolor="#E8EFF8", color="#47688D"];
+status [label="StepExecutionStatus", fillcolor="#E1F2EE", color="#18766B"];
+deviation [label="ExecutionDeviation\nC067", fillcolor="#E1F2EE", color="#18766B"];
+interval [label="time:Interval (actual)", fillcolor="#E8EFF8", color="#47688D"];
+obs [label="Observation / AssayResult\nC068", fillcolor="#E8EFF8", color="#47688D"];
+comparison [label="OutcomeComparison\nC069", fillcolor="#E1F2EE", color="#18766B"];
+context [label="ExperimentalContext (M05)", fillcolor="#F0F1F4", color="#737B8B"];
+estimate [label="ResourceTimeEstimate\nC070", fillcolor="#E1F2EE", color="#18766B"];
+value [label="qudt:QuantityValue (M03)", fillcolor="#F0F1F4", color="#737B8B"];
+assumption [label="EstimateAssumption", fillcolor="#E1F2EE", color="#18766B"];
+run -> plan [label="implementsVersion"];
+run -> activity [label="hasActivity"];
+activity -> step [label="p-plan:correspondsToStep", style=dashed];
+run -> status [label="hasStepStatus"];
+status -> step [label="aboutStep"];
+status -> deviation [label="recordsDeviation"];
+activity -> interval [label="hasActualInterval"];
+activity -> obs [label="prov:generated", style=dashed];
+obs -> value [label="hasMeasuredValue"];
+obs -> context [label="observedInContext"];
+comparison -> obs [label="comparesObservation"];
+comparison -> context [label="comparisonContext"];
+estimate -> plan [label="about"];
+estimate -> value [label="hasValue"];
+estimate -> assumption [label="usesAssumption"];
+}

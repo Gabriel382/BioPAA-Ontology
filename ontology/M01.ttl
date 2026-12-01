@@ -1,0 +1,102 @@
+@prefix bp: <https://example.org/biopaa/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+bp:Objective a owl:Class ;
+    rdfs:label "Objective"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Experimental objective. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M01> ;
+    bp:competencyQuestionID "CQ01" ;
+    bp:conceptID "C001" ;
+    bp:patternID "P01" ;
+    bp:requirementID "FR01" .
+
+bp:approvesVersion a owl:ObjectProperty ;
+    rdfs:label "approves Version"@en ;
+    rdfs:domain bp:ApprovalDecision ;
+    rdfs:range bp:PlanVersion .
+
+bp:describesActionType a owl:ObjectProperty ;
+    rdfs:label "describes Action Type"@en ;
+    rdfs:domain bp:StepSpec ;
+    rdfs:range bp:ActionTypeRef .
+
+bp:hasObjective a owl:ObjectProperty ;
+    rdfs:label "has Objective"@en .
+
+bp:hasStep a owl:ObjectProperty ;
+    rdfs:label "has Step"@en ;
+    rdfs:domain bp:PlanVersion ;
+    rdfs:range bp:StepSpec .
+
+bp:implementsVersion a owl:ObjectProperty ;
+    rdfs:label "implements Version"@en ;
+    rdfs:domain bp:RunRecord ;
+    rdfs:range bp:PlanVersion .
+
+bp:instantiatedAs a owl:ObjectProperty ;
+    rdfs:label "instantiated As"@en ;
+    rdfs:domain bp:ProtocolTemplate ;
+    rdfs:range bp:PlanVersion .
+
+bp:versionIdentifier a owl:DatatypeProperty ;
+    rdfs:label "version Identifier"@en ;
+    rdfs:range xsd:string .
+
+bp:ActionTypeRef a owl:Class ;
+    rdfs:label "Action Type Ref"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M01> .
+
+bp:ProtocolTemplate a owl:Class ;
+    rdfs:label "Protocol Template"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Protocol template. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M01> ;
+    rdfs:subClassOf prov:Entity,
+        bp:PlanElement ;
+    owl:disjointWith bp:PlanVersion ;
+    bp:competencyQuestionID "CQ01" ;
+    bp:conceptID "C002" ;
+    bp:patternID "P01" ;
+    bp:requirementID "FR01" .
+
+bp:PlanElement a owl:Class ;
+    rdfs:label "Plan Element"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M01> ;
+    owl:disjointWith bp:PhysicalItem,
+        bp:RunActivity .
+
+bp:StepSpec a owl:Class ;
+    rdfs:label "Step Spec"@en ;
+    rdfs:comment "A planned experimental operation in a plan version, distinct from an actual laboratory activity."@en,
+        "Local representation of D2 requirement(s): Experimental step specification. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M01> ;
+    rdfs:subClassOf prov:Entity,
+        bp:PlanElement ;
+    bp:competencyQuestionID "CQ01",
+        "CQ02" ;
+    bp:conceptID "C004" ;
+    bp:patternID "P01" ;
+    bp:requirementID "FR01" .
+
+bp:PlanVersion a owl:Class ;
+    rdfs:label "Plan Version"@en ;
+    rdfs:comment "An identifiable specification of a proposed experiment; not the execution of that experiment."@en,
+        "Local representation of D2 requirement(s): Versioned protocol plan. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M01> ;
+    rdfs:subClassOf prov:Entity,
+        bp:PlanElement ;
+    owl:disjointWith bp:StepSpec ;
+    bp:competencyQuestionID "CQ01",
+        "CQ19" ;
+    bp:conceptID "C003" ;
+    bp:patternID "P01" ;
+    bp:requirementID "FR01",
+        "FR10" .
+
+<https://example.org/biopaa/ontology/M01> a owl:Ontology ;
+    rdfs:label "BioPAA M01 — Experimental Knowledge"@en ;
+    owl:versionIRI <https://example.org/biopaa/ontology/0.1.0/M01> ;
+    owl:versionInfo "0.1.0 experimental" .
+

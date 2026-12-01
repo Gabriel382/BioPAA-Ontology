@@ -1,5 +1,3 @@
-# Imports
+# External ontology imports
 
-Pinned external ontology modules and license/provenance manifests.
-
-Status: reserved for implementation or migration; no results are claimed by this directory.
+D5 uses `../external-signatures.owl` and `.ttl` for declarations only; no full upstream axioms are included. `../../metadata/external_signatures.csv` lists referenced terms and review status. Pin, license-check and validate actual imports before a stable release.

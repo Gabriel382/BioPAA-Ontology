@@ -1,0 +1,106 @@
+[
+  {
+    "name": "01_review_sequence",
+    "kind": "documentary",
+    "description": "Four-step IHC overview; partial order, not a complete SOP.",
+    "triples": 130,
+    "draft_expected": true,
+    "ready_expected": false
+  },
+  {
+    "name": "02_review_quantity",
+    "kind": "documentary",
+    "description": "Three selected table entries; one reported quantity, no adjacency assertion.",
+    "triples": 138,
+    "draft_expected": true,
+    "ready_expected": false
+  },
+  {
+    "name": "03_vendor_context",
+    "kind": "documentary",
+    "description": "Contextual numeric recommendation plus separate control requirement.",
+    "triples": 127,
+    "draft_expected": true,
+    "ready_expected": false
+  },
+  {
+    "name": "04_synthetic_baseline",
+    "kind": "synthetic",
+    "description": "Structurally conforming mock graph, no scientific validity.",
+    "triples": 78,
+    "draft_expected": true,
+    "ready_expected": true
+  },
+  {
+    "name": "05_missing_unit",
+    "kind": "synthetic mutation",
+    "description": "Missing QUDT unit.",
+    "triples": 77,
+    "draft_expected": false,
+    "ready_expected": false
+  },
+  {
+    "name": "06_missing_value",
+    "kind": "synthetic mutation",
+    "description": "Missing value permitted in draft, blocked by ready.",
+    "triples": 77,
+    "draft_expected": true,
+    "ready_expected": false
+  },
+  {
+    "name": "07_cycle",
+    "kind": "synthetic mutation",
+    "description": "Direct precedence cycle.",
+    "triples": 79,
+    "draft_expected": false,
+    "ready_expected": false
+  },
+  {
+    "name": "08_missing_provenance",
+    "kind": "synthetic mutation",
+    "description": "Claim lacks exact source passage.",
+    "triples": 90,
+    "draft_expected": false,
+    "ready_expected": false
+  },
+  {
+    "name": "09_revised_plan",
+    "kind": "synthetic revision",
+    "description": "Explicit v2 snapshot after one tested value change.",
+    "triples": 79,
+    "draft_expected": true,
+    "ready_expected": true
+  },
+  {
+    "name": "10_repair_record",
+    "kind": "synthetic repair",
+    "description": "Base, candidate, scope, patch, impact, preservation and revision record.",
+    "triples": 186,
+    "draft_expected": true,
+    "ready_expected": true
+  },
+  {
+    "name": "11_wrong_scope",
+    "kind": "synthetic mutation",
+    "description": "Scope incorrectly points to revised plan rather than base.",
+    "triples": 186,
+    "draft_expected": false,
+    "ready_expected": false
+  },
+  {
+    "name": "12_simulated_execution",
+    "kind": "synthetic execution",
+    "description": "Two mock performed statuses, one skipped; no measured biological outcome.",
+    "triples": 105,
+    "draft_expected": true,
+    "ready_expected": true
+  },
+  {
+    "name": "13_corrected_unit",
+    "kind": "synthetic correction",
+    "description": "Restored missing unit from fixture ground truth; separate revision graph.",
+    "triples": 79,
+    "draft_expected": true,
+    "ready_expected": true
+  }
+]

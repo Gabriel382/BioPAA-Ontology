@@ -1,0 +1,181 @@
+@prefix bp: <https://example.org/biopaa/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+bp:consumer a owl:ObjectProperty ;
+    rdfs:label "consumer"@en ;
+    rdfs:domain bp:ExperimentalDependency ;
+    rdfs:range bp:StepSpec .
+
+bp:describes a owl:ObjectProperty ;
+    rdfs:label "describes"@en .
+
+bp:describesExpectedState a owl:ObjectProperty ;
+    rdfs:label "describes Expected State"@en ;
+    rdfs:domain bp:EffectExpression ;
+    rdfs:range bp:ExpectedState .
+
+bp:describesRequiredState a owl:ObjectProperty ;
+    rdfs:label "describes Required State"@en ;
+    rdfs:domain bp:PreconditionExpression ;
+    rdfs:range bp:StateDescription .
+
+bp:describesTransition a owl:ObjectProperty ;
+    rdfs:label "describes Transition"@en ;
+    rdfs:domain bp:StepSpec ;
+    rdfs:range bp:StateTransition .
+
+bp:directlyPrecedes a owl:AsymmetricProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "directly Precedes"@en ;
+    rdfs:domain bp:StepSpec ;
+    rdfs:range bp:StepSpec .
+
+bp:expectsState a owl:ObjectProperty ;
+    rdfs:label "expects State"@en ;
+    rdfs:domain bp:StateTransition ;
+    rdfs:range bp:ExpectedState .
+
+bp:hasEffect a owl:ObjectProperty ;
+    rdfs:label "has Effect"@en ;
+    rdfs:domain bp:StepSpec ;
+    rdfs:range bp:EffectExpression .
+
+bp:hasGuard a owl:ObjectProperty ;
+    rdfs:label "has Guard"@en ;
+    rdfs:domain bp:ControlFlow ;
+    rdfs:range bp:Guard .
+
+bp:hasInputVar a owl:ObjectProperty ;
+    rdfs:label "has Input Var"@en ;
+    rdfs:domain bp:StepSpec ;
+    rdfs:range bp:Variable .
+
+bp:hasOutputVar a owl:ObjectProperty ;
+    rdfs:label "has Output Var"@en ;
+    rdfs:domain bp:StepSpec ;
+    rdfs:range bp:Variable .
+
+bp:hasPrecondition a owl:ObjectProperty ;
+    rdfs:label "has Precondition"@en ;
+    rdfs:domain bp:StepSpec ;
+    rdfs:range bp:PreconditionExpression .
+
+bp:producer a owl:ObjectProperty ;
+    rdfs:label "producer"@en ;
+    rdfs:domain bp:ExperimentalDependency ;
+    rdfs:range bp:StepSpec .
+
+bp:requiresState a owl:ObjectProperty ;
+    rdfs:label "requires State"@en ;
+    rdfs:domain bp:StateTransition ;
+    rdfs:range bp:StateDescription .
+
+bp:sourceStep a owl:ObjectProperty ;
+    rdfs:label "source Step"@en ;
+    rdfs:domain bp:ControlFlow ;
+    rdfs:range bp:StepSpec .
+
+bp:targetStep a owl:ObjectProperty ;
+    rdfs:label "target Step"@en ;
+    rdfs:domain bp:ControlFlow ;
+    rdfs:range bp:StepSpec .
+
+bp:viaVariable a owl:ObjectProperty ;
+    rdfs:label "via Variable"@en ;
+    rdfs:domain bp:ExperimentalDependency ;
+    rdfs:range bp:Variable .
+
+bp:Guard a owl:Class ;
+    rdfs:label "Guard"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M04> ;
+    rdfs:subClassOf bp:ConditionExpression .
+
+bp:EffectExpression a owl:Class ;
+    rdfs:label "Effect Expression"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ExperimentalEffect. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M04> ;
+    rdfs:subClassOf bp:ConditionExpression ;
+    bp:competencyQuestionID "CQ08" ;
+    bp:conceptID "C022" ;
+    bp:patternID "P06" ;
+    bp:requirementID "FR04" .
+
+bp:ExpectedState a owl:Class ;
+    rdfs:label "Expected State"@en ;
+    rdfs:comment "Description of a state expected after a planned action, not an observed state."@en,
+        "Local representation of D2 requirement(s): ExpectedState. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M04> ;
+    rdfs:subClassOf bp:StateDescription ;
+    bp:competencyQuestionID "CQ08" ;
+    bp:conceptID "C019" ;
+    bp:patternID "P06" ;
+    bp:requirementID "FR04" .
+
+bp:PreconditionExpression a owl:Class ;
+    rdfs:label "Precondition Expression"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ExperimentalPrecondition. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M04> ;
+    rdfs:subClassOf bp:ConditionExpression ;
+    bp:competencyQuestionID "CQ08" ;
+    bp:conceptID "C021" ;
+    bp:patternID "P06" ;
+    bp:requirementID "FR04" .
+
+bp:ControlFlow a owl:Class ;
+    rdfs:label "Control Flow"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Ordering and branching. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M04> ;
+    bp:competencyQuestionID "CQ02",
+        "CQ09" ;
+    bp:conceptID "C017" ;
+    bp:patternID "P05" ;
+    bp:requirementID "FR01",
+        "FR04" .
+
+bp:ExperimentalDependency a owl:Class ;
+    rdfs:label "Experimental Dependency"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ExperimentalDependency. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M04> ;
+    bp:competencyQuestionID "CQ09",
+        "CQ16" ;
+    bp:conceptID "C023" ;
+    bp:patternID "P05" ;
+    bp:requirementID "FR04" .
+
+bp:StateDescription a owl:Class ;
+    rdfs:label "State Description"@en ;
+    rdfs:comment "Description of a material state in the context of a plan; not the physical material itself."@en,
+        "Local representation of D2 requirement(s): ExperimentalState. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M04> ;
+    owl:disjointWith bp:PhysicalItem ;
+    bp:competencyQuestionID "CQ08" ;
+    bp:conceptID "C018" ;
+    bp:patternID "P06" ;
+    bp:requirementID "FR04" .
+
+bp:StateTransition a owl:Class ;
+    rdfs:label "State Transition"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): StateTransition. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M04> ;
+    bp:competencyQuestionID "CQ08" ;
+    bp:conceptID "C020" ;
+    bp:patternID "P06" ;
+    bp:requirementID "FR04" .
+
+bp:Variable a owl:Class ;
+    rdfs:label "Variable"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Input/output binding. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M04> ;
+    bp:competencyQuestionID "CQ03",
+        "CQ08" ;
+    bp:conceptID "C024" ;
+    bp:patternID "P05" ;
+    bp:requirementID "FR04" .
+
+<https://example.org/biopaa/ontology/M04> a owl:Ontology ;
+    rdfs:label "BioPAA M04 — Experimental Workflow"@en ;
+    owl:versionIRI <https://example.org/biopaa/ontology/0.1.0/M04> ;
+    owl:versionInfo "0.1.0 experimental" .
+

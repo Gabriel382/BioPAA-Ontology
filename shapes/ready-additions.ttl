@@ -1,0 +1,19 @@
+@prefix bp: <https://example.org/biopaa/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+bp:ReadyParameterShape a sh:NodeShape ;
+    sh:sparql [ sh:message "Parameter requires numeric value or explicit dilution before expert review." ;
+            sh:select """PREFIX bp: <https://example.org/biopaa/ontology#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+SELECT $this WHERE { FILTER NOT EXISTS { $this bp:hasValue ?v } FILTER NOT EXISTS { $this bp:hasDilution ?d } }""" ] ;
+    sh:targetClass bp:ParameterBinding .
+
+bp:ReadyUnresolvedShape a sh:NodeShape ;
+    sh:sparql [ sh:message "Unresolved fields must be adjudicated before expert review." ;
+            sh:select """PREFIX bp: <https://example.org/biopaa/ontology#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+SELECT $this WHERE { $this bp:hasStatus ?s . FILTER(?s != bp:NotApplicable) }""" ] ;
+    sh:targetClass bp:UnresolvedField .
+

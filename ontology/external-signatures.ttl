@@ -1,0 +1,67 @@
+@prefix bp: <https://example.org/biopaa/ontology#> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+
+pplan:correspondsToStep a owl:ObjectProperty .
+
+qudt:QuantityKind a owl:Class .
+
+qudt:QuantityValue a owl:Class ;
+    bp:competencyQuestionID "CQ05" ;
+    bp:conceptID "C011" ;
+    bp:patternID "P03" ;
+    bp:requirementID "FR03" .
+
+qudt:Unit a owl:Class .
+
+qudt:numericValue a owl:DatatypeProperty .
+
+qudt:unit a owl:ObjectProperty .
+
+time:Duration a owl:Class ;
+    bp:competencyQuestionID "CQ05" ;
+    bp:conceptID "C013" ;
+    bp:patternID "P04" ;
+    bp:requirementID "FR03" .
+
+time:Interval a owl:Class .
+
+oa:Selector a owl:Class .
+
+prov:Activity a owl:Class .
+
+prov:Agent a owl:Class .
+
+prov:Entity a owl:Class .
+
+prov:generated a owl:ObjectProperty .
+
+prov:used a owl:ObjectProperty .
+
+prov:wasAssociatedWith a owl:ObjectProperty .
+
+prov:wasDerivedFrom a owl:ObjectProperty .
+
+prov:wasGeneratedBy a owl:ObjectProperty .
+
+prov:wasRevisionOf a owl:ObjectProperty .
+
+sh:ValidationResult a owl:Class .
+
+bp:competencyQuestionID a owl:AnnotationProperty .
+
+bp:conceptID a owl:AnnotationProperty .
+
+bp:patternID a owl:AnnotationProperty .
+
+bp:requirementID a owl:AnnotationProperty .
+
+<https://example.org/biopaa/ontology/external-signatures> a owl:Ontology ;
+    rdfs:comment "Declaration-only external signatures for offline editing. Not imported upstream axioms; no equivalence or alignment claims." .
+

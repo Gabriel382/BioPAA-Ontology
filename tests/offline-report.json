@@ -1,0 +1,147 @@
+{
+  "mode": "restricted offline SHACL-subset checker (not conformant SHACL engine)",
+  "structural_checks": "passed",
+  "owl_dl_reasoner": "not executed",
+  "cases": [
+    {
+      "name": "valid_ready",
+      "profile": "ready",
+      "expected_conforms": true,
+      "actual_conforms": true,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "name": "missing_quantity_unit",
+      "profile": "draft",
+      "expected_conforms": false,
+      "actual_conforms": false,
+      "passed": true,
+      "findings": [
+        "<https://example.org/biopaa/test/q> <http://qudt.org/schema/qudt/unit>: http://www.w3.org/ns/shacl#minCount"
+      ]
+    },
+    {
+      "name": "missing_goal",
+      "profile": "draft",
+      "expected_conforms": false,
+      "actual_conforms": false,
+      "passed": true,
+      "findings": [
+        "<https://example.org/biopaa/test/plan> <https://example.org/biopaa/ontology#hasObjective>: http://www.w3.org/ns/shacl#minCount"
+      ]
+    },
+    {
+      "name": "wrong_unit_node",
+      "profile": "draft",
+      "expected_conforms": false,
+      "actual_conforms": false,
+      "passed": true,
+      "findings": [
+        "<https://example.org/biopaa/test/q> <http://qudt.org/schema/qudt/unit>: nodeKind"
+      ]
+    },
+    {
+      "name": "cycle",
+      "profile": "draft",
+      "expected_conforms": false,
+      "actual_conforms": false,
+      "passed": true,
+      "findings": [
+        "<https://example.org/biopaa/test/step2>: Direct precedence must not contain a cycle; use explicit bounded control flow for loops.",
+        "<https://example.org/biopaa/test/step1>: Direct precedence must not contain a cycle; use explicit bounded control flow for loops."
+      ]
+    },
+    {
+      "name": "missing_value_draft",
+      "profile": "draft",
+      "expected_conforms": true,
+      "actual_conforms": true,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "name": "missing_value_ready",
+      "profile": "ready",
+      "expected_conforms": false,
+      "actual_conforms": false,
+      "passed": true,
+      "findings": [
+        "<https://example.org/biopaa/test/param>: Parameter requires numeric value or explicit dilution before expert review."
+      ]
+    },
+    {
+      "name": "unlinked_claim",
+      "profile": "draft",
+      "expected_conforms": false,
+      "actual_conforms": false,
+      "passed": true,
+      "findings": [
+        "<https://example.org/biopaa/test/rec>: Claim must link to an exact source passage."
+      ]
+    },
+    {
+      "name": "bad_offset",
+      "profile": "draft",
+      "expected_conforms": false,
+      "actual_conforms": false,
+      "passed": true,
+      "findings": [
+        "<https://example.org/biopaa/test/passage>: End offset must be greater than start offset."
+      ]
+    },
+    {
+      "name": "bad_modality",
+      "profile": "draft",
+      "expected_conforms": false,
+      "actual_conforms": false,
+      "passed": true,
+      "findings": [
+        "<https://example.org/biopaa/test/req> <https://example.org/biopaa/ontology#hasModality>: in"
+      ]
+    },
+    {
+      "name": "wrong_scope",
+      "profile": "draft",
+      "expected_conforms": false,
+      "actual_conforms": false,
+      "passed": true,
+      "findings": [
+        "<https://example.org/biopaa/test/repair>: Repair must target a scope containing elements of the base plan (V1 step/plan/parameter/binding scope)."
+      ]
+    },
+    {
+      "name": "missing_base",
+      "profile": "draft",
+      "expected_conforms": false,
+      "actual_conforms": false,
+      "passed": true,
+      "findings": [
+        "<https://example.org/biopaa/test/repair> <https://example.org/biopaa/ontology#targetsVersion>: http://www.w3.org/ns/shacl#minCount"
+      ]
+    },
+    {
+      "name": "missing_role",
+      "profile": "draft",
+      "expected_conforms": false,
+      "actual_conforms": false,
+      "passed": true,
+      "findings": [
+        "<https://example.org/biopaa/test/binding> <https://example.org/biopaa/ontology#hasRoleType>: http://www.w3.org/ns/shacl#minCount"
+      ]
+    }
+  ],
+  "cq_smoke_test_rows": {
+    "CQ01": 2,
+    "CQ02": 1,
+    "CQ03": 1,
+    "CQ05": 1,
+    "CQ09": 1,
+    "CQ10": 1,
+    "CQ13": 1,
+    "CQ16": 1,
+    "CQ17": 1
+  },
+  "passed": 13,
+  "total": 13
+}

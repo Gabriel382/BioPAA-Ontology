@@ -1,0 +1,2 @@
+antigen retrieval (AR), addition of primary antibody, application of a secondary antibody that binds the primary antibody
+addition of a detection reagent

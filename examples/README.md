@@ -1,5 +1,3 @@
 # Examples
 
-Small non-sensitive ontology fixtures, not the production KG.
-
-Status: reserved for implementation or migration; no results are claimed by this directory.
+[D6 IHC examples](ihc/README.md) contains the original self-contained set of 13 independent documentary/synthetic fixtures, expected outcomes, evidence sources, scripts and report.

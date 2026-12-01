@@ -1,0 +1,106 @@
+@prefix bp: <https://example.org/biopaa/ontology#> .
+@prefix qk: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/biopaa/d6/T01/dep> a bp:ExperimentalDependency ;
+    bp:consumer <https://example.org/biopaa/d6/T01/step2> ;
+    bp:producer <https://example.org/biopaa/d6/T01/step1> ;
+    bp:viaVariable <https://example.org/biopaa/d6/T01/variable> .
+
+<https://example.org/biopaa/d6/T01/dep2> a bp:ExperimentalDependency ;
+    bp:consumer <https://example.org/biopaa/d6/T01/step3> ;
+    bp:producer <https://example.org/biopaa/d6/T01/step2> ;
+    bp:viaVariable <https://example.org/biopaa/d6/T01/variable2> .
+
+<https://example.org/biopaa/d6/T01/plan> a bp:PlanVersion ;
+    rdfs:label "T01 illustrative fragment" ;
+    bp:hasObjective <https://example.org/biopaa/d6/T01/objective> ;
+    bp:hasRequirement <https://example.org/biopaa/d6/T01/req> ;
+    bp:hasStep <https://example.org/biopaa/d6/T01/step1>,
+        <https://example.org/biopaa/d6/T01/step2>,
+        <https://example.org/biopaa/d6/T01/step3> ;
+    bp:versionIdentifier "v1"^^xsd:string .
+
+<https://example.org/biopaa/d6/T01/unresolved> a bp:UnresolvedField ;
+    rdfs:label "Mock parameter missing" ;
+    bp:about <https://example.org/biopaa/d6/T01/mock_param> ;
+    bp:hasStatus bp:Missing .
+
+qk:Dimensionless a qudt:QuantityKind .
+
+<https://example.org/biopaa/d6/T01/action1> a bp:ActionTypeRef ;
+    rdfs:label "Mock sample preparation" .
+
+<https://example.org/biopaa/d6/T01/action2> a bp:ActionTypeRef ;
+    rdfs:label "Mock antibody stage" .
+
+<https://example.org/biopaa/d6/T01/action3> a bp:ActionTypeRef ;
+    rdfs:label "Mock observation" .
+
+<https://example.org/biopaa/d6/T01/expr> a bp:ConditionExpression ;
+    bp:expressionText "Preserve observation step and its action type."^^xsd:string .
+
+<https://example.org/biopaa/d6/T01/mock/role> a bp:RoleType ;
+    rdfs:label "Mock primary role" .
+
+<https://example.org/biopaa/d6/T01/mock/type> a bp:ReagentTypeRef ;
+    rdfs:label "Fictional reagent X" .
+
+<https://example.org/biopaa/d6/T01/objective> a bp:Objective ;
+    rdfs:label "SYNTHETIC IHC-themed graph regression, not a lab protocol" .
+
+<https://example.org/biopaa/d6/T01/req> a bp:Requirement ;
+    rdfs:label "Synthetic preserve final observation stage" ;
+    bp:appliesTo <https://example.org/biopaa/d6/T01/step3> ;
+    bp:hasCondition <https://example.org/biopaa/d6/T01/expr> ;
+    bp:hasModality bp:Hard .
+
+<https://example.org/biopaa/d6/T01/state0> a bp:StateDescription ;
+    rdfs:label "Mock initial state" .
+
+<https://example.org/biopaa/d6/T01/state1> a bp:ExpectedState ;
+    rdfs:label "Mock expected state" .
+
+<https://example.org/biopaa/d6/T01/transition> a bp:StateTransition ;
+    bp:expectsState <https://example.org/biopaa/d6/T01/state1> ;
+    bp:requiresState <https://example.org/biopaa/d6/T01/state0> .
+
+<https://example.org/biopaa/d6/T01/mock/binding> a bp:MaterialBinding ;
+    rdfs:label "Fictional reagent X binding" ;
+    bp:bindsType <https://example.org/biopaa/d6/T01/mock/type> ;
+    bp:hasRoleType <https://example.org/biopaa/d6/T01/mock/role> .
+
+<https://example.org/biopaa/d6/T01/mock_param> a bp:ParameterBinding ;
+    rdfs:label "Synthetic dimensionless test value" ;
+    bp:forBinding <https://example.org/biopaa/d6/T01/mock/binding> ;
+    bp:hasQuantityKind qk:Dimensionless .
+
+<https://example.org/biopaa/d6/T01/step1> a bp:StepSpec ;
+    rdfs:label "Mock sample preparation" ;
+    bp:describesActionType <https://example.org/biopaa/d6/T01/action1> ;
+    bp:describesTransition <https://example.org/biopaa/d6/T01/transition> ;
+    bp:directlyPrecedes <https://example.org/biopaa/d6/T01/step2> ;
+    bp:hasOutputVar <https://example.org/biopaa/d6/T01/variable> .
+
+<https://example.org/biopaa/d6/T01/variable> a bp:Variable ;
+    rdfs:label "Mock prepared sample" .
+
+<https://example.org/biopaa/d6/T01/variable2> a bp:Variable ;
+    rdfs:label "Mock stained sample" .
+
+<https://example.org/biopaa/d6/T01/step2> a bp:StepSpec ;
+    rdfs:label "Mock antibody stage" ;
+    bp:describesActionType <https://example.org/biopaa/d6/T01/action2> ;
+    bp:directlyPrecedes <https://example.org/biopaa/d6/T01/step3> ;
+    bp:hasBinding <https://example.org/biopaa/d6/T01/mock/binding> ;
+    bp:hasInputVar <https://example.org/biopaa/d6/T01/variable> ;
+    bp:hasOutputVar <https://example.org/biopaa/d6/T01/variable2> ;
+    bp:hasParameter <https://example.org/biopaa/d6/T01/mock_param> .
+
+<https://example.org/biopaa/d6/T01/step3> a bp:StepSpec ;
+    rdfs:label "Mock observation" ;
+    bp:describesActionType <https://example.org/biopaa/d6/T01/action3> ;
+    bp:hasInputVar <https://example.org/biopaa/d6/T01/variable2> .
+

@@ -1,0 +1,67 @@
+[
+  {
+    "name": "valid_ready",
+    "profile": "ready",
+    "expected_conforms": true
+  },
+  {
+    "name": "missing_quantity_unit",
+    "profile": "draft",
+    "expected_conforms": false
+  },
+  {
+    "name": "missing_goal",
+    "profile": "draft",
+    "expected_conforms": false
+  },
+  {
+    "name": "wrong_unit_node",
+    "profile": "draft",
+    "expected_conforms": false
+  },
+  {
+    "name": "cycle",
+    "profile": "draft",
+    "expected_conforms": false
+  },
+  {
+    "name": "missing_value_draft",
+    "profile": "draft",
+    "expected_conforms": true
+  },
+  {
+    "name": "missing_value_ready",
+    "profile": "ready",
+    "expected_conforms": false
+  },
+  {
+    "name": "unlinked_claim",
+    "profile": "draft",
+    "expected_conforms": false
+  },
+  {
+    "name": "bad_offset",
+    "profile": "draft",
+    "expected_conforms": false
+  },
+  {
+    "name": "bad_modality",
+    "profile": "draft",
+    "expected_conforms": false
+  },
+  {
+    "name": "wrong_scope",
+    "profile": "draft",
+    "expected_conforms": false
+  },
+  {
+    "name": "missing_base",
+    "profile": "draft",
+    "expected_conforms": false
+  },
+  {
+    "name": "missing_role",
+    "profile": "draft",
+    "expected_conforms": false
+  }
+]

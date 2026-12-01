@@ -1,0 +1,320 @@
+@prefix bp: <https://example.org/biopaa/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+bp:Accepted a owl:NamedIndividual,
+        bp:ReviewStatus ;
+    rdfs:label "Accepted" .
+
+bp:CriticalOmission a owl:NamedIndividual,
+        bp:FindingKind ;
+    rdfs:label "CriticalOmission" .
+
+bp:EvidenceFinding a owl:NamedIndividual,
+        bp:FindingKind ;
+    rdfs:label "EvidenceFinding" .
+
+bp:NeedsReview a owl:NamedIndividual,
+        bp:ReviewStatus ;
+    rdfs:label "NeedsReview" .
+
+bp:ParameterFinding a owl:NamedIndividual,
+        bp:FindingKind ;
+    rdfs:label "ParameterFinding" .
+
+bp:Pending a owl:NamedIndividual,
+        bp:ReviewStatus ;
+    rdfs:label "Pending" .
+
+bp:Rejected a owl:NamedIndividual,
+        bp:ReviewStatus ;
+    rdfs:label "Rejected" .
+
+bp:ResourceFinding a owl:NamedIndividual,
+        bp:FindingKind ;
+    rdfs:label "ResourceFinding" .
+
+bp:ScientificReview a owl:NamedIndividual,
+        bp:FindingKind ;
+    rdfs:label "ScientificReview" .
+
+bp:SequenceFinding a owl:NamedIndividual,
+        bp:FindingKind ;
+    rdfs:label "SequenceFinding" .
+
+bp:StateFinding a owl:NamedIndividual,
+        bp:FindingKind ;
+    rdfs:label "StateFinding" .
+
+bp:affects a owl:ObjectProperty ;
+    rdfs:label "affects"@en .
+
+bp:allowsEditOf a owl:ObjectProperty ;
+    rdfs:label "allows Edit Of"@en .
+
+bp:appliesCandidate a owl:ObjectProperty ;
+    rdfs:label "applies Candidate"@en ;
+    rdfs:domain bp:ProtocolRepair ;
+    rdfs:range bp:RepairCandidate .
+
+bp:approvalStatus a owl:DatatypeProperty ;
+    rdfs:label "approval Status"@en ;
+    rdfs:range xsd:string .
+
+bp:baseDigest a owl:DatatypeProperty ;
+    rdfs:label "base Digest"@en ;
+    rdfs:range xsd:string .
+
+bp:candidateRevision a owl:ObjectProperty ;
+    rdfs:label "candidate Revision"@en ;
+    rdfs:domain bp:RepairOutcome ;
+    rdfs:range bp:PlanVersion .
+
+bp:checks a owl:ObjectProperty ;
+    rdfs:label "checks"@en .
+
+bp:considersOutcome a owl:ObjectProperty ;
+    rdfs:label "considers Outcome"@en ;
+    rdfs:domain bp:ApprovalDecision ;
+    rdfs:range bp:RepairOutcome .
+
+bp:evaluatesCandidate a owl:ObjectProperty ;
+    rdfs:label "evaluates Candidate"@en ;
+    rdfs:domain bp:RepairOutcome ;
+    rdfs:range bp:RepairCandidate .
+
+bp:hasFinding a owl:ObjectProperty ;
+    rdfs:label "has Finding"@en ;
+    rdfs:domain bp:RepairOutcome ;
+    rdfs:range bp:ValidationFinding .
+
+bp:hasFindingKind a owl:ObjectProperty ;
+    rdfs:label "has Finding Kind"@en ;
+    rdfs:domain bp:ValidationFinding ;
+    rdfs:range bp:FindingKind .
+
+bp:hasImpact a owl:ObjectProperty ;
+    rdfs:label "has Impact"@en ;
+    rdfs:domain bp:RepairCandidate ;
+    rdfs:range bp:ImpactAssessment .
+
+bp:hasJustification a owl:ObjectProperty ;
+    rdfs:label "has Justification"@en ;
+    rdfs:domain bp:RepairCandidate ;
+    rdfs:range bp:RepairJustification .
+
+bp:hasOperation a owl:ObjectProperty ;
+    rdfs:label "has Operation"@en ;
+    rdfs:domain bp:PatchArtifact ;
+    rdfs:range bp:PatchOperation .
+
+bp:hasPatch a owl:ObjectProperty ;
+    rdfs:label "has Patch"@en ;
+    rdfs:domain bp:RepairCandidate ;
+    rdfs:range bp:PatchArtifact .
+
+bp:hasPreservationRequirement a owl:ObjectProperty ;
+    rdfs:label "has Preservation Requirement"@en ;
+    rdfs:domain bp:RepairCandidate ;
+    rdfs:range bp:PreservationRequirement .
+
+bp:hasProtectedElement a owl:ObjectProperty ;
+    rdfs:label "has Protected Element"@en .
+
+bp:hasReportResult a owl:ObjectProperty ;
+    rdfs:label "has Report Result"@en .
+
+bp:hasScope a owl:ObjectProperty ;
+    rdfs:label "has Scope"@en ;
+    rdfs:domain bp:RepairCandidate ;
+    rdfs:range bp:RepairScope .
+
+bp:operationKind a owl:DatatypeProperty ;
+    rdfs:label "operation Kind"@en ;
+    rdfs:range xsd:string .
+
+bp:outcomeStatus a owl:DatatypeProperty ;
+    rdfs:label "outcome Status"@en ;
+    rdfs:range xsd:string .
+
+bp:patchText a owl:DatatypeProperty ;
+    rdfs:label "patch Text"@en ;
+    rdfs:range xsd:string .
+
+bp:potentiallyAffects a owl:ObjectProperty ;
+    rdfs:label "potentially Affects"@en .
+
+bp:protects a owl:ObjectProperty ;
+    rdfs:label "protects"@en ;
+    rdfs:domain bp:PreservationRequirement ;
+    rdfs:range bp:ProtectedCommitment .
+
+bp:rationale a owl:DatatypeProperty ;
+    rdfs:label "rationale"@en ;
+    rdfs:range xsd:string .
+
+bp:severity a owl:DatatypeProperty ;
+    rdfs:label "severity"@en ;
+    rdfs:range xsd:string .
+
+bp:targetsFinding a owl:ObjectProperty ;
+    rdfs:label "targets Finding"@en ;
+    rdfs:domain bp:RepairCandidate ;
+    rdfs:range bp:ValidationFinding .
+
+bp:targetsVersion a owl:ObjectProperty ;
+    rdfs:label "targets Version"@en ;
+    rdfs:domain bp:RepairCandidate ;
+    rdfs:range bp:PlanVersion .
+
+bp:violates a owl:ObjectProperty ;
+    rdfs:label "violates"@en ;
+    rdfs:domain bp:ValidationFinding ;
+    rdfs:range bp:Requirement .
+
+bp:ApprovalDecision a owl:Class ;
+    rdfs:label "Approval Decision"@en ;
+    rdfs:comment "Accountable review decision concerning a specific plan version; separate from formal validation."@en,
+        "Local representation of D2 requirement(s): Protocol revision / approval. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> ;
+    rdfs:subClassOf prov:Activity ;
+    bp:competencyQuestionID "CQ18",
+        "CQ19" ;
+    bp:conceptID "C065" ;
+    bp:patternID "P15" ;
+    bp:requirementID "FR10" .
+
+bp:ImpactAssessment a owl:Class ;
+    rdfs:label "Impact Assessment"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ChangeImpact. See metadata/traceability.csv for scope."@en,
+        "Record of potential downstream effects; reachability does not itself establish a confirmed effect."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> ;
+    bp:competencyQuestionID "CQ09",
+        "CQ16" ;
+    bp:conceptID "C061" ;
+    bp:patternID "P14" ;
+    bp:requirementID "FR09" .
+
+bp:PatchOperation a owl:Class ;
+    rdfs:label "Patch Operation"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> .
+
+bp:ProtectedCommitment a owl:Class ;
+    rdfs:label "Protected Commitment"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> .
+
+bp:RepairJustification a owl:Class ;
+    rdfs:label "Repair Justification"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): RepairJustification. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> ;
+    bp:competencyQuestionID "CQ17",
+        "CQ19" ;
+    bp:conceptID "C063" ;
+    bp:patternID "P14" ;
+    bp:requirementID "FR09",
+        "FR10" .
+
+bp:RepairScope a owl:Class ;
+    rdfs:label "Repair Scope"@en ;
+    rdfs:comment "Explicit collection of plan elements whose modification is permitted in a repair proposal."@en,
+        "Local representation of D2 requirement(s): RepairScope. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> ;
+    bp:competencyQuestionID "CQ16",
+        "CQ18" ;
+    bp:conceptID "C060" ;
+    bp:patternID "P13" ;
+    bp:requirementID "FR09" .
+
+bp:PatchArtifact a owl:Class ;
+    rdfs:label "Patch Artifact"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): RepairOperation. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> ;
+    rdfs:subClassOf prov:Entity ;
+    bp:competencyQuestionID "CQ17",
+        "CQ18" ;
+    bp:conceptID "C059" ;
+    bp:patternID "P13" ;
+    bp:requirementID "FR09" .
+
+bp:PreservationRequirement a owl:Class ;
+    rdfs:label "Preservation Requirement"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): PreservationRequirement. See metadata/traceability.csv for scope."@en,
+        "Requirement to preserve explicitly identified commitments across a revision."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> ;
+    bp:competencyQuestionID "CQ18" ;
+    bp:conceptID "C062" ;
+    bp:patternID "P14" ;
+    bp:requirementID "FR09" .
+
+bp:ProtocolRepair a owl:Class ;
+    rdfs:label "Protocol Repair"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ProtocolRepair. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> ;
+    rdfs:subClassOf prov:Activity ;
+    bp:competencyQuestionID "CQ16",
+        "CQ17" ;
+    bp:conceptID "C057" ;
+    bp:patternID "P13" ;
+    bp:requirementID "FR09" .
+
+bp:RepairOutcome a owl:Class ;
+    rdfs:label "Repair Outcome"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): RepairOutcome. See metadata/traceability.csv for scope."@en,
+        "Recorded evaluation of a candidate, not an automatic assertion of validity or approval."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> ;
+    bp:competencyQuestionID "CQ17",
+        "CQ18" ;
+    bp:conceptID "C064" ;
+    bp:patternID "P14" ;
+    bp:requirementID "FR09",
+        "FR10" .
+
+bp:ReviewStatus a owl:Class ;
+    rdfs:label "Review Status"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> .
+
+bp:ValidationFinding a owl:Class ;
+    rdfs:label "Validation Finding"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ExperimentalViolation; ParameterViolation; SequenceViolation; StateViolation; ResourceViolation; EvidenceViolation; CriticalOmission; ScientificReviewRequirement. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> ;
+    bp:competencyQuestionID "CQ02",
+        "CQ07",
+        "CQ08",
+        "CQ10",
+        "CQ14",
+        "CQ15",
+        "CQ19" ;
+    bp:conceptID "C049",
+        "C050",
+        "C051",
+        "C052",
+        "C053",
+        "C054",
+        "C055",
+        "C056" ;
+    bp:patternID "P12" ;
+    bp:requirementID "FR08",
+        "FR10" .
+
+bp:FindingKind a owl:Class ;
+    rdfs:label "Finding Kind"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> .
+
+bp:RepairCandidate a owl:Class ;
+    rdfs:label "Repair Candidate"@en ;
+    rdfs:comment "A proposed patch associated with a precise base plan version and editable scope; not an applied or approved repair."@en,
+        "Local representation of D2 requirement(s): RepairCandidate. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> ;
+    owl:disjointWith bp:ProtocolRepair ;
+    bp:competencyQuestionID "CQ17" ;
+    bp:conceptID "C058" ;
+    bp:patternID "P13" ;
+    bp:requirementID "FR09" .
+
+<https://example.org/biopaa/ontology/M07> a owl:Ontology ;
+    rdfs:label "BioPAA M07 — Revision & Validation"@en ;
+    owl:versionIRI <https://example.org/biopaa/ontology/0.1.0/M07> ;
+    owl:versionInfo "0.1.0 experimental" .
+

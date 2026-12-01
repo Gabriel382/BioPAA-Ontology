@@ -1,0 +1,4 @@
+PREFIX bp: <https://example.org/biopaa/ontology#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+SELECT ?candidate ?base ?patch ?justification WHERE { ?candidate a bp:RepairCandidate ; bp:targetsVersion ?base ; bp:hasPatch ?patch ; bp:hasJustification ?justification }

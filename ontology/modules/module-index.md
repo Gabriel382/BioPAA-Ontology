@@ -1,14 +1,12 @@
-# Module index — proposed in D1–D5
+# Eight ontology modules
 
-| ID | Name |
-|---|---|
-| M01 | Experimental Knowledge |
-| M02 | Biological Entities |
-| M03 | Time, Space & Quantities |
-| M04 | Experimental Workflow |
-| M05 | Constraints & Resources |
-| M06 | Evidence & Provenance |
-| M07 | Revision & Validation |
-| M08 | Execution & Evaluation |
-
-Import the actual D5 files before asserting any implemented class, axiom or shape. Preserve original IRIs and module paths until the review decisions are resolved.
+| Module | File | Scope |
+|---|---|---|
+| M01 | [OWL](../M01.owl) | Experimental knowledge |
+| M02 | [OWL](../M02.owl) | Biological entities |
+| M03 | [OWL](../M03.owl) | Time, space & quantities |
+| M04 | [OWL](../M04.owl) | Experimental workflow |
+| M05 | [OWL](../M05.owl) | Constraints & resources |
+| M06 | [OWL](../M06.owl) | Evidence & provenance |
+| M07 | [OWL](../M07.owl) | Revision & validation |
+| M08 | [OWL](../M08.owl) | Execution & evaluation |

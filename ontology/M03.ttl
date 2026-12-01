@@ -1,0 +1,139 @@
+@prefix bp: <https://example.org/biopaa/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+bp:PhysicalCondition a owl:Class ;
+    rdfs:label "Physical Condition"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Physical conditions. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M03> ;
+    bp:competencyQuestionID "CQ05",
+        "CQ07" ;
+    bp:conceptID "C015" ;
+    bp:patternID "P03" ;
+    bp:requirementID "FR03" .
+
+bp:StockToDiluent a owl:NamedIndividual,
+        bp:RatioBasis ;
+    rdfs:label "StockToDiluent" .
+
+bp:StockToFinal a owl:NamedIndividual,
+        bp:RatioBasis ;
+    rdfs:label "StockToFinal" .
+
+bp:describesStep a owl:ObjectProperty ;
+    rdfs:label "describes Step"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( bp:ParameterBinding bp:TransferSpec ) ] ;
+    rdfs:range bp:StepSpec .
+
+bp:destinationContainer a owl:ObjectProperty ;
+    rdfs:label "destination Container"@en ;
+    rdfs:domain bp:TransferSpec ;
+    rdfs:range bp:ContainerRef .
+
+bp:forBinding a owl:ObjectProperty ;
+    rdfs:label "for Binding"@en ;
+    rdfs:domain bp:ParameterBinding ;
+    rdfs:range bp:MaterialBinding .
+
+bp:hasBasis a owl:ObjectProperty ;
+    rdfs:label "has Basis"@en ;
+    rdfs:domain bp:DilutionSpecification ;
+    rdfs:range bp:RatioBasis .
+
+bp:hasCondition a owl:ObjectProperty ;
+    rdfs:label "has Condition"@en .
+
+bp:hasDilution a owl:ObjectProperty ;
+    rdfs:label "has Dilution"@en ;
+    rdfs:domain bp:ParameterBinding ;
+    rdfs:range bp:DilutionSpecification .
+
+bp:hasParameter a owl:ObjectProperty ;
+    rdfs:label "has Parameter"@en ;
+    rdfs:domain bp:StepSpec ;
+    rdfs:range bp:ParameterBinding .
+
+bp:hasQuantityKind a owl:ObjectProperty ;
+    rdfs:label "has Quantity Kind"@en ;
+    rdfs:domain bp:ParameterBinding ;
+    rdfs:range qudt:QuantityKind .
+
+bp:hasRequiredKind a owl:ObjectProperty ;
+    rdfs:label "has Required Kind"@en ;
+    rdfs:domain bp:ParameterBinding ;
+    rdfs:range qudt:QuantityKind .
+
+bp:hasValue a owl:ObjectProperty ;
+    rdfs:label "has Value"@en .
+
+bp:intendedDuration a owl:ObjectProperty ;
+    rdfs:label "intended Duration"@en ;
+    rdfs:domain bp:StepSpec ;
+    rdfs:range time:Duration .
+
+bp:ratioDenominator a owl:DatatypeProperty ;
+    rdfs:label "ratio Denominator"@en ;
+    rdfs:range xsd:decimal .
+
+bp:ratioNumerator a owl:DatatypeProperty ;
+    rdfs:label "ratio Numerator"@en ;
+    rdfs:range xsd:decimal .
+
+bp:sourceContainer a owl:ObjectProperty ;
+    rdfs:label "source Container"@en ;
+    rdfs:domain bp:TransferSpec ;
+    rdfs:range bp:ContainerRef .
+
+bp:targetVolume a owl:ObjectProperty ;
+    rdfs:label "target Volume"@en ;
+    rdfs:domain bp:DilutionSpecification ;
+    rdfs:range qudt:QuantityValue .
+
+bp:ContainerRef a owl:Class ;
+    rdfs:label "Container Ref"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Operational location. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M03> ;
+    bp:competencyQuestionID "CQ06" ;
+    bp:conceptID "C014" ;
+    bp:patternID "P04" ;
+    bp:requirementID "FR03" .
+
+bp:DilutionSpecification a owl:Class ;
+    rdfs:label "Dilution Specification"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Dilution and ratio semantics. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M03> ;
+    bp:competencyQuestionID "CQ05",
+        "CQ07" ;
+    bp:conceptID "C012" ;
+    bp:patternID "P03" ;
+    bp:requirementID "FR03" .
+
+bp:RatioBasis a owl:Class ;
+    rdfs:label "Ratio Basis"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M03> .
+
+bp:TransferSpec a owl:Class ;
+    rdfs:label "Transfer Spec"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M03> .
+
+bp:ParameterBinding a owl:Class ;
+    rdfs:label "Parameter Binding"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Parameter assignment. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M03> ;
+    rdfs:subClassOf bp:PlanElement ;
+    bp:competencyQuestionID "CQ05",
+        "CQ07" ;
+    bp:conceptID "C016" ;
+    bp:patternID "P03" ;
+    bp:requirementID "FR03" .
+
+<https://example.org/biopaa/ontology/M03> a owl:Ontology ;
+    rdfs:label "BioPAA M03 — Time, Space & Quantities"@en ;
+    owl:versionIRI <https://example.org/biopaa/ontology/0.1.0/M03> ;
+    owl:versionInfo "0.1.0 experimental" .
+

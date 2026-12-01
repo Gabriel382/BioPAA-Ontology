@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:bp="https://example.org/biopaa/ontology#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#ProtocolTemplate">
+    <rdfs:subClassOf rdf:resource="https://example.org/biopaa/ontology#PlanElement"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Protocol Template</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M01"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): Protocol template. See metadata/traceability.csv for scope.</rdfs:comment>
+    <owl:disjointWith rdf:resource="https://example.org/biopaa/ontology#PlanVersion"/>
+    <bp:requirementID>FR01</bp:requirementID>
+    <bp:competencyQuestionID>CQ01</bp:competencyQuestionID>
+    <bp:patternID>P01</bp:patternID>
+    <bp:conceptID>C002</bp:conceptID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#PlanElement">
+    <owl:disjointWith rdf:resource="https://example.org/biopaa/ontology#RunActivity"/>
+    <owl:disjointWith rdf:resource="https://example.org/biopaa/ontology#PhysicalItem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Plan Element</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M01"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#PlanVersion">
+    <rdfs:subClassOf rdf:resource="https://example.org/biopaa/ontology#PlanElement"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Plan Version</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M01"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): Versioned protocol plan. See metadata/traceability.csv for scope.</rdfs:comment>
+    <rdfs:comment xml:lang="en">An identifiable specification of a proposed experiment; not the execution of that experiment.</rdfs:comment>
+    <owl:disjointWith rdf:resource="https://example.org/biopaa/ontology#StepSpec"/>
+    <bp:requirementID>FR10</bp:requirementID>
+    <bp:requirementID>FR01</bp:requirementID>
+    <bp:patternID>P01</bp:patternID>
+    <bp:conceptID>C003</bp:conceptID>
+    <bp:competencyQuestionID>CQ01</bp:competencyQuestionID>
+    <bp:competencyQuestionID>CQ19</bp:competencyQuestionID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#instantiatedAs">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">instantiated As</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#ProtocolTemplate"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#PlanVersion"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#StepSpec">
+    <rdfs:subClassOf rdf:resource="https://example.org/biopaa/ontology#PlanElement"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Step Spec</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M01"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): Experimental step specification. See metadata/traceability.csv for scope.</rdfs:comment>
+    <rdfs:comment xml:lang="en">A planned experimental operation in a plan version, distinct from an actual laboratory activity.</rdfs:comment>
+    <bp:requirementID>FR01</bp:requirementID>
+    <bp:patternID>P01</bp:patternID>
+    <bp:conceptID>C004</bp:conceptID>
+    <bp:competencyQuestionID>CQ01</bp:competencyQuestionID>
+    <bp:competencyQuestionID>CQ02</bp:competencyQuestionID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#versionIdentifier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">version Identifier</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#approvesVersion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">approves Version</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#ApprovalDecision"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#PlanVersion"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#describesActionType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">describes Action Type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#StepSpec"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#ActionTypeRef"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#implementsVersion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">implements Version</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#RunRecord"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#PlanVersion"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasObjective">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Objective</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology/M01">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:label xml:lang="en">BioPAA M01 — Experimental Knowledge</rdfs:label>
+    <owl:versionIRI rdf:resource="https://example.org/biopaa/ontology/0.1.0/M01"/>
+    <owl:versionInfo>0.1.0 experimental</owl:versionInfo>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasStep">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Step</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#PlanVersion"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#StepSpec"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#Objective">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Objective</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M01"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): Experimental objective. See metadata/traceability.csv for scope.</rdfs:comment>
+    <bp:requirementID>FR01</bp:requirementID>
+    <bp:conceptID>C001</bp:conceptID>
+    <bp:competencyQuestionID>CQ01</bp:competencyQuestionID>
+    <bp:patternID>P01</bp:patternID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#ActionTypeRef">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Action Type Ref</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M01"/>
+  </rdf:Description>
+</rdf:RDF>

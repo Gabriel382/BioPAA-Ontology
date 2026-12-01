@@ -1,0 +1,93 @@
+@prefix bp: <https://example.org/biopaa/ontology#> .
+@prefix ex: <https://example.org/biopaa/test/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:dep a bp:ExperimentalDependency ;
+    bp:consumer ex:step2 ;
+    bp:producer ex:step1 ;
+    bp:viaVariable ex:var .
+
+ex:passage a bp:SourcePassage ;
+    bp:exactQuote "Synthetic statement."^^xsd:string ;
+    bp:partOfVersion ex:doc ;
+    bp:sourceOffsetEnd "20"^^xsd:nonNegativeInteger ;
+    bp:sourceOffsetStart "0"^^xsd:nonNegativeInteger .
+
+ex:rec a bp:ExperimentalRecommendation ;
+    bp:appliesIn ex:context ;
+    bp:recommends ex:param ;
+    bp:supportedBy ex:claim .
+
+ex:repair a bp:RepairCandidate ;
+    bp:hasJustification ex:why ;
+    bp:hasPatch ex:patch ;
+    bp:hasScope ex:scope ;
+    bp:targetsVersion ex:plan .
+
+ex:req a bp:Requirement ;
+    bp:appliesTo ex:step1 ;
+    bp:hasCondition ex:expr ;
+    bp:hasModality bp:Hard .
+
+ex:claim a bp:ScientificAssertion ;
+    bp:hasEvidence ex:evidence ;
+    bp:hasOrigin bp:Extracted .
+
+ex:context a bp:ExperimentalContext .
+
+ex:doc a bp:VersionedSourceDocument .
+
+ex:evidence a bp:EvidenceRecord .
+
+ex:expr a bp:ConditionExpression .
+
+ex:goal a bp:Objective .
+
+ex:kind a qudt:QuantityKind .
+
+ex:mat a bp:BiologicalTypeRef .
+
+ex:patch a bp:PatchArtifact ;
+    bp:baseDigest "synthetic-placeholder"^^xsd:string ;
+    bp:patchText "Synthetic patch placeholder; not executable."^^xsd:string .
+
+ex:plan a bp:PlanVersion ;
+    bp:hasObjective ex:goal ;
+    bp:hasStep ex:step1,
+        ex:step2 ;
+    bp:versionIdentifier "v1"^^xsd:string .
+
+ex:q a qudt:QuantityValue ;
+    qudt:numericValue 1.0 ;
+    qudt:unit ex:syntheticUnit .
+
+ex:role a bp:RoleType .
+
+ex:scope a bp:RepairScope ;
+    bp:allowsEditOf ex:param .
+
+ex:var a bp:Variable .
+
+ex:why a bp:RepairJustification .
+
+ex:act a bp:ActionTypeRef .
+
+ex:binding a bp:MaterialBinding ;
+    bp:bindsType ex:mat ;
+    bp:hasRoleType ex:role .
+
+ex:param a bp:ParameterBinding ;
+    bp:forBinding ex:binding ;
+    bp:hasQuantityKind ex:kind ;
+    bp:hasValue ex:q .
+
+ex:step1 a bp:StepSpec ;
+    bp:describesActionType ex:act ;
+    bp:directlyPrecedes ex:step2 ;
+    bp:hasBinding ex:binding ;
+    bp:hasParameter ex:param .
+
+ex:step2 a bp:StepSpec ;
+    bp:describesActionType ex:act .
+

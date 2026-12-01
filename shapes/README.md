@@ -1,5 +1,3 @@
-# Shapes
+# Validation profiles
 
-SHACL draft and ready profiles.
-
-Status: reserved for implementation or migration; no results are claimed by this directory.
+`draft.ttl` checks candidate structure, `ready-additions.ttl` adds gates and `ready.ttl` combines them. These checks do not certify scientific validity. See [D5 implementation](../docs/D5-Implementation.md).

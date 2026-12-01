@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:bp="https://example.org/biopaa/ontology#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#Modified">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/biopaa/ontology#ExecutionStatusKind"/>
+    <rdfs:label>Modified</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#OutcomeComparison">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Outcome Comparison</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M08"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): Comparable outcomes and reproducibility. See metadata/traceability.csv for scope.</rdfs:comment>
+    <bp:requirementID>FR12</bp:requirementID>
+    <bp:competencyQuestionID>CQ21</bp:competencyQuestionID>
+    <bp:conceptID>C069</bp:conceptID>
+    <bp:patternID>P16</bp:patternID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#comparesObservation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">compares Observation</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#OutcomeComparison"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#Observation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasStepStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Step Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#RunRecord"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#StepExecutionStatus"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#ExecutionDeviation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Execution Deviation</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M08"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): Execution deviation. See metadata/traceability.csv for scope.</rdfs:comment>
+    <bp:conceptID>C067</bp:conceptID>
+    <bp:competencyQuestionID>CQ20</bp:competencyQuestionID>
+    <bp:requirementID>FR11</bp:requirementID>
+    <bp:patternID>P15</bp:patternID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#aboutStep">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">about Step</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#StepExecutionStatus"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#StepSpec"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#ResourceTimeEstimate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Resource Time Estimate</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M08"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): Resource/time estimate. See metadata/traceability.csv for scope.</rdfs:comment>
+    <bp:requirementID>FR12</bp:requirementID>
+    <bp:conceptID>C070</bp:conceptID>
+    <bp:competencyQuestionID>CQ22</bp:competencyQuestionID>
+    <bp:patternID>P16</bp:patternID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#RunRecord">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Run Record</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M08"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): Execution record and planned correspondence. See metadata/traceability.csv for scope.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Record of execution against a specific version of a plan.</rdfs:comment>
+    <bp:competencyQuestionID>CQ20</bp:competencyQuestionID>
+    <bp:conceptID>C066</bp:conceptID>
+    <bp:requirementID>FR11</bp:requirementID>
+    <bp:patternID>P15</bp:patternID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#observedInContext">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">observed In Context</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#Observation"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#ExperimentalContext"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasActivity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Activity</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#RunRecord"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#RunActivity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#usesAssumption">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">uses Assumption</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#ResourceTimeEstimate"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#EstimateAssumption"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology/M08">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:label xml:lang="en">BioPAA M08 — Execution &amp; Evaluation</rdfs:label>
+    <owl:versionIRI rdf:resource="https://example.org/biopaa/ontology/0.1.0/M08"/>
+    <owl:versionInfo>0.1.0 experimental</owl:versionInfo>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasMeasuredValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Measured Value</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#Observation"/>
+    <rdfs:range rdf:resource="http://qudt.org/schema/qudt/QuantityValue"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasActualInterval">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Actual Interval</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#RunActivity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#Interval"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#Observation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Observation</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M08"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): Observation / assay result. See metadata/traceability.csv for scope.</rdfs:comment>
+    <bp:competencyQuestionID>CQ20</bp:competencyQuestionID>
+    <bp:competencyQuestionID>CQ21</bp:competencyQuestionID>
+    <bp:patternID>P16</bp:patternID>
+    <bp:requirementID>FR11</bp:requirementID>
+    <bp:requirementID>FR12</bp:requirementID>
+    <bp:conceptID>C068</bp:conceptID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#RunActivity">
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Activity"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Run Activity</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M08"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#ExecutionStatusKind">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Execution Status Kind</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M08"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#recordsDeviation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">records Deviation</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#StepExecutionStatus"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#ExecutionDeviation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#EstimateAssumption">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Estimate Assumption</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M08"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#comparisonContext">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">comparison Context</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#OutcomeComparison"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#ExperimentalContext"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#Skipped">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/biopaa/ontology#ExecutionStatusKind"/>
+    <rdfs:label>Skipped</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#Performed">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/biopaa/ontology#ExecutionStatusKind"/>
+    <rdfs:label>Performed</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#StepExecutionStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Step Execution Status</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M08"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasExecutionStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Execution Status</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#StepExecutionStatus"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#ExecutionStatusKind"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#NotRecorded">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/biopaa/ontology#ExecutionStatusKind"/>
+    <rdfs:label>NotRecorded</rdfs:label>
+  </rdf:Description>
+</rdf:RDF>

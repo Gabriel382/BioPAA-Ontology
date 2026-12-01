@@ -1,0 +1,71 @@
+﻿D2 ID,D2 concept,D1 module,D3 pattern,D4 module,D4 representation,D1 requirements,D1 CQs,D2 proposed action,D4 status
+C001,Experimental objective,M01,P01,M01,Objective,FR01,CQ01,Reuse,Candidate; not an OWL class assertion
+C002,Protocol template,M01,P01,M01,ProtocolTemplate,FR01,CQ01,Reuse,Candidate; not an OWL class assertion
+C003,Versioned protocol plan,M01,P01,M01,PlanVersion,FR01; FR10,CQ01; CQ19,Compose,Candidate; not an OWL class assertion
+C004,Experimental step specification,M01,P01,M01,StepSpec,FR01,CQ01; CQ02,Reuse,Candidate; not an OWL class assertion
+C005,Biological material identity,M02,P02,M02,BiologicalTypeRef,FR02,CQ03; CQ04,Reuse,Candidate; not an OWL class assertion
+C006,Chemical and reagent identity,M02,P02,M02,Chemical / ReagentTypeRef,FR02,CQ03; CQ04,Compose,Candidate; not an OWL class assertion
+C007,Equipment / container,M02,P02,M02,Equipment / ContainerTypeRef,FR02,CQ03; CQ04,Reuse,Candidate; not an OWL class assertion
+C008,Experimental role,M02,P02,M02,RoleType,FR02,CQ03,Reuse,Candidate; not an OWL class assertion
+C009,Canonical identity and local binding,M02,P02,M02,MaterialBinding,FR02,CQ03; CQ04,Compose,Candidate; not an OWL class assertion
+C010,Material quality,M02,P02,M02,MaterialQuality,FR02,CQ03; CQ08,Reuse,Candidate; not an OWL class assertion
+C011,Quantity value and unit,M03,P03,M03,qudt:QuantityValue,FR03,CQ05,Reuse,Candidate; not an OWL class assertion
+C012,Dilution and ratio semantics,M03,P03,M03,DilutionSpecification,FR03,CQ05; CQ07,Extend,Candidate; not an OWL class assertion
+C013,Duration and interval,M03,P04,M03,time:Duration,FR03,CQ05,Reuse,Candidate; not an OWL class assertion
+C014,Operational location,M03,P04,M03,ContainerRef,FR03,CQ06,Compose,Candidate; not an OWL class assertion
+C015,Physical conditions,M03,P03,M03,PhysicalCondition,FR03,CQ05; CQ07,Compose,Candidate; not an OWL class assertion
+C016,Parameter assignment,M03,P03,M03,ParameterBinding,FR03,CQ05; CQ07,Compose,Candidate; not an OWL class assertion
+C017,Ordering and branching,M04,P05,M04,ControlFlow / Guard,FR01; FR04,CQ02; CQ09,Reuse,Candidate; not an OWL class assertion
+C018,ExperimentalState,M04,P06,M04,StateDescription,FR04,CQ08,Compose,Candidate; not an OWL class assertion
+C019,ExpectedState,M04,P06,M04,ExpectedState,FR04,CQ08,Extend,Candidate; not an OWL class assertion
+C020,StateTransition,M04,P06,M04,StateTransition,FR04,CQ08,Compose,Candidate; not an OWL class assertion
+C021,ExperimentalPrecondition,M04,P06,M04,PreconditionExpression,FR04,CQ08,Adapt,Candidate; not an OWL class assertion
+C022,ExperimentalEffect,M04,P06,M04,EffectExpression,FR04,CQ08,Adapt,Candidate; not an OWL class assertion
+C023,ExperimentalDependency,M04,P05,M04,ExperimentalDependency,FR04,CQ09; CQ16,Compose,Candidate; not an OWL class assertion
+C024,Input/output binding,M04,P05,M04,Variable / IO binding,FR04,CQ03; CQ08,Reuse,Candidate; not an OWL class assertion
+C025,ExperimentalContext,M05,P07,M05,ExperimentalContext,FR05; FR07,CQ11; CQ13,Compose,Candidate; not an OWL class assertion
+C026,ApplicabilityCondition,M05,P07,M05,ApplicabilityCondition,FR05; FR07,CQ11,Adapt,Candidate; not an OWL class assertion
+C027,ExperimentalCompatibility,M05,P08,M05,QualifiedAssessment,FR05; FR07,CQ11; CQ14,Create candidate,Candidate; not an OWL class assertion
+C028,ExperimentalIncompatibility,M05,P08,M05,QualifiedAssessment,FR05; FR07,CQ11; CQ14,Create candidate,Candidate; not an OWL class assertion
+C029,ConditionalSubstitution,M05,P08,M05,QualifiedAssessment,FR07; FR09,CQ14; CQ16; CQ17,Create candidate,Candidate; not an OWL class assertion
+C030,ExperimentalRequirement,M05,P09,M05,Requirement,FR07,CQ13; CQ14,Adapt,Candidate; not an OWL class assertion
+C031,UserConstraint,M05,P09,M05,Requirement,FR07,CQ13,Extend,Candidate; not an OWL class assertion
+C032,UserPreference,M05,P09,M05,Requirement,FR07,CQ13,Extend,Candidate; not an OWL class assertion
+C033,ResourceConstraint,M05,P09,M05,Requirement,FR07,CQ14,Compose,Candidate; not an OWL class assertion
+C034,OptimizationObjective,M05,P09,M05,OptimizationObjective,FR07; FR12,CQ13; CQ22,Adapt,Candidate; not an OWL class assertion
+C035,AdaptationRequest,M05,P09,M05,AdaptationRequest,FR07; FR09,CQ13; CQ16,Extend,Candidate; not an OWL class assertion
+C036,ProtocolAlternative,M05,P09,M05,ProtocolAlternative,FR07; FR09,CQ17; CQ18,Compose,Candidate; not an OWL class assertion
+C037,ExperimentalRecommendation,M06,P07,M06,ExperimentalRecommendation,FR05,CQ10; CQ11,Compose,Candidate; not an OWL class assertion
+C038,ParameterRecommendation,M06,P07,M06,ExperimentalRecommendation,FR05,CQ05; CQ10; CQ11,Compose,Candidate; not an OWL class assertion
+C039,ConflictingRecommendation,M06,P08,M06,ConflictAssessment,FR05,CQ11,Create candidate,Candidate; not an OWL class assertion
+C040,Source document and passage,M06,P10,M06,SourcePassage,FR05; FR06,CQ10; CQ12,Reuse,Candidate; not an OWL class assertion
+C041,Scientific evidence and evidence type,M06,P10,M06,EvidenceRecord,FR05,CQ10; CQ11,Compose,Candidate; not an OWL class assertion
+C042,ExtractedExperimentalAssertion,M06,P11,M06,ScientificAssertion,FR06,CQ12,Compose,Candidate; not an OWL class assertion
+C043,ExtractionCandidate,M06,P11,M06,ExtractionCandidate,FR06,CQ07; CQ12,Extend,Candidate; not an OWL class assertion
+C044,UnresolvedParameter,M06,P11,M06,UnresolvedField,FR06; FR08,CQ07; CQ12,Extend,Candidate; not an OWL class assertion
+C045,UnresolvedReference,M06,P11,M06,UnresolvedField,FR06,CQ04; CQ12,Extend,Candidate; not an OWL class assertion
+C046,KnowledgeGap,M06,P11,M06,UnresolvedField,FR06; FR08,CQ07; CQ12,Extend,Candidate; not an OWL class assertion
+C047,InferredExperimentalAssertion,M06,P11,M06,ScientificAssertion,FR06,CQ12,Compose,Candidate; not an OWL class assertion
+C048,Agent / extraction / approval provenance,M06,P11,M06,Extraction / Inference Activity,FR06; FR10,CQ12; CQ19,Reuse,Candidate; not an OWL class assertion
+C049,ExperimentalViolation,M07,P12,M07,ValidationFinding,FR08,CQ07; CQ15,Extend,Candidate; not an OWL class assertion
+C050,ParameterViolation,M07,P12,M07,ValidationFinding,FR08,CQ07; CQ15,Extend,Candidate; not an OWL class assertion
+C051,SequenceViolation,M07,P12,M07,ValidationFinding,FR08,CQ02; CQ15,Extend,Candidate; not an OWL class assertion
+C052,StateViolation,M07,P12,M07,ValidationFinding,FR08,CQ08; CQ15,Extend,Candidate; not an OWL class assertion
+C053,ResourceViolation,M07,P12,M07,ValidationFinding,FR08,CQ14; CQ15,Extend,Candidate; not an OWL class assertion
+C054,EvidenceViolation,M07,P12,M07,ValidationFinding,FR08,CQ10; CQ15,Extend,Candidate; not an OWL class assertion
+C055,CriticalOmission,M07,P12,M07,ValidationFinding,FR08,CQ07; CQ15,Extend,Candidate; not an OWL class assertion
+C056,ScientificReviewRequirement,M07,P12,M07,ValidationFinding,FR08; FR10,CQ15; CQ19,Extend,Candidate; not an OWL class assertion
+C057,ProtocolRepair,M07,P13,M07,ProtocolRepair Activity,FR09,CQ16; CQ17,Compose,Candidate; not an OWL class assertion
+C058,RepairCandidate,M07,P13,M07,RepairCandidate,FR09,CQ17,Extend,Candidate; not an OWL class assertion
+C059,RepairOperation,M07,P13,M07,PatchArtifact / Operation,FR09,CQ17; CQ18,Adapt,Candidate; not an OWL class assertion
+C060,RepairScope,M07,P13,M07,RepairScope,FR09,CQ16; CQ18,Create candidate,Candidate; not an OWL class assertion
+C061,ChangeImpact,M07,P14,M07,ImpactAssessment,FR09,CQ09; CQ16,Create candidate,Candidate; not an OWL class assertion
+C062,PreservationRequirement,M07,P14,M07,PreservationRequirement,FR09,CQ18,Create candidate,Candidate; not an OWL class assertion
+C063,RepairJustification,M07,P14,M07,RepairJustification,FR09; FR10,CQ17; CQ19,Compose,Candidate; not an OWL class assertion
+C064,RepairOutcome,M07,P14,M07,RepairOutcome,FR09; FR10,CQ17; CQ18,Compose,Candidate; not an OWL class assertion
+C065,Protocol revision / approval,M07,P15,M07,ApprovalDecision,FR10,CQ18; CQ19,Compose,Candidate; not an OWL class assertion
+C066,Execution record and planned correspondence,M08,P15,M08,RunRecord,FR11,CQ20,Reuse,Candidate; not an OWL class assertion
+C067,Execution deviation,M08,P15,M08,ExecutionDeviation,FR11,CQ20,Extend,Candidate; not an OWL class assertion
+C068,Observation / assay result,M08,P16,M08,Observation / AssayResult,FR11; FR12,CQ20; CQ21,Reuse,Candidate; not an OWL class assertion
+C069,Comparable outcomes and reproducibility,M08,P16,M08,OutcomeComparison,FR12,CQ21,Compose,Candidate; not an OWL class assertion
+C070,Resource/time estimate,M08,P16,M08,ResourceTimeEstimate,FR12,CQ22,Compose,Candidate; not an OWL class assertion

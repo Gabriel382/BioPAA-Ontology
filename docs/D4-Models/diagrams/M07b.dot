@@ -1,0 +1,25 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad="0.13", nodesep="0.32", ranksep="0.76", splines=polyline, outputorder=edgesfirst];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin="0.15,0.11", penwidth=1.2];
+edge [fontname="DejaVu Sans", fontsize=10, color="#657586", fontcolor="#33465A", arrowsize=0.7, penwidth=1.05];
+requirement [label="Requirement (M05)", fillcolor="#F0F1F4", color="#737B8B"];
+element [label="PlanElement (M01)", fillcolor="#F0F1F4", color="#737B8B"];
+candidate [label="RepairCandidate\nC058", fillcolor="#E1F2EE", color="#18766B"];
+revision [label="Candidate PlanVersion\n(M01)", fillcolor="#F0F1F4", color="#737B8B"];
+impact [label="ImpactAssessment\nC061", fillcolor="#E1F2EE", color="#18766B"];
+preserve [label="PreservationRequirement\nC062", fillcolor="#E1F2EE", color="#18766B"];
+commit [label="ProtectedCommitment", fillcolor="#E1F2EE", color="#18766B"];
+justification [label="RepairJustification\nC063", fillcolor="#E1F2EE", color="#18766B"];
+outcome [label="RepairOutcome\nC064", fillcolor="#E1F2EE", color="#18766B"];
+approval [label="ApprovalDecision\nC065", fillcolor="#E1F2EE", color="#18766B"];
+candidate -> impact [label="hasImpact"];
+impact -> element [label="potentiallyAffects"];
+preserve -> commit [label="protects"];
+candidate -> preserve [label="hasPreservationRequirement"];
+candidate -> justification [label="hasJustification"];
+outcome -> candidate [label="evaluatesCandidate"];
+outcome -> preserve [label="checks"];
+outcome -> requirement [label="checks"];
+approval -> outcome [label="considersOutcome"];
+approval -> revision [label="approvesVersion"];
+}

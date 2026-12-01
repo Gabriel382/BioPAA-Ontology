@@ -1,0 +1,28 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad="0.13", nodesep="0.32", ranksep="0.76", splines=polyline, outputorder=edgesfirst];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin="0.15,0.11", penwidth=1.2];
+edge [fontname="DejaVu Sans", fontsize=10, color="#657586", fontcolor="#33465A", arrowsize=0.7, penwidth=1.05];
+M01 [label="M01 Experimental\nknowledge", fillcolor="#E1F2EE", color="#18766B"];
+M02 [label="M02 Biological entities", fillcolor="#E1F2EE", color="#18766B"];
+M03 [label="M03 Time, space &\nquantities", fillcolor="#E1F2EE", color="#18766B"];
+M04 [label="M04 Experimental workflow", fillcolor="#E1F2EE", color="#18766B"];
+M05 [label="M05 Constraints &\nresources", fillcolor="#E1F2EE", color="#18766B"];
+M06 [label="M06 Evidence & provenance", fillcolor="#E1F2EE", color="#18766B"];
+M07 [label="M07 Revision & validation", fillcolor="#E1F2EE", color="#18766B"];
+M08 [label="M08 Execution &\nevaluation", fillcolor="#E1F2EE", color="#18766B"];
+M02 -> M01 [label="binds planned steps"];
+M03 -> M01 [label="parameterizes"];
+M03 -> M02 [label="qualifies material binding"];
+M04 -> M01 [label="orders and transforms"];
+M04 -> M02 [label="describes materials"];
+M05 -> M01 [label="constrains plan"];
+M06 -> M03 [label="supports parameter"];
+M06 -> M05 [label="uses context"];
+M05 -> M06 [label="assessments use evidence"];
+M07 -> M01 [label="repairs version"];
+M07 -> M05 [label="checks requirements"];
+M07 -> M04 [label="uses dependencies"];
+M08 -> M01 [label="implements version"];
+M08 -> M06 [label="records provenance"];
+M08 -> M03 [label="records actual quantities"];
+}

@@ -1,0 +1,148 @@
+@prefix bp: <https://example.org/biopaa/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+
+bp:Modified a owl:NamedIndividual,
+        bp:ExecutionStatusKind ;
+    rdfs:label "Modified" .
+
+bp:NotRecorded a owl:NamedIndividual,
+        bp:ExecutionStatusKind ;
+    rdfs:label "NotRecorded" .
+
+bp:Performed a owl:NamedIndividual,
+        bp:ExecutionStatusKind ;
+    rdfs:label "Performed" .
+
+bp:Skipped a owl:NamedIndividual,
+        bp:ExecutionStatusKind ;
+    rdfs:label "Skipped" .
+
+bp:aboutStep a owl:ObjectProperty ;
+    rdfs:label "about Step"@en ;
+    rdfs:domain bp:StepExecutionStatus ;
+    rdfs:range bp:StepSpec .
+
+bp:comparesObservation a owl:ObjectProperty ;
+    rdfs:label "compares Observation"@en ;
+    rdfs:domain bp:OutcomeComparison ;
+    rdfs:range bp:Observation .
+
+bp:comparisonContext a owl:ObjectProperty ;
+    rdfs:label "comparison Context"@en ;
+    rdfs:domain bp:OutcomeComparison ;
+    rdfs:range bp:ExperimentalContext .
+
+bp:hasActivity a owl:ObjectProperty ;
+    rdfs:label "has Activity"@en ;
+    rdfs:domain bp:RunRecord ;
+    rdfs:range bp:RunActivity .
+
+bp:hasActualInterval a owl:ObjectProperty ;
+    rdfs:label "has Actual Interval"@en ;
+    rdfs:domain bp:RunActivity ;
+    rdfs:range time:Interval .
+
+bp:hasExecutionStatus a owl:ObjectProperty ;
+    rdfs:label "has Execution Status"@en ;
+    rdfs:domain bp:StepExecutionStatus ;
+    rdfs:range bp:ExecutionStatusKind .
+
+bp:hasMeasuredValue a owl:ObjectProperty ;
+    rdfs:label "has Measured Value"@en ;
+    rdfs:domain bp:Observation ;
+    rdfs:range qudt:QuantityValue .
+
+bp:hasStepStatus a owl:ObjectProperty ;
+    rdfs:label "has Step Status"@en ;
+    rdfs:domain bp:RunRecord ;
+    rdfs:range bp:StepExecutionStatus .
+
+bp:observedInContext a owl:ObjectProperty ;
+    rdfs:label "observed In Context"@en ;
+    rdfs:domain bp:Observation ;
+    rdfs:range bp:ExperimentalContext .
+
+bp:recordsDeviation a owl:ObjectProperty ;
+    rdfs:label "records Deviation"@en ;
+    rdfs:domain bp:StepExecutionStatus ;
+    rdfs:range bp:ExecutionDeviation .
+
+bp:usesAssumption a owl:ObjectProperty ;
+    rdfs:label "uses Assumption"@en ;
+    rdfs:domain bp:ResourceTimeEstimate ;
+    rdfs:range bp:EstimateAssumption .
+
+bp:EstimateAssumption a owl:Class ;
+    rdfs:label "Estimate Assumption"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M08> .
+
+bp:ExecutionDeviation a owl:Class ;
+    rdfs:label "Execution Deviation"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Execution deviation. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M08> ;
+    bp:competencyQuestionID "CQ20" ;
+    bp:conceptID "C067" ;
+    bp:patternID "P15" ;
+    bp:requirementID "FR11" .
+
+bp:ResourceTimeEstimate a owl:Class ;
+    rdfs:label "Resource Time Estimate"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Resource/time estimate. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M08> ;
+    bp:competencyQuestionID "CQ22" ;
+    bp:conceptID "C070" ;
+    bp:patternID "P16" ;
+    bp:requirementID "FR12" .
+
+bp:OutcomeComparison a owl:Class ;
+    rdfs:label "Outcome Comparison"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Comparable outcomes and reproducibility. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M08> ;
+    bp:competencyQuestionID "CQ21" ;
+    bp:conceptID "C069" ;
+    bp:patternID "P16" ;
+    bp:requirementID "FR12" .
+
+bp:RunActivity a owl:Class ;
+    rdfs:label "Run Activity"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M08> ;
+    rdfs:subClassOf prov:Activity .
+
+bp:RunRecord a owl:Class ;
+    rdfs:label "Run Record"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Execution record and planned correspondence. See metadata/traceability.csv for scope."@en,
+        "Record of execution against a specific version of a plan."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M08> ;
+    bp:competencyQuestionID "CQ20" ;
+    bp:conceptID "C066" ;
+    bp:patternID "P15" ;
+    bp:requirementID "FR11" .
+
+bp:Observation a owl:Class ;
+    rdfs:label "Observation"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Observation / assay result. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M08> ;
+    bp:competencyQuestionID "CQ20",
+        "CQ21" ;
+    bp:conceptID "C068" ;
+    bp:patternID "P16" ;
+    bp:requirementID "FR11",
+        "FR12" .
+
+bp:StepExecutionStatus a owl:Class ;
+    rdfs:label "Step Execution Status"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M08> .
+
+bp:ExecutionStatusKind a owl:Class ;
+    rdfs:label "Execution Status Kind"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M08> .
+
+<https://example.org/biopaa/ontology/M08> a owl:Ontology ;
+    rdfs:label "BioPAA M08 — Execution & Evaluation"@en ;
+    owl:versionIRI <https://example.org/biopaa/ontology/0.1.0/M08> ;
+    owl:versionInfo "0.1.0 experimental" .
+

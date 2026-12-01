@@ -1,5 +1,3 @@
-# D4 Models
+# D4-Models
 
-Conceptual diagrams and editable source.
-
-Status: reserved for implementation or migration; no results are claimed by this directory.
+Original D4 PDF, editable Draw.io model, traceability CSV, SVG diagrams and Graphviz DOT sources. The full M07 DOT snapshot is also preserved in `../../source_inputs/M07.dot`.

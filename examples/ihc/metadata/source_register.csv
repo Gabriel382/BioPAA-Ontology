@@ -1,0 +1,4 @@
+source,title,url,locator,snapshot,sha256,access_date
+S01,An Introduction to the Performance of Immunohistochemistry,https://pmc.ncbi.nlm.nih.gov/articles/PMC6749998/,"Introduction, paragraph beginning The sequential steps in IHC",sources/S01.txt,3726d07cefb059080ace0b1c51447a7bf7c065d0d6d5b7d29e2bc5517a80b77e,2026-12-01
+S02,"Immunohistochemistry for Pathologists: Protocols, Pitfalls, and Tips",https://pmc.ncbi.nlm.nih.gov/articles/PMC5122731/,"Table 1, Embedding and sectioning; Add primary antibody; Wash rows",sources/S02.txt,97d5a5ac3f14cc85257655e5e49e24d6c017dba035b24e26b9737ec8ae807e41,2026-12-01
+S03,Chromogenic IHC Staining Protocol of Paraffin-embedded Tissue,https://www.rndsystems.com/resources/protocols/protocol-preparation-and-chromogenic-ihc-staining-paraffin-embedded-tissue,Staining protocol step 8 note and step 9,sources/S03.txt,244d123e88f08d249be880ab35bf4c94514f18ea210e9720849b0f8f55bebb7b,2026-12-01

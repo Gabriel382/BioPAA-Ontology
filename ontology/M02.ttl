@@ -1,0 +1,145 @@
+@prefix bp: <https://example.org/biopaa/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+bp:BiologicalTypeRef a owl:Class ;
+    rdfs:label "Biological Type Ref"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Biological material identity. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> ;
+    rdfs:subClassOf bp:CanonicalTypeRef ;
+    bp:competencyQuestionID "CQ03",
+        "CQ04" ;
+    bp:conceptID "C005" ;
+    bp:patternID "P02" ;
+    bp:requirementID "FR02" .
+
+bp:ContainerTypeRef a owl:Class ;
+    rdfs:label "Container Type Ref"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> ;
+    rdfs:subClassOf bp:EquipmentTypeRef .
+
+bp:ReagentTypeRef a owl:Class ;
+    rdfs:label "Reagent Type Ref"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Chemical and reagent identity. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> ;
+    rdfs:subClassOf bp:CanonicalTypeRef ;
+    bp:competencyQuestionID "CQ03",
+        "CQ04" ;
+    bp:conceptID "C006" ;
+    bp:patternID "P02" ;
+    bp:requirementID "FR02" .
+
+bp:bindsItem a owl:ObjectProperty ;
+    rdfs:label "binds Item"@en ;
+    rdfs:domain bp:MaterialBinding ;
+    rdfs:range bp:PhysicalItem .
+
+bp:bindsType a owl:ObjectProperty ;
+    rdfs:label "binds Type"@en ;
+    rdfs:domain bp:MaterialBinding ;
+    rdfs:range bp:CanonicalTypeRef .
+
+bp:externalIRI a owl:DatatypeProperty ;
+    rdfs:label "external IRI"@en ;
+    rdfs:range xsd:anyURI .
+
+bp:hasBinding a owl:ObjectProperty ;
+    rdfs:label "has Binding"@en ;
+    rdfs:domain bp:StepSpec ;
+    rdfs:range bp:MaterialBinding .
+
+bp:hasCanonicalTypeRef a owl:ObjectProperty ;
+    rdfs:label "has Canonical Type Ref"@en ;
+    rdfs:domain bp:PhysicalItem ;
+    rdfs:range bp:CanonicalTypeRef .
+
+bp:hasLotRecord a owl:ObjectProperty ;
+    rdfs:label "has Lot Record"@en ;
+    rdfs:domain bp:PhysicalItem ;
+    rdfs:range bp:LotRecord .
+
+bp:hasProductRecord a owl:ObjectProperty ;
+    rdfs:label "has Product Record"@en ;
+    rdfs:domain bp:PhysicalItem ;
+    rdfs:range bp:ProductRecord .
+
+bp:hasQuality a owl:ObjectProperty ;
+    rdfs:label "has Quality"@en ;
+    rdfs:domain bp:PhysicalItem ;
+    rdfs:range bp:MaterialQuality .
+
+bp:hasRoleType a owl:ObjectProperty ;
+    rdfs:label "has Role Type"@en ;
+    rdfs:domain bp:MaterialBinding ;
+    rdfs:range bp:RoleType .
+
+bp:identifier a owl:DatatypeProperty ;
+    rdfs:label "identifier"@en ;
+    rdfs:range xsd:string .
+
+bp:EquipmentTypeRef a owl:Class ;
+    rdfs:label "Equipment Type Ref"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Equipment / container. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> ;
+    rdfs:subClassOf bp:CanonicalTypeRef ;
+    bp:competencyQuestionID "CQ03",
+        "CQ04" ;
+    bp:conceptID "C007" ;
+    bp:patternID "P02" ;
+    bp:requirementID "FR02" .
+
+bp:LotRecord a owl:Class ;
+    rdfs:label "Lot Record"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> .
+
+bp:MaterialQuality a owl:Class ;
+    rdfs:label "Material Quality"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Material quality. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> ;
+    bp:competencyQuestionID "CQ03",
+        "CQ08" ;
+    bp:conceptID "C010" ;
+    bp:patternID "P02" ;
+    bp:requirementID "FR02" .
+
+bp:ProductRecord a owl:Class ;
+    rdfs:label "Product Record"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> .
+
+bp:RoleType a owl:Class ;
+    rdfs:label "Role Type"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Experimental role. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> ;
+    bp:competencyQuestionID "CQ03" ;
+    bp:conceptID "C008" ;
+    bp:patternID "P02" ;
+    bp:requirementID "FR02" .
+
+bp:MaterialBinding a owl:Class ;
+    rdfs:label "Material Binding"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Canonical identity and local binding. See metadata/traceability.csv for scope."@en,
+        "Qualified association between a step, a material or equipment type, and its experimental role; may bind a specific item."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> ;
+    rdfs:subClassOf bp:PlanElement ;
+    bp:competencyQuestionID "CQ03",
+        "CQ04" ;
+    bp:conceptID "C009" ;
+    bp:patternID "P02" ;
+    bp:requirementID "FR02" .
+
+bp:CanonicalTypeRef a owl:Class ;
+    rdfs:label "Canonical Type Ref"@en ;
+    rdfs:comment "A local reference record pointing to a canonical concept IRI; not the external class or a physical item."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> ;
+    owl:disjointWith bp:PhysicalItem .
+
+bp:PhysicalItem a owl:Class ;
+    rdfs:label "Physical Item"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> .
+
+<https://example.org/biopaa/ontology/M02> a owl:Ontology ;
+    rdfs:label "BioPAA M02 — Biological Entities"@en ;
+    owl:versionIRI <https://example.org/biopaa/ontology/0.1.0/M02> ;
+    owl:versionInfo "0.1.0 experimental" .
+

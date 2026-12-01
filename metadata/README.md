@@ -1,5 +1,3 @@
 # Metadata
 
-Traceability from D1–D4 to implementation.
-
-Status: reserved for implementation or migration; no results are claimed by this directory.
+Original D5 traceability, module inventory and external signature manifests are here. `artifact-manifest.csv` records the SHA-256 digests of the recovered original files.

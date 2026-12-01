@@ -1,0 +1,4 @@
+PREFIX bp: <https://example.org/biopaa/ontology#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+SELECT ?step ?next WHERE { ?step bp:directlyPrecedes ?next }

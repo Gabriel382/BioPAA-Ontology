@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:bp="https://example.org/biopaa/ontology#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#ContainerRef">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Container Ref</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M03"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): Operational location. See metadata/traceability.csv for scope.</rdfs:comment>
+    <bp:requirementID>FR03</bp:requirementID>
+    <bp:conceptID>C014</bp:conceptID>
+    <bp:competencyQuestionID>CQ06</bp:competencyQuestionID>
+    <bp:patternID>P04</bp:patternID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasQuantityKind">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Quantity Kind</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#ParameterBinding"/>
+    <rdfs:range rdf:resource="http://qudt.org/schema/qudt/QuantityKind"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology/M03">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:label xml:lang="en">BioPAA M03 — Time, Space &amp; Quantities</rdfs:label>
+    <owl:versionIRI rdf:resource="https://example.org/biopaa/ontology/0.1.0/M03"/>
+    <owl:versionInfo>0.1.0 experimental</owl:versionInfo>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbacf4397d7994de4a95212d622ac0dd3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="N566e4894905b47d3a8178dcf82d8e1b0"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasDilution">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Dilution</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#ParameterBinding"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#DilutionSpecification"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#describesStep">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">describes Step</rdfs:label>
+    <rdfs:domain rdf:nodeID="Nbacf4397d7994de4a95212d622ac0dd3"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#StepSpec"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#DilutionSpecification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Dilution Specification</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M03"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): Dilution and ratio semantics. See metadata/traceability.csv for scope.</rdfs:comment>
+    <bp:competencyQuestionID>CQ05</bp:competencyQuestionID>
+    <bp:competencyQuestionID>CQ07</bp:competencyQuestionID>
+    <bp:requirementID>FR03</bp:requirementID>
+    <bp:patternID>P03</bp:patternID>
+    <bp:conceptID>C012</bp:conceptID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#StockToFinal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/biopaa/ontology#RatioBasis"/>
+    <rdfs:label>StockToFinal</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasRequiredKind">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Required Kind</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#ParameterBinding"/>
+    <rdfs:range rdf:resource="http://qudt.org/schema/qudt/QuantityKind"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#StockToDiluent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/biopaa/ontology#RatioBasis"/>
+    <rdfs:label>StockToDiluent</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#forBinding">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">for Binding</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#ParameterBinding"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#MaterialBinding"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasParameter">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Parameter</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#StepSpec"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#ParameterBinding"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#ratioNumerator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">ratio Numerator</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#destinationContainer">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">destination Container</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#TransferSpec"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#ContainerRef"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#PhysicalCondition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Physical Condition</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M03"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): Physical conditions. See metadata/traceability.csv for scope.</rdfs:comment>
+    <bp:competencyQuestionID>CQ07</bp:competencyQuestionID>
+    <bp:competencyQuestionID>CQ05</bp:competencyQuestionID>
+    <bp:conceptID>C015</bp:conceptID>
+    <bp:patternID>P03</bp:patternID>
+    <bp:requirementID>FR03</bp:requirementID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#sourceContainer">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">source Container</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#TransferSpec"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#ContainerRef"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#ParameterBinding">
+    <rdfs:subClassOf rdf:resource="https://example.org/biopaa/ontology#PlanElement"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Parameter Binding</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M03"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): Parameter assignment. See metadata/traceability.csv for scope.</rdfs:comment>
+    <bp:requirementID>FR03</bp:requirementID>
+    <bp:competencyQuestionID>CQ07</bp:competencyQuestionID>
+    <bp:competencyQuestionID>CQ05</bp:competencyQuestionID>
+    <bp:conceptID>C016</bp:conceptID>
+    <bp:patternID>P03</bp:patternID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#intendedDuration">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">intended Duration</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#StepSpec"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#Duration"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#targetVolume">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">target Volume</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#DilutionSpecification"/>
+    <rdfs:range rdf:resource="http://qudt.org/schema/qudt/QuantityValue"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasCondition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Condition</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#TransferSpec">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Transfer Spec</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M03"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasBasis">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Basis</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#DilutionSpecification"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#RatioBasis"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Value</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#RatioBasis">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Ratio Basis</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M03"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N566e4894905b47d3a8178dcf82d8e1b0">
+    <rdf:first rdf:resource="https://example.org/biopaa/ontology#ParameterBinding"/>
+    <rdf:rest rdf:nodeID="N1b4cb5389725491c98f50658291bb6ef"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1b4cb5389725491c98f50658291bb6ef">
+    <rdf:first rdf:resource="https://example.org/biopaa/ontology#TransferSpec"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#ratioDenominator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">ratio Denominator</rdfs:label>
+  </rdf:Description>
+</rdf:RDF>

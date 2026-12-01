@@ -1,0 +1,19 @@
+{
+  "base_sha256": "15f8147f48adff3c6f5485ebba5a082c6264a5fc07270923646da668a33d7a84",
+  "remove": [
+    [
+      "<https://example.org/biopaa/d6/T01/mock_param/quantity>",
+      "<http://qudt.org/schema/qudt/numericValue>",
+      "\"7.0\"^^<http://www.w3.org/2001/XMLSchema#decimal>"
+    ]
+  ],
+  "add": [
+    [
+      "<https://example.org/biopaa/d6/T01/mock_param/quantity>",
+      "<http://qudt.org/schema/qudt/numericValue>",
+      "\"9.0\"^^<http://www.w3.org/2001/XMLSchema#decimal>"
+    ]
+  ],
+  "scope_parameter": "https://example.org/biopaa/d6/T01/mock_param",
+  "note": "Synthetic dimensionless test only; snapshot identity retained in patch target; separate immutable v2 graph remaps plan-local IRIs."
+}

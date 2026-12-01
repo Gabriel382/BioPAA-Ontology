@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:versionIRI rdf:resource="https://example.org/biopaa/ontology/0.1.0"/>
+    <owl:versionInfo>0.1.0 experimental</owl:versionInfo>
+    <rdfs:label xml:lang="en">BioPAA Ontology</rdfs:label>
+    <rdfs:comment>Provisional example.org namespace; experimental ontology, not biologically validated.</rdfs:comment>
+    <owl:imports rdf:resource="https://example.org/biopaa/ontology/M01"/>
+    <owl:imports rdf:resource="https://example.org/biopaa/ontology/M02"/>
+    <owl:imports rdf:resource="https://example.org/biopaa/ontology/M03"/>
+    <owl:imports rdf:resource="https://example.org/biopaa/ontology/M04"/>
+    <owl:imports rdf:resource="https://example.org/biopaa/ontology/M05"/>
+    <owl:imports rdf:resource="https://example.org/biopaa/ontology/M06"/>
+    <owl:imports rdf:resource="https://example.org/biopaa/ontology/M07"/>
+    <owl:imports rdf:resource="https://example.org/biopaa/ontology/M08"/>
+    <owl:imports rdf:resource="https://example.org/biopaa/ontology/external-signatures"/>
+  </rdf:Description>
+</rdf:RDF>

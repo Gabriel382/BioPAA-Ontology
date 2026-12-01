@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:bp="https://example.org/biopaa/ontology#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#ReagentTypeRef">
+    <rdfs:subClassOf rdf:resource="https://example.org/biopaa/ontology#CanonicalTypeRef"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Reagent Type Ref</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M02"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): Chemical and reagent identity. See metadata/traceability.csv for scope.</rdfs:comment>
+    <bp:conceptID>C006</bp:conceptID>
+    <bp:patternID>P02</bp:patternID>
+    <bp:competencyQuestionID>CQ04</bp:competencyQuestionID>
+    <bp:competencyQuestionID>CQ03</bp:competencyQuestionID>
+    <bp:requirementID>FR02</bp:requirementID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#bindsType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">binds Type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#MaterialBinding"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#CanonicalTypeRef"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#LotRecord">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Lot Record</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M02"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasCanonicalTypeRef">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Canonical Type Ref</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#PhysicalItem"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#CanonicalTypeRef"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#externalIRI">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+    <rdfs:label xml:lang="en">external IRI</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#identifier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">identifier</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#bindsItem">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">binds Item</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#MaterialBinding"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#PhysicalItem"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#ContainerTypeRef">
+    <rdfs:subClassOf rdf:resource="https://example.org/biopaa/ontology#EquipmentTypeRef"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Container Type Ref</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M02"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#CanonicalTypeRef">
+    <owl:disjointWith rdf:resource="https://example.org/biopaa/ontology#PhysicalItem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Canonical Type Ref</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M02"/>
+    <rdfs:comment xml:lang="en">A local reference record pointing to a canonical concept IRI; not the external class or a physical item.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#BiologicalTypeRef">
+    <rdfs:subClassOf rdf:resource="https://example.org/biopaa/ontology#CanonicalTypeRef"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Biological Type Ref</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M02"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): Biological material identity. See metadata/traceability.csv for scope.</rdfs:comment>
+    <bp:patternID>P02</bp:patternID>
+    <bp:competencyQuestionID>CQ03</bp:competencyQuestionID>
+    <bp:competencyQuestionID>CQ04</bp:competencyQuestionID>
+    <bp:conceptID>C005</bp:conceptID>
+    <bp:requirementID>FR02</bp:requirementID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasLotRecord">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Lot Record</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#PhysicalItem"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#LotRecord"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#MaterialBinding">
+    <rdfs:subClassOf rdf:resource="https://example.org/biopaa/ontology#PlanElement"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Material Binding</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M02"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): Canonical identity and local binding. See metadata/traceability.csv for scope.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Qualified association between a step, a material or equipment type, and its experimental role; may bind a specific item.</rdfs:comment>
+    <bp:competencyQuestionID>CQ03</bp:competencyQuestionID>
+    <bp:competencyQuestionID>CQ04</bp:competencyQuestionID>
+    <bp:requirementID>FR02</bp:requirementID>
+    <bp:patternID>P02</bp:patternID>
+    <bp:conceptID>C009</bp:conceptID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#EquipmentTypeRef">
+    <rdfs:subClassOf rdf:resource="https://example.org/biopaa/ontology#CanonicalTypeRef"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Equipment Type Ref</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M02"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): Equipment / container. See metadata/traceability.csv for scope.</rdfs:comment>
+    <bp:competencyQuestionID>CQ04</bp:competencyQuestionID>
+    <bp:competencyQuestionID>CQ03</bp:competencyQuestionID>
+    <bp:patternID>P02</bp:patternID>
+    <bp:conceptID>C007</bp:conceptID>
+    <bp:requirementID>FR02</bp:requirementID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasProductRecord">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Product Record</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#PhysicalItem"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#ProductRecord"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasRoleType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Role Type</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#MaterialBinding"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#RoleType"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasQuality">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Quality</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#PhysicalItem"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#MaterialQuality"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#RoleType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Role Type</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M02"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): Experimental role. See metadata/traceability.csv for scope.</rdfs:comment>
+    <bp:requirementID>FR02</bp:requirementID>
+    <bp:competencyQuestionID>CQ03</bp:competencyQuestionID>
+    <bp:patternID>P02</bp:patternID>
+    <bp:conceptID>C008</bp:conceptID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#MaterialQuality">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Material Quality</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M02"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): Material quality. See metadata/traceability.csv for scope.</rdfs:comment>
+    <bp:competencyQuestionID>CQ08</bp:competencyQuestionID>
+    <bp:competencyQuestionID>CQ03</bp:competencyQuestionID>
+    <bp:patternID>P02</bp:patternID>
+    <bp:requirementID>FR02</bp:requirementID>
+    <bp:conceptID>C010</bp:conceptID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology/M02">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:label xml:lang="en">BioPAA M02 — Biological Entities</rdfs:label>
+    <owl:versionIRI rdf:resource="https://example.org/biopaa/ontology/0.1.0/M02"/>
+    <owl:versionInfo>0.1.0 experimental</owl:versionInfo>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#ProductRecord">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Product Record</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M02"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasBinding">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Binding</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#StepSpec"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#MaterialBinding"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#PhysicalItem">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Physical Item</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M02"/>
+  </rdf:Description>
+</rdf:RDF>

@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:bp="https://example.org/biopaa/ontology#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#describes">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">describes</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasInputVar">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Input Var</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#StepSpec"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#Variable"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology/M04">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:label xml:lang="en">BioPAA M04 — Experimental Workflow</rdfs:label>
+    <owl:versionIRI rdf:resource="https://example.org/biopaa/ontology/0.1.0/M04"/>
+    <owl:versionInfo>0.1.0 experimental</owl:versionInfo>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#ControlFlow">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Control Flow</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M04"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): Ordering and branching. See metadata/traceability.csv for scope.</rdfs:comment>
+    <bp:patternID>P05</bp:patternID>
+    <bp:competencyQuestionID>CQ09</bp:competencyQuestionID>
+    <bp:competencyQuestionID>CQ02</bp:competencyQuestionID>
+    <bp:conceptID>C017</bp:conceptID>
+    <bp:requirementID>FR04</bp:requirementID>
+    <bp:requirementID>FR01</bp:requirementID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#EffectExpression">
+    <rdfs:subClassOf rdf:resource="https://example.org/biopaa/ontology#ConditionExpression"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Effect Expression</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M04"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): ExperimentalEffect. See metadata/traceability.csv for scope.</rdfs:comment>
+    <bp:patternID>P06</bp:patternID>
+    <bp:requirementID>FR04</bp:requirementID>
+    <bp:competencyQuestionID>CQ08</bp:competencyQuestionID>
+    <bp:conceptID>C022</bp:conceptID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#PreconditionExpression">
+    <rdfs:subClassOf rdf:resource="https://example.org/biopaa/ontology#ConditionExpression"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Precondition Expression</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M04"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): ExperimentalPrecondition. See metadata/traceability.csv for scope.</rdfs:comment>
+    <bp:competencyQuestionID>CQ08</bp:competencyQuestionID>
+    <bp:requirementID>FR04</bp:requirementID>
+    <bp:conceptID>C021</bp:conceptID>
+    <bp:patternID>P06</bp:patternID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#directlyPrecedes">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+    <rdfs:label xml:lang="en">directly Precedes</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#StepSpec"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#StepSpec"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#expectsState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">expects State</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#StateTransition"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#ExpectedState"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#viaVariable">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">via Variable</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#ExperimentalDependency"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#Variable"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#requiresState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">requires State</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#StateTransition"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#StateDescription"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#describesExpectedState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">describes Expected State</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#EffectExpression"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#ExpectedState"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#describesTransition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">describes Transition</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#StepSpec"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#StateTransition"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#ExperimentalDependency">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Experimental Dependency</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M04"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): ExperimentalDependency. See metadata/traceability.csv for scope.</rdfs:comment>
+    <bp:patternID>P05</bp:patternID>
+    <bp:competencyQuestionID>CQ16</bp:competencyQuestionID>
+    <bp:competencyQuestionID>CQ09</bp:competencyQuestionID>
+    <bp:requirementID>FR04</bp:requirementID>
+    <bp:conceptID>C023</bp:conceptID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#Variable">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Variable</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M04"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): Input/output binding. See metadata/traceability.csv for scope.</rdfs:comment>
+    <bp:patternID>P05</bp:patternID>
+    <bp:requirementID>FR04</bp:requirementID>
+    <bp:competencyQuestionID>CQ03</bp:competencyQuestionID>
+    <bp:competencyQuestionID>CQ08</bp:competencyQuestionID>
+    <bp:conceptID>C024</bp:conceptID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasPrecondition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Precondition</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#StepSpec"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#PreconditionExpression"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#describesRequiredState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">describes Required State</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#PreconditionExpression"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#StateDescription"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasOutputVar">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Output Var</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#StepSpec"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#Variable"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#StateTransition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">State Transition</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M04"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): StateTransition. See metadata/traceability.csv for scope.</rdfs:comment>
+    <bp:patternID>P06</bp:patternID>
+    <bp:requirementID>FR04</bp:requirementID>
+    <bp:competencyQuestionID>CQ08</bp:competencyQuestionID>
+    <bp:conceptID>C020</bp:conceptID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#StateDescription">
+    <owl:disjointWith rdf:resource="https://example.org/biopaa/ontology#PhysicalItem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">State Description</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M04"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): ExperimentalState. See metadata/traceability.csv for scope.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Description of a material state in the context of a plan; not the physical material itself.</rdfs:comment>
+    <bp:competencyQuestionID>CQ08</bp:competencyQuestionID>
+    <bp:patternID>P06</bp:patternID>
+    <bp:conceptID>C018</bp:conceptID>
+    <bp:requirementID>FR04</bp:requirementID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#consumer">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">consumer</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#ExperimentalDependency"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#StepSpec"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#Guard">
+    <rdfs:subClassOf rdf:resource="https://example.org/biopaa/ontology#ConditionExpression"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Guard</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M04"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasEffect">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Effect</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#StepSpec"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#EffectExpression"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#ExpectedState">
+    <rdfs:subClassOf rdf:resource="https://example.org/biopaa/ontology#StateDescription"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Expected State</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="https://example.org/biopaa/ontology/M04"/>
+    <rdfs:comment xml:lang="en">Local representation of D2 requirement(s): ExpectedState. See metadata/traceability.csv for scope.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Description of a state expected after a planned action, not an observed state.</rdfs:comment>
+    <bp:competencyQuestionID>CQ08</bp:competencyQuestionID>
+    <bp:patternID>P06</bp:patternID>
+    <bp:requirementID>FR04</bp:requirementID>
+    <bp:conceptID>C019</bp:conceptID>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#hasGuard">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has Guard</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#ControlFlow"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#Guard"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#sourceStep">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">source Step</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#ControlFlow"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#StepSpec"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#targetStep">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">target Step</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#ControlFlow"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#StepSpec"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/biopaa/ontology#producer">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">producer</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/biopaa/ontology#ExperimentalDependency"/>
+    <rdfs:range rdf:resource="https://example.org/biopaa/ontology#StepSpec"/>
+  </rdf:Description>
+</rdf:RDF>

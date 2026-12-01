@@ -1,5 +1,3 @@
-# Mappings
+# External mappings
 
-External IRI mappings, alignment decisions and versions.
-
-Status: reserved for implementation or migration; no results are claimed by this directory.
+Refer to [D2](../docs/D2-Coverage/BioPAA_D2_Literature_Coverage_Matrix.xlsx) and [external signature inventory](../metadata/external_signatures.csv). Full semantic alignments and versions remain pending.

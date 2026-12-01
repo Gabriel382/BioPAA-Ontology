@@ -1,0 +1,1479 @@
+@prefix bp: <https://example.org/biopaa/ontology#> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pplan:correspondsToStep a owl:ObjectProperty .
+
+qudt:Unit a owl:Class .
+
+qudt:numericValue a owl:DatatypeProperty .
+
+qudt:unit a owl:ObjectProperty .
+
+prov:Agent a owl:Class .
+
+prov:generated a owl:ObjectProperty .
+
+prov:used a owl:ObjectProperty .
+
+prov:wasAssociatedWith a owl:ObjectProperty .
+
+prov:wasDerivedFrom a owl:ObjectProperty .
+
+prov:wasGeneratedBy a owl:ObjectProperty .
+
+prov:wasRevisionOf a owl:ObjectProperty .
+
+sh:ValidationResult a owl:Class .
+
+<https://example.org/biopaa/ontology> a owl:Ontology ;
+    rdfs:label "BioPAA Ontology"@en ;
+    rdfs:comment "Provisional example.org namespace; experimental ontology, not biologically validated." ;
+    owl:versionIRI <https://example.org/biopaa/ontology/0.1.0> ;
+    owl:versionInfo "0.1.0 experimental" .
+
+bp:Accepted a owl:NamedIndividual,
+        bp:ReviewStatus ;
+    rdfs:label "Accepted" .
+
+bp:Ambiguous a owl:NamedIndividual,
+        bp:FieldStatus ;
+    rdfs:label "Ambiguous" .
+
+bp:BiologicalTypeRef a owl:Class ;
+    rdfs:label "Biological Type Ref"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Biological material identity. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> ;
+    rdfs:subClassOf bp:CanonicalTypeRef ;
+    bp:competencyQuestionID "CQ03",
+        "CQ04" ;
+    bp:conceptID "C005" ;
+    bp:patternID "P02" ;
+    bp:requirementID "FR02" .
+
+bp:Compatible a owl:NamedIndividual,
+        bp:AssessmentKind ;
+    rdfs:label "Compatible" .
+
+bp:ContainerTypeRef a owl:Class ;
+    rdfs:label "Container Type Ref"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> ;
+    rdfs:subClassOf bp:EquipmentTypeRef .
+
+bp:CriticalOmission a owl:NamedIndividual,
+        bp:FindingKind ;
+    rdfs:label "CriticalOmission" .
+
+bp:Curated a owl:NamedIndividual,
+        bp:AssertionOrigin ;
+    rdfs:label "Curated" .
+
+bp:EvidenceFinding a owl:NamedIndividual,
+        bp:FindingKind ;
+    rdfs:label "EvidenceFinding" .
+
+bp:Extracted a owl:NamedIndividual,
+        bp:AssertionOrigin ;
+    rdfs:label "Extracted" .
+
+bp:Hard a owl:NamedIndividual,
+        bp:RequirementModality ;
+    rdfs:label "Hard" .
+
+bp:Incompatible a owl:NamedIndividual,
+        bp:AssessmentKind ;
+    rdfs:label "Incompatible" .
+
+bp:InferenceActivity a owl:Class ;
+    rdfs:label "Inference Activity"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> ;
+    rdfs:subClassOf bp:ExtractionActivity .
+
+bp:Inferred a owl:NamedIndividual,
+        bp:AssertionOrigin ;
+    rdfs:label "Inferred" .
+
+bp:Missing a owl:NamedIndividual,
+        bp:FieldStatus ;
+    rdfs:label "Missing" .
+
+bp:Modified a owl:NamedIndividual,
+        bp:ExecutionStatusKind ;
+    rdfs:label "Modified" .
+
+bp:NeedsReview a owl:NamedIndividual,
+        bp:ReviewStatus ;
+    rdfs:label "NeedsReview" .
+
+bp:NotApplicable a owl:NamedIndividual,
+        bp:FieldStatus ;
+    rdfs:label "NotApplicable" .
+
+bp:NotRecorded a owl:NamedIndividual,
+        bp:ExecutionStatusKind ;
+    rdfs:label "NotRecorded" .
+
+bp:Objective a owl:Class ;
+    rdfs:label "Objective"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Experimental objective. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M01> ;
+    bp:competencyQuestionID "CQ01" ;
+    bp:conceptID "C001" ;
+    bp:patternID "P01" ;
+    bp:requirementID "FR01" .
+
+bp:OptimizationObjective a owl:Class ;
+    rdfs:label "Optimization Objective"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): OptimizationObjective. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> ;
+    bp:competencyQuestionID "CQ13",
+        "CQ22" ;
+    bp:conceptID "C034" ;
+    bp:patternID "P09" ;
+    bp:requirementID "FR07",
+        "FR12" .
+
+bp:ParameterFinding a owl:NamedIndividual,
+        bp:FindingKind ;
+    rdfs:label "ParameterFinding" .
+
+bp:Pending a owl:NamedIndividual,
+        bp:ReviewStatus ;
+    rdfs:label "Pending" .
+
+bp:Performed a owl:NamedIndividual,
+        bp:ExecutionStatusKind ;
+    rdfs:label "Performed" .
+
+bp:PhysicalCondition a owl:Class ;
+    rdfs:label "Physical Condition"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Physical conditions. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M03> ;
+    bp:competencyQuestionID "CQ05",
+        "CQ07" ;
+    bp:conceptID "C015" ;
+    bp:patternID "P03" ;
+    bp:requirementID "FR03" .
+
+bp:ReagentTypeRef a owl:Class ;
+    rdfs:label "Reagent Type Ref"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Chemical and reagent identity. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> ;
+    rdfs:subClassOf bp:CanonicalTypeRef ;
+    bp:competencyQuestionID "CQ03",
+        "CQ04" ;
+    bp:conceptID "C006" ;
+    bp:patternID "P02" ;
+    bp:requirementID "FR02" .
+
+bp:Rejected a owl:NamedIndividual,
+        bp:ReviewStatus ;
+    rdfs:label "Rejected" .
+
+bp:ResourceFinding a owl:NamedIndividual,
+        bp:FindingKind ;
+    rdfs:label "ResourceFinding" .
+
+bp:ScientificReview a owl:NamedIndividual,
+        bp:FindingKind ;
+    rdfs:label "ScientificReview" .
+
+bp:SequenceFinding a owl:NamedIndividual,
+        bp:FindingKind ;
+    rdfs:label "SequenceFinding" .
+
+bp:Skipped a owl:NamedIndividual,
+        bp:ExecutionStatusKind ;
+    rdfs:label "Skipped" .
+
+bp:Soft a owl:NamedIndividual,
+        bp:RequirementModality ;
+    rdfs:label "Soft" .
+
+bp:StateFinding a owl:NamedIndividual,
+        bp:FindingKind ;
+    rdfs:label "StateFinding" .
+
+bp:StockToDiluent a owl:NamedIndividual,
+        bp:RatioBasis ;
+    rdfs:label "StockToDiluent" .
+
+bp:StockToFinal a owl:NamedIndividual,
+        bp:RatioBasis ;
+    rdfs:label "StockToFinal" .
+
+bp:Substitution a owl:NamedIndividual,
+        bp:AssessmentKind ;
+    rdfs:label "Substitution" .
+
+bp:Unresolved a owl:NamedIndividual,
+        bp:FieldStatus ;
+    rdfs:label "Unresolved" .
+
+bp:about a owl:ObjectProperty ;
+    rdfs:label "about"@en .
+
+bp:aboutStep a owl:ObjectProperty ;
+    rdfs:label "about Step"@en ;
+    rdfs:domain bp:StepExecutionStatus ;
+    rdfs:range bp:StepSpec .
+
+bp:affects a owl:ObjectProperty ;
+    rdfs:label "affects"@en .
+
+bp:allowsEditOf a owl:ObjectProperty ;
+    rdfs:label "allows Edit Of"@en .
+
+bp:appliesCandidate a owl:ObjectProperty ;
+    rdfs:label "applies Candidate"@en ;
+    rdfs:domain bp:ProtocolRepair ;
+    rdfs:range bp:RepairCandidate .
+
+bp:appliesIn a owl:ObjectProperty ;
+    rdfs:label "applies In"@en ;
+    rdfs:domain bp:ExperimentalRecommendation ;
+    rdfs:range bp:ExperimentalContext .
+
+bp:appliesTo a owl:ObjectProperty ;
+    rdfs:label "applies To"@en .
+
+bp:approvalStatus a owl:DatatypeProperty ;
+    rdfs:label "approval Status"@en ;
+    rdfs:range xsd:string .
+
+bp:approvesVersion a owl:ObjectProperty ;
+    rdfs:label "approves Version"@en ;
+    rdfs:domain bp:ApprovalDecision ;
+    rdfs:range bp:PlanVersion .
+
+bp:baseDigest a owl:DatatypeProperty ;
+    rdfs:label "base Digest"@en ;
+    rdfs:range xsd:string .
+
+bp:bindsItem a owl:ObjectProperty ;
+    rdfs:label "binds Item"@en ;
+    rdfs:domain bp:MaterialBinding ;
+    rdfs:range bp:PhysicalItem .
+
+bp:bindsType a owl:ObjectProperty ;
+    rdfs:label "binds Type"@en ;
+    rdfs:domain bp:MaterialBinding ;
+    rdfs:range bp:CanonicalTypeRef .
+
+bp:candidateAssertion a owl:ObjectProperty ;
+    rdfs:label "candidate Assertion"@en ;
+    rdfs:domain bp:ExtractionCandidate ;
+    rdfs:range bp:ScientificAssertion .
+
+bp:candidateRevision a owl:ObjectProperty ;
+    rdfs:label "candidate Revision"@en ;
+    rdfs:domain bp:RepairOutcome ;
+    rdfs:range bp:PlanVersion .
+
+bp:candidateVersion a owl:ObjectProperty ;
+    rdfs:label "candidate Version"@en ;
+    rdfs:domain bp:ProtocolAlternative ;
+    rdfs:range bp:PlanVersion .
+
+bp:checks a owl:ObjectProperty ;
+    rdfs:label "checks"@en .
+
+bp:compares a owl:ObjectProperty ;
+    rdfs:label "compares"@en ;
+    rdfs:domain bp:ConflictAssessment ;
+    rdfs:range bp:ExperimentalRecommendation .
+
+bp:comparesObservation a owl:ObjectProperty ;
+    rdfs:label "compares Observation"@en ;
+    rdfs:domain bp:OutcomeComparison ;
+    rdfs:range bp:Observation .
+
+bp:comparisonContext a owl:ObjectProperty ;
+    rdfs:label "comparison Context"@en ;
+    rdfs:domain bp:OutcomeComparison ;
+    rdfs:range bp:ExperimentalContext .
+
+bp:competencyQuestionID a owl:AnnotationProperty .
+
+bp:conceptID a owl:AnnotationProperty .
+
+bp:confidence a owl:DatatypeProperty ;
+    rdfs:label "confidence"@en ;
+    rdfs:range xsd:decimal .
+
+bp:considersOutcome a owl:ObjectProperty ;
+    rdfs:label "considers Outcome"@en ;
+    rdfs:domain bp:ApprovalDecision ;
+    rdfs:range bp:RepairOutcome .
+
+bp:consumer a owl:ObjectProperty ;
+    rdfs:label "consumer"@en ;
+    rdfs:domain bp:ExperimentalDependency ;
+    rdfs:range bp:StepSpec .
+
+bp:describes a owl:ObjectProperty ;
+    rdfs:label "describes"@en .
+
+bp:describesActionType a owl:ObjectProperty ;
+    rdfs:label "describes Action Type"@en ;
+    rdfs:domain bp:StepSpec ;
+    rdfs:range bp:ActionTypeRef .
+
+bp:describesExpectedState a owl:ObjectProperty ;
+    rdfs:label "describes Expected State"@en ;
+    rdfs:domain bp:EffectExpression ;
+    rdfs:range bp:ExpectedState .
+
+bp:describesRequiredState a owl:ObjectProperty ;
+    rdfs:label "describes Required State"@en ;
+    rdfs:domain bp:PreconditionExpression ;
+    rdfs:range bp:StateDescription .
+
+bp:describesStep a owl:ObjectProperty ;
+    rdfs:label "describes Step"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( bp:ParameterBinding bp:TransferSpec ) ] ;
+    rdfs:range bp:StepSpec .
+
+bp:describesTransition a owl:ObjectProperty ;
+    rdfs:label "describes Transition"@en ;
+    rdfs:domain bp:StepSpec ;
+    rdfs:range bp:StateTransition .
+
+bp:destinationContainer a owl:ObjectProperty ;
+    rdfs:label "destination Container"@en ;
+    rdfs:domain bp:TransferSpec ;
+    rdfs:range bp:ContainerRef .
+
+bp:directlyPrecedes a owl:AsymmetricProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "directly Precedes"@en ;
+    rdfs:domain bp:StepSpec ;
+    rdfs:range bp:StepSpec .
+
+bp:evaluatesCandidate a owl:ObjectProperty ;
+    rdfs:label "evaluates Candidate"@en ;
+    rdfs:domain bp:RepairOutcome ;
+    rdfs:range bp:RepairCandidate .
+
+bp:exactQuote a owl:DatatypeProperty ;
+    rdfs:label "exact Quote"@en ;
+    rdfs:range xsd:string .
+
+bp:expectsState a owl:ObjectProperty ;
+    rdfs:label "expects State"@en ;
+    rdfs:domain bp:StateTransition ;
+    rdfs:range bp:ExpectedState .
+
+bp:expressionText a owl:DatatypeProperty ;
+    rdfs:label "expression Text"@en ;
+    rdfs:range xsd:string .
+
+bp:externalIRI a owl:DatatypeProperty ;
+    rdfs:label "external IRI"@en ;
+    rdfs:range xsd:anyURI .
+
+bp:forBinding a owl:ObjectProperty ;
+    rdfs:label "for Binding"@en ;
+    rdfs:domain bp:ParameterBinding ;
+    rdfs:range bp:MaterialBinding .
+
+bp:hasActivity a owl:ObjectProperty ;
+    rdfs:label "has Activity"@en ;
+    rdfs:domain bp:RunRecord ;
+    rdfs:range bp:RunActivity .
+
+bp:hasActualInterval a owl:ObjectProperty ;
+    rdfs:label "has Actual Interval"@en ;
+    rdfs:domain bp:RunActivity ;
+    rdfs:range time:Interval .
+
+bp:hasAssessmentKind a owl:ObjectProperty ;
+    rdfs:label "has Assessment Kind"@en ;
+    rdfs:domain bp:QualifiedAssessment ;
+    rdfs:range bp:AssessmentKind .
+
+bp:hasBasis a owl:ObjectProperty ;
+    rdfs:label "has Basis"@en ;
+    rdfs:domain bp:DilutionSpecification ;
+    rdfs:range bp:RatioBasis .
+
+bp:hasBinding a owl:ObjectProperty ;
+    rdfs:label "has Binding"@en ;
+    rdfs:domain bp:StepSpec ;
+    rdfs:range bp:MaterialBinding .
+
+bp:hasCanonicalTypeRef a owl:ObjectProperty ;
+    rdfs:label "has Canonical Type Ref"@en ;
+    rdfs:domain bp:PhysicalItem ;
+    rdfs:range bp:CanonicalTypeRef .
+
+bp:hasCondition a owl:ObjectProperty ;
+    rdfs:label "has Condition"@en .
+
+bp:hasDilution a owl:ObjectProperty ;
+    rdfs:label "has Dilution"@en ;
+    rdfs:domain bp:ParameterBinding ;
+    rdfs:range bp:DilutionSpecification .
+
+bp:hasEffect a owl:ObjectProperty ;
+    rdfs:label "has Effect"@en ;
+    rdfs:domain bp:StepSpec ;
+    rdfs:range bp:EffectExpression .
+
+bp:hasEvidence a owl:ObjectProperty ;
+    rdfs:label "has Evidence"@en .
+
+bp:hasEvidenceType a owl:ObjectProperty ;
+    rdfs:label "has Evidence Type"@en ;
+    rdfs:domain bp:EvidenceRecord ;
+    rdfs:range bp:EvidenceTypeRef .
+
+bp:hasExecutionStatus a owl:ObjectProperty ;
+    rdfs:label "has Execution Status"@en ;
+    rdfs:domain bp:StepExecutionStatus ;
+    rdfs:range bp:ExecutionStatusKind .
+
+bp:hasExpression a owl:ObjectProperty ;
+    rdfs:label "has Expression"@en ;
+    rdfs:domain bp:ApplicabilityCondition ;
+    rdfs:range bp:ConditionExpression .
+
+bp:hasFinding a owl:ObjectProperty ;
+    rdfs:label "has Finding"@en ;
+    rdfs:domain bp:RepairOutcome ;
+    rdfs:range bp:ValidationFinding .
+
+bp:hasFindingKind a owl:ObjectProperty ;
+    rdfs:label "has Finding Kind"@en ;
+    rdfs:domain bp:ValidationFinding ;
+    rdfs:range bp:FindingKind .
+
+bp:hasGuard a owl:ObjectProperty ;
+    rdfs:label "has Guard"@en ;
+    rdfs:domain bp:ControlFlow ;
+    rdfs:range bp:Guard .
+
+bp:hasImpact a owl:ObjectProperty ;
+    rdfs:label "has Impact"@en ;
+    rdfs:domain bp:RepairCandidate ;
+    rdfs:range bp:ImpactAssessment .
+
+bp:hasInputVar a owl:ObjectProperty ;
+    rdfs:label "has Input Var"@en ;
+    rdfs:domain bp:StepSpec ;
+    rdfs:range bp:Variable .
+
+bp:hasJustification a owl:ObjectProperty ;
+    rdfs:label "has Justification"@en ;
+    rdfs:domain bp:RepairCandidate ;
+    rdfs:range bp:RepairJustification .
+
+bp:hasLotRecord a owl:ObjectProperty ;
+    rdfs:label "has Lot Record"@en ;
+    rdfs:domain bp:PhysicalItem ;
+    rdfs:range bp:LotRecord .
+
+bp:hasMappingCandidate a owl:ObjectProperty ;
+    rdfs:label "has Mapping Candidate"@en ;
+    rdfs:domain bp:ExtractionCandidate ;
+    rdfs:range bp:MappingCandidate .
+
+bp:hasMeasuredValue a owl:ObjectProperty ;
+    rdfs:label "has Measured Value"@en ;
+    rdfs:domain bp:Observation ;
+    rdfs:range qudt:QuantityValue .
+
+bp:hasMention a owl:ObjectProperty ;
+    rdfs:label "has Mention"@en ;
+    rdfs:domain bp:ExtractionCandidate ;
+    rdfs:range bp:SourceMention .
+
+bp:hasModality a owl:ObjectProperty ;
+    rdfs:label "has Modality"@en ;
+    rdfs:domain bp:Requirement ;
+    rdfs:range bp:RequirementModality .
+
+bp:hasObjective a owl:ObjectProperty ;
+    rdfs:label "has Objective"@en .
+
+bp:hasOperation a owl:ObjectProperty ;
+    rdfs:label "has Operation"@en ;
+    rdfs:domain bp:PatchArtifact ;
+    rdfs:range bp:PatchOperation .
+
+bp:hasOrigin a owl:ObjectProperty ;
+    rdfs:label "has Origin"@en ;
+    rdfs:domain bp:ScientificAssertion ;
+    rdfs:range bp:AssertionOrigin .
+
+bp:hasOutputVar a owl:ObjectProperty ;
+    rdfs:label "has Output Var"@en ;
+    rdfs:domain bp:StepSpec ;
+    rdfs:range bp:Variable .
+
+bp:hasParameter a owl:ObjectProperty ;
+    rdfs:label "has Parameter"@en ;
+    rdfs:domain bp:StepSpec ;
+    rdfs:range bp:ParameterBinding .
+
+bp:hasPatch a owl:ObjectProperty ;
+    rdfs:label "has Patch"@en ;
+    rdfs:domain bp:RepairCandidate ;
+    rdfs:range bp:PatchArtifact .
+
+bp:hasPrecondition a owl:ObjectProperty ;
+    rdfs:label "has Precondition"@en ;
+    rdfs:domain bp:StepSpec ;
+    rdfs:range bp:PreconditionExpression .
+
+bp:hasPreservationRequirement a owl:ObjectProperty ;
+    rdfs:label "has Preservation Requirement"@en ;
+    rdfs:domain bp:RepairCandidate ;
+    rdfs:range bp:PreservationRequirement .
+
+bp:hasProductRecord a owl:ObjectProperty ;
+    rdfs:label "has Product Record"@en ;
+    rdfs:domain bp:PhysicalItem ;
+    rdfs:range bp:ProductRecord .
+
+bp:hasProtectedElement a owl:ObjectProperty ;
+    rdfs:label "has Protected Element"@en .
+
+bp:hasQuality a owl:ObjectProperty ;
+    rdfs:label "has Quality"@en ;
+    rdfs:domain bp:PhysicalItem ;
+    rdfs:range bp:MaterialQuality .
+
+bp:hasQuantityKind a owl:ObjectProperty ;
+    rdfs:label "has Quantity Kind"@en ;
+    rdfs:domain bp:ParameterBinding ;
+    rdfs:range qudt:QuantityKind .
+
+bp:hasReportResult a owl:ObjectProperty ;
+    rdfs:label "has Report Result"@en .
+
+bp:hasRequiredKind a owl:ObjectProperty ;
+    rdfs:label "has Required Kind"@en ;
+    rdfs:domain bp:ParameterBinding ;
+    rdfs:range qudt:QuantityKind .
+
+bp:hasRequirement a owl:ObjectProperty ;
+    rdfs:label "has Requirement"@en ;
+    rdfs:domain bp:PlanVersion ;
+    rdfs:range bp:Requirement .
+
+bp:hasReviewStatus a owl:ObjectProperty ;
+    rdfs:label "has Review Status"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( bp:ExtractionCandidate bp:ValidationFinding ) ] ;
+    rdfs:range bp:ReviewStatus .
+
+bp:hasRoleType a owl:ObjectProperty ;
+    rdfs:label "has Role Type"@en ;
+    rdfs:domain bp:MaterialBinding ;
+    rdfs:range bp:RoleType .
+
+bp:hasScope a owl:ObjectProperty ;
+    rdfs:label "has Scope"@en ;
+    rdfs:domain bp:RepairCandidate ;
+    rdfs:range bp:RepairScope .
+
+bp:hasSelector a owl:ObjectProperty ;
+    rdfs:label "has Selector"@en ;
+    rdfs:domain bp:SourcePassage ;
+    rdfs:range oa:Selector .
+
+bp:hasStatus a owl:ObjectProperty ;
+    rdfs:label "has Status"@en ;
+    rdfs:domain bp:UnresolvedField ;
+    rdfs:range bp:FieldStatus .
+
+bp:hasStep a owl:ObjectProperty ;
+    rdfs:label "has Step"@en ;
+    rdfs:domain bp:PlanVersion ;
+    rdfs:range bp:StepSpec .
+
+bp:hasStepStatus a owl:ObjectProperty ;
+    rdfs:label "has Step Status"@en ;
+    rdfs:domain bp:RunRecord ;
+    rdfs:range bp:StepExecutionStatus .
+
+bp:hasUnresolvedField a owl:ObjectProperty ;
+    rdfs:label "has Unresolved Field"@en ;
+    rdfs:domain bp:ExtractionCandidate ;
+    rdfs:range bp:UnresolvedField .
+
+bp:hasValue a owl:ObjectProperty ;
+    rdfs:label "has Value"@en .
+
+bp:identifier a owl:DatatypeProperty ;
+    rdfs:label "identifier"@en ;
+    rdfs:range xsd:string .
+
+bp:implementsVersion a owl:ObjectProperty ;
+    rdfs:label "implements Version"@en ;
+    rdfs:domain bp:RunRecord ;
+    rdfs:range bp:PlanVersion .
+
+bp:inContext a owl:ObjectProperty ;
+    rdfs:label "in Context"@en .
+
+bp:inPassage a owl:ObjectProperty ;
+    rdfs:label "in Passage"@en ;
+    rdfs:domain bp:SourceMention ;
+    rdfs:range bp:SourcePassage .
+
+bp:instantiatedAs a owl:ObjectProperty ;
+    rdfs:label "instantiated As"@en ;
+    rdfs:domain bp:ProtocolTemplate ;
+    rdfs:range bp:PlanVersion .
+
+bp:intendedDuration a owl:ObjectProperty ;
+    rdfs:label "intended Duration"@en ;
+    rdfs:domain bp:StepSpec ;
+    rdfs:range time:Duration .
+
+bp:mapsTo a owl:ObjectProperty ;
+    rdfs:label "maps To"@en ;
+    rdfs:domain bp:MappingCandidate ;
+    rdfs:range bp:CanonicalTypeRef .
+
+bp:object a owl:ObjectProperty ;
+    rdfs:label "object"@en .
+
+bp:observedInContext a owl:ObjectProperty ;
+    rdfs:label "observed In Context"@en ;
+    rdfs:domain bp:Observation ;
+    rdfs:range bp:ExperimentalContext .
+
+bp:operationKind a owl:DatatypeProperty ;
+    rdfs:label "operation Kind"@en ;
+    rdfs:range xsd:string .
+
+bp:outcomeStatus a owl:DatatypeProperty ;
+    rdfs:label "outcome Status"@en ;
+    rdfs:range xsd:string .
+
+bp:partOfVersion a owl:ObjectProperty ;
+    rdfs:label "part Of Version"@en ;
+    rdfs:domain bp:SourcePassage ;
+    rdfs:range bp:VersionedSourceDocument .
+
+bp:patchText a owl:DatatypeProperty ;
+    rdfs:label "patch Text"@en ;
+    rdfs:range xsd:string .
+
+bp:patternID a owl:AnnotationProperty .
+
+bp:potentiallyAffects a owl:ObjectProperty ;
+    rdfs:label "potentially Affects"@en .
+
+bp:priority a owl:DatatypeProperty ;
+    rdfs:label "priority"@en ;
+    rdfs:range xsd:integer .
+
+bp:producer a owl:ObjectProperty ;
+    rdfs:label "producer"@en ;
+    rdfs:domain bp:ExperimentalDependency ;
+    rdfs:range bp:StepSpec .
+
+bp:proposesAlternative a owl:ObjectProperty ;
+    rdfs:label "proposes Alternative"@en ;
+    rdfs:domain bp:AdaptationRequest ;
+    rdfs:range bp:ProtocolAlternative .
+
+bp:protects a owl:ObjectProperty ;
+    rdfs:label "protects"@en ;
+    rdfs:domain bp:PreservationRequirement ;
+    rdfs:range bp:ProtectedCommitment .
+
+bp:ratioDenominator a owl:DatatypeProperty ;
+    rdfs:label "ratio Denominator"@en ;
+    rdfs:range xsd:decimal .
+
+bp:ratioNumerator a owl:DatatypeProperty ;
+    rdfs:label "ratio Numerator"@en ;
+    rdfs:range xsd:decimal .
+
+bp:rationale a owl:DatatypeProperty ;
+    rdfs:label "rationale"@en ;
+    rdfs:range xsd:string .
+
+bp:recordsDeviation a owl:ObjectProperty ;
+    rdfs:label "records Deviation"@en ;
+    rdfs:domain bp:StepExecutionStatus ;
+    rdfs:range bp:ExecutionDeviation .
+
+bp:requirementID a owl:AnnotationProperty .
+
+bp:requiresState a owl:ObjectProperty ;
+    rdfs:label "requires State"@en ;
+    rdfs:domain bp:StateTransition ;
+    rdfs:range bp:StateDescription .
+
+bp:severity a owl:DatatypeProperty ;
+    rdfs:label "severity"@en ;
+    rdfs:range xsd:string .
+
+bp:sourceContainer a owl:ObjectProperty ;
+    rdfs:label "source Container"@en ;
+    rdfs:domain bp:TransferSpec ;
+    rdfs:range bp:ContainerRef .
+
+bp:sourceOffsetEnd a owl:DatatypeProperty ;
+    rdfs:label "source Offset End"@en ;
+    rdfs:range xsd:nonNegativeInteger .
+
+bp:sourceOffsetStart a owl:DatatypeProperty ;
+    rdfs:label "source Offset Start"@en ;
+    rdfs:range xsd:nonNegativeInteger .
+
+bp:sourceStep a owl:ObjectProperty ;
+    rdfs:label "source Step"@en ;
+    rdfs:domain bp:ControlFlow ;
+    rdfs:range bp:StepSpec .
+
+bp:subject a owl:ObjectProperty ;
+    rdfs:label "subject"@en .
+
+bp:supportedBy a owl:ObjectProperty ;
+    rdfs:label "supported By"@en ;
+    rdfs:domain bp:ExperimentalRecommendation ;
+    rdfs:range bp:ScientificAssertion .
+
+bp:supportsRecommendation a owl:ObjectProperty ;
+    rdfs:label "supports Recommendation"@en ;
+    rdfs:domain bp:ParameterBinding ;
+    rdfs:range bp:ExperimentalRecommendation ;
+    owl:inverseOf bp:recommends .
+
+bp:targetStep a owl:ObjectProperty ;
+    rdfs:label "target Step"@en ;
+    rdfs:domain bp:ControlFlow ;
+    rdfs:range bp:StepSpec .
+
+bp:targetVolume a owl:ObjectProperty ;
+    rdfs:label "target Volume"@en ;
+    rdfs:domain bp:DilutionSpecification ;
+    rdfs:range qudt:QuantityValue .
+
+bp:targetsFinding a owl:ObjectProperty ;
+    rdfs:label "targets Finding"@en ;
+    rdfs:domain bp:RepairCandidate ;
+    rdfs:range bp:ValidationFinding .
+
+bp:targetsVersion a owl:ObjectProperty ;
+    rdfs:label "targets Version"@en ;
+    rdfs:domain bp:RepairCandidate ;
+    rdfs:range bp:PlanVersion .
+
+bp:usesAssumption a owl:ObjectProperty ;
+    rdfs:label "uses Assumption"@en ;
+    rdfs:domain bp:ResourceTimeEstimate ;
+    rdfs:range bp:EstimateAssumption .
+
+bp:usesResourceObservation a owl:ObjectProperty ;
+    rdfs:label "uses Resource Observation"@en ;
+    rdfs:domain bp:Requirement ;
+    rdfs:range bp:ResourceObservation .
+
+bp:versionIdentifier a owl:DatatypeProperty ;
+    rdfs:label "version Identifier"@en ;
+    rdfs:range xsd:string .
+
+bp:viaVariable a owl:ObjectProperty ;
+    rdfs:label "via Variable"@en ;
+    rdfs:domain bp:ExperimentalDependency ;
+    rdfs:range bp:Variable .
+
+bp:violates a owl:ObjectProperty ;
+    rdfs:label "violates"@en ;
+    rdfs:domain bp:ValidationFinding ;
+    rdfs:range bp:Requirement .
+
+bp:yields a owl:ObjectProperty ;
+    rdfs:label "yields"@en ;
+    rdfs:domain bp:AdaptationRequest ;
+    rdfs:range bp:Requirement .
+
+time:Duration a owl:Class ;
+    bp:competencyQuestionID "CQ05" ;
+    bp:conceptID "C013" ;
+    bp:patternID "P04" ;
+    bp:requirementID "FR03" .
+
+time:Interval a owl:Class .
+
+oa:Selector a owl:Class .
+
+bp:ActionTypeRef a owl:Class ;
+    rdfs:label "Action Type Ref"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M01> .
+
+bp:ApplicabilityCondition a owl:Class ;
+    rdfs:label "Applicability Condition"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ApplicabilityCondition. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> ;
+    bp:competencyQuestionID "CQ11" ;
+    bp:conceptID "C026" ;
+    bp:patternID "P07" ;
+    bp:requirementID "FR05",
+        "FR07" .
+
+bp:ConflictAssessment a owl:Class ;
+    rdfs:label "Conflict Assessment"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ConflictingRecommendation. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> ;
+    bp:competencyQuestionID "CQ11" ;
+    bp:conceptID "C039" ;
+    bp:patternID "P08" ;
+    bp:requirementID "FR05" .
+
+bp:EquipmentTypeRef a owl:Class ;
+    rdfs:label "Equipment Type Ref"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Equipment / container. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> ;
+    rdfs:subClassOf bp:CanonicalTypeRef ;
+    bp:competencyQuestionID "CQ03",
+        "CQ04" ;
+    bp:conceptID "C007" ;
+    bp:patternID "P02" ;
+    bp:requirementID "FR02" .
+
+bp:EstimateAssumption a owl:Class ;
+    rdfs:label "Estimate Assumption"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M08> .
+
+bp:EvidenceRecord a owl:Class ;
+    rdfs:label "Evidence Record"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Scientific evidence and evidence type. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> ;
+    bp:competencyQuestionID "CQ10",
+        "CQ11" ;
+    bp:conceptID "C041" ;
+    bp:patternID "P10" ;
+    bp:requirementID "FR05" .
+
+bp:EvidenceTypeRef a owl:Class ;
+    rdfs:label "Evidence Type Ref"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> .
+
+bp:ExecutionDeviation a owl:Class ;
+    rdfs:label "Execution Deviation"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Execution deviation. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M08> ;
+    bp:competencyQuestionID "CQ20" ;
+    bp:conceptID "C067" ;
+    bp:patternID "P15" ;
+    bp:requirementID "FR11" .
+
+bp:ExtractionActivity a owl:Class ;
+    rdfs:label "Extraction Activity"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Agent / extraction / approval provenance. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> ;
+    rdfs:subClassOf prov:Activity ;
+    bp:competencyQuestionID "CQ12",
+        "CQ19" ;
+    bp:conceptID "C048" ;
+    bp:patternID "P11" ;
+    bp:requirementID "FR06",
+        "FR10" .
+
+bp:Guard a owl:Class ;
+    rdfs:label "Guard"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M04> ;
+    rdfs:subClassOf bp:ConditionExpression .
+
+bp:ImpactAssessment a owl:Class ;
+    rdfs:label "Impact Assessment"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ChangeImpact. See metadata/traceability.csv for scope."@en,
+        "Record of potential downstream effects; reachability does not itself establish a confirmed effect."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> ;
+    bp:competencyQuestionID "CQ09",
+        "CQ16" ;
+    bp:conceptID "C061" ;
+    bp:patternID "P14" ;
+    bp:requirementID "FR09" .
+
+bp:LotRecord a owl:Class ;
+    rdfs:label "Lot Record"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> .
+
+bp:MaterialQuality a owl:Class ;
+    rdfs:label "Material Quality"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Material quality. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> ;
+    bp:competencyQuestionID "CQ03",
+        "CQ08" ;
+    bp:conceptID "C010" ;
+    bp:patternID "P02" ;
+    bp:requirementID "FR02" .
+
+bp:PatchOperation a owl:Class ;
+    rdfs:label "Patch Operation"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> .
+
+bp:ProductRecord a owl:Class ;
+    rdfs:label "Product Record"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> .
+
+bp:ProtectedCommitment a owl:Class ;
+    rdfs:label "Protected Commitment"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> .
+
+bp:ProtocolTemplate a owl:Class ;
+    rdfs:label "Protocol Template"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Protocol template. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M01> ;
+    rdfs:subClassOf prov:Entity,
+        bp:PlanElement ;
+    owl:disjointWith bp:PlanVersion ;
+    bp:competencyQuestionID "CQ01" ;
+    bp:conceptID "C002" ;
+    bp:patternID "P01" ;
+    bp:requirementID "FR01" .
+
+bp:QualifiedAssessment a owl:Class ;
+    rdfs:label "Qualified Assessment"@en ;
+    rdfs:comment "Contextual assessment of compatibility, incompatibility or substitution, not an unconditional relationship."@en,
+        "Local representation of D2 requirement(s): ExperimentalCompatibility; ExperimentalIncompatibility; ConditionalSubstitution. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> ;
+    bp:competencyQuestionID "CQ11",
+        "CQ14",
+        "CQ16",
+        "CQ17" ;
+    bp:conceptID "C027",
+        "C028",
+        "C029" ;
+    bp:patternID "P08" ;
+    bp:requirementID "FR05",
+        "FR07",
+        "FR09" .
+
+bp:RepairJustification a owl:Class ;
+    rdfs:label "Repair Justification"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): RepairJustification. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> ;
+    bp:competencyQuestionID "CQ17",
+        "CQ19" ;
+    bp:conceptID "C063" ;
+    bp:patternID "P14" ;
+    bp:requirementID "FR09",
+        "FR10" .
+
+bp:RepairScope a owl:Class ;
+    rdfs:label "Repair Scope"@en ;
+    rdfs:comment "Explicit collection of plan elements whose modification is permitted in a repair proposal."@en,
+        "Local representation of D2 requirement(s): RepairScope. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> ;
+    bp:competencyQuestionID "CQ16",
+        "CQ18" ;
+    bp:conceptID "C060" ;
+    bp:patternID "P13" ;
+    bp:requirementID "FR09" .
+
+bp:ResourceObservation a owl:Class ;
+    rdfs:label "Resource Observation"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> .
+
+bp:ResourceTimeEstimate a owl:Class ;
+    rdfs:label "Resource Time Estimate"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Resource/time estimate. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M08> ;
+    bp:competencyQuestionID "CQ22" ;
+    bp:conceptID "C070" ;
+    bp:patternID "P16" ;
+    bp:requirementID "FR12" .
+
+bp:RoleType a owl:Class ;
+    rdfs:label "Role Type"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Experimental role. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> ;
+    bp:competencyQuestionID "CQ03" ;
+    bp:conceptID "C008" ;
+    bp:patternID "P02" ;
+    bp:requirementID "FR02" .
+
+bp:VersionedSourceDocument a owl:Class ;
+    rdfs:label "Versioned Source Document"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> ;
+    rdfs:subClassOf prov:Entity .
+
+bp:recommends a owl:ObjectProperty ;
+    rdfs:label "recommends"@en ;
+    rdfs:domain bp:ExperimentalRecommendation ;
+    rdfs:range bp:ParameterBinding .
+
+qudt:QuantityKind a owl:Class .
+
+qudt:QuantityValue a owl:Class ;
+    bp:competencyQuestionID "CQ05" ;
+    bp:conceptID "C011" ;
+    bp:patternID "P03" ;
+    bp:requirementID "FR03" .
+
+bp:AdaptationRequest a owl:Class ;
+    rdfs:label "Adaptation Request"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): AdaptationRequest. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> ;
+    bp:competencyQuestionID "CQ13",
+        "CQ16" ;
+    bp:conceptID "C035" ;
+    bp:patternID "P09" ;
+    bp:requirementID "FR07",
+        "FR09" .
+
+bp:ApprovalDecision a owl:Class ;
+    rdfs:label "Approval Decision"@en ;
+    rdfs:comment "Accountable review decision concerning a specific plan version; separate from formal validation."@en,
+        "Local representation of D2 requirement(s): Protocol revision / approval. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> ;
+    rdfs:subClassOf prov:Activity ;
+    bp:competencyQuestionID "CQ18",
+        "CQ19" ;
+    bp:conceptID "C065" ;
+    bp:patternID "P15" ;
+    bp:requirementID "FR10" .
+
+bp:ContainerRef a owl:Class ;
+    rdfs:label "Container Ref"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Operational location. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M03> ;
+    bp:competencyQuestionID "CQ06" ;
+    bp:conceptID "C014" ;
+    bp:patternID "P04" ;
+    bp:requirementID "FR03" .
+
+bp:EffectExpression a owl:Class ;
+    rdfs:label "Effect Expression"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ExperimentalEffect. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M04> ;
+    rdfs:subClassOf bp:ConditionExpression ;
+    bp:competencyQuestionID "CQ08" ;
+    bp:conceptID "C022" ;
+    bp:patternID "P06" ;
+    bp:requirementID "FR04" .
+
+bp:ExpectedState a owl:Class ;
+    rdfs:label "Expected State"@en ;
+    rdfs:comment "Description of a state expected after a planned action, not an observed state."@en,
+        "Local representation of D2 requirement(s): ExpectedState. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M04> ;
+    rdfs:subClassOf bp:StateDescription ;
+    bp:competencyQuestionID "CQ08" ;
+    bp:conceptID "C019" ;
+    bp:patternID "P06" ;
+    bp:requirementID "FR04" .
+
+bp:MappingCandidate a owl:Class ;
+    rdfs:label "Mapping Candidate"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> .
+
+bp:OutcomeComparison a owl:Class ;
+    rdfs:label "Outcome Comparison"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Comparable outcomes and reproducibility. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M08> ;
+    bp:competencyQuestionID "CQ21" ;
+    bp:conceptID "C069" ;
+    bp:patternID "P16" ;
+    bp:requirementID "FR12" .
+
+bp:PatchArtifact a owl:Class ;
+    rdfs:label "Patch Artifact"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): RepairOperation. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> ;
+    rdfs:subClassOf prov:Entity ;
+    bp:competencyQuestionID "CQ17",
+        "CQ18" ;
+    bp:conceptID "C059" ;
+    bp:patternID "P13" ;
+    bp:requirementID "FR09" .
+
+bp:PreconditionExpression a owl:Class ;
+    rdfs:label "Precondition Expression"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ExperimentalPrecondition. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M04> ;
+    rdfs:subClassOf bp:ConditionExpression ;
+    bp:competencyQuestionID "CQ08" ;
+    bp:conceptID "C021" ;
+    bp:patternID "P06" ;
+    bp:requirementID "FR04" .
+
+bp:PreservationRequirement a owl:Class ;
+    rdfs:label "Preservation Requirement"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): PreservationRequirement. See metadata/traceability.csv for scope."@en,
+        "Requirement to preserve explicitly identified commitments across a revision."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> ;
+    bp:competencyQuestionID "CQ18" ;
+    bp:conceptID "C062" ;
+    bp:patternID "P14" ;
+    bp:requirementID "FR09" .
+
+bp:ProtocolAlternative a owl:Class ;
+    rdfs:label "Protocol Alternative"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ProtocolAlternative. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> ;
+    bp:competencyQuestionID "CQ17",
+        "CQ18" ;
+    bp:conceptID "C036" ;
+    bp:patternID "P09" ;
+    bp:requirementID "FR07",
+        "FR09" .
+
+bp:ProtocolRepair a owl:Class ;
+    rdfs:label "Protocol Repair"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ProtocolRepair. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> ;
+    rdfs:subClassOf prov:Activity ;
+    bp:competencyQuestionID "CQ16",
+        "CQ17" ;
+    bp:conceptID "C057" ;
+    bp:patternID "P13" ;
+    bp:requirementID "FR09" .
+
+bp:SourceMention a owl:Class ;
+    rdfs:label "Source Mention"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> .
+
+bp:UnresolvedField a owl:Class ;
+    rdfs:label "Unresolved Field"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): UnresolvedParameter; UnresolvedReference; KnowledgeGap. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> ;
+    bp:competencyQuestionID "CQ04",
+        "CQ07",
+        "CQ12" ;
+    bp:conceptID "C044",
+        "C045",
+        "C046" ;
+    bp:patternID "P11" ;
+    bp:requirementID "FR06",
+        "FR08" .
+
+bp:ControlFlow a owl:Class ;
+    rdfs:label "Control Flow"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Ordering and branching. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M04> ;
+    bp:competencyQuestionID "CQ02",
+        "CQ09" ;
+    bp:conceptID "C017" ;
+    bp:patternID "P05" ;
+    bp:requirementID "FR01",
+        "FR04" .
+
+bp:DilutionSpecification a owl:Class ;
+    rdfs:label "Dilution Specification"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Dilution and ratio semantics. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M03> ;
+    bp:competencyQuestionID "CQ05",
+        "CQ07" ;
+    bp:conceptID "C012" ;
+    bp:patternID "P03" ;
+    bp:requirementID "FR03" .
+
+bp:ExperimentalContext a owl:Class ;
+    rdfs:label "Experimental Context"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ExperimentalContext. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> ;
+    bp:competencyQuestionID "CQ11",
+        "CQ13" ;
+    bp:conceptID "C025" ;
+    bp:patternID "P07" ;
+    bp:requirementID "FR05",
+        "FR07" .
+
+bp:ExperimentalDependency a owl:Class ;
+    rdfs:label "Experimental Dependency"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ExperimentalDependency. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M04> ;
+    bp:competencyQuestionID "CQ09",
+        "CQ16" ;
+    bp:conceptID "C023" ;
+    bp:patternID "P05" ;
+    bp:requirementID "FR04" .
+
+bp:Observation a owl:Class ;
+    rdfs:label "Observation"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Observation / assay result. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M08> ;
+    bp:competencyQuestionID "CQ20",
+        "CQ21" ;
+    bp:conceptID "C068" ;
+    bp:patternID "P16" ;
+    bp:requirementID "FR11",
+        "FR12" .
+
+bp:RatioBasis a owl:Class ;
+    rdfs:label "Ratio Basis"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M03> .
+
+bp:RequirementModality a owl:Class ;
+    rdfs:label "Requirement Modality"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> .
+
+bp:RunActivity a owl:Class ;
+    rdfs:label "Run Activity"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M08> ;
+    rdfs:subClassOf prov:Activity .
+
+bp:RunRecord a owl:Class ;
+    rdfs:label "Run Record"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Execution record and planned correspondence. See metadata/traceability.csv for scope."@en,
+        "Record of execution against a specific version of a plan."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M08> ;
+    bp:competencyQuestionID "CQ20" ;
+    bp:conceptID "C066" ;
+    bp:patternID "P15" ;
+    bp:requirementID "FR11" .
+
+bp:ScientificAssertion a owl:Class ;
+    rdfs:label "Scientific Assertion"@en ;
+    rdfs:comment "A claim record whose origin and supporting evidence can be tracked independently of its truth."@en,
+        "Local representation of D2 requirement(s): ExtractedExperimentalAssertion; InferredExperimentalAssertion. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> ;
+    rdfs:subClassOf prov:Entity ;
+    bp:competencyQuestionID "CQ12" ;
+    bp:conceptID "C042",
+        "C047" ;
+    bp:patternID "P11" ;
+    bp:requirementID "FR06" .
+
+bp:SourcePassage a owl:Class ;
+    rdfs:label "Source Passage"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Source document and passage. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> ;
+    rdfs:subClassOf prov:Entity ;
+    bp:competencyQuestionID "CQ10",
+        "CQ12" ;
+    bp:conceptID "C040" ;
+    bp:patternID "P10" ;
+    bp:requirementID "FR05",
+        "FR06" .
+
+bp:StateDescription a owl:Class ;
+    rdfs:label "State Description"@en ;
+    rdfs:comment "Description of a material state in the context of a plan; not the physical material itself."@en,
+        "Local representation of D2 requirement(s): ExperimentalState. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M04> ;
+    owl:disjointWith bp:PhysicalItem ;
+    bp:competencyQuestionID "CQ08" ;
+    bp:conceptID "C018" ;
+    bp:patternID "P06" ;
+    bp:requirementID "FR04" .
+
+bp:StateTransition a owl:Class ;
+    rdfs:label "State Transition"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): StateTransition. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M04> ;
+    bp:competencyQuestionID "CQ08" ;
+    bp:conceptID "C020" ;
+    bp:patternID "P06" ;
+    bp:requirementID "FR04" .
+
+bp:TransferSpec a owl:Class ;
+    rdfs:label "Transfer Spec"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M03> .
+
+bp:Variable a owl:Class ;
+    rdfs:label "Variable"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Input/output binding. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M04> ;
+    bp:competencyQuestionID "CQ03",
+        "CQ08" ;
+    bp:conceptID "C024" ;
+    bp:patternID "P05" ;
+    bp:requirementID "FR04" .
+
+prov:Activity a owl:Class .
+
+bp:AssertionOrigin a owl:Class ;
+    rdfs:label "Assertion Origin"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> .
+
+bp:AssessmentKind a owl:Class ;
+    rdfs:label "Assessment Kind"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> .
+
+bp:ConditionExpression a owl:Class ;
+    rdfs:label "Condition Expression"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> .
+
+bp:RepairOutcome a owl:Class ;
+    rdfs:label "Repair Outcome"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): RepairOutcome. See metadata/traceability.csv for scope."@en,
+        "Recorded evaluation of a candidate, not an automatic assertion of validity or approval."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> ;
+    bp:competencyQuestionID "CQ17",
+        "CQ18" ;
+    bp:conceptID "C064" ;
+    bp:patternID "P14" ;
+    bp:requirementID "FR09",
+        "FR10" .
+
+bp:StepExecutionStatus a owl:Class ;
+    rdfs:label "Step Execution Status"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M08> .
+
+bp:ExecutionStatusKind a owl:Class ;
+    rdfs:label "Execution Status Kind"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M08> .
+
+bp:ExperimentalRecommendation a owl:Class ;
+    rdfs:label "Experimental Recommendation"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ExperimentalRecommendation; ParameterRecommendation. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> ;
+    bp:competencyQuestionID "CQ05",
+        "CQ10",
+        "CQ11" ;
+    bp:conceptID "C037",
+        "C038" ;
+    bp:patternID "P07" ;
+    bp:requirementID "FR05" .
+
+bp:ExtractionCandidate a owl:Class ;
+    rdfs:label "Extraction Candidate"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ExtractionCandidate. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> ;
+    bp:competencyQuestionID "CQ07",
+        "CQ12" ;
+    bp:conceptID "C043" ;
+    bp:patternID "P11" ;
+    bp:requirementID "FR06" .
+
+bp:FieldStatus a owl:Class ;
+    rdfs:label "Field Status"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> .
+
+bp:MaterialBinding a owl:Class ;
+    rdfs:label "Material Binding"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Canonical identity and local binding. See metadata/traceability.csv for scope."@en,
+        "Qualified association between a step, a material or equipment type, and its experimental role; may bind a specific item."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> ;
+    rdfs:subClassOf bp:PlanElement ;
+    bp:competencyQuestionID "CQ03",
+        "CQ04" ;
+    bp:conceptID "C009" ;
+    bp:patternID "P02" ;
+    bp:requirementID "FR02" .
+
+bp:PlanElement a owl:Class ;
+    rdfs:label "Plan Element"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M01> ;
+    owl:disjointWith bp:PhysicalItem,
+        bp:RunActivity .
+
+bp:Requirement a owl:Class ;
+    rdfs:label "Requirement"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ExperimentalRequirement; UserConstraint; UserPreference; ResourceConstraint. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> ;
+    bp:competencyQuestionID "CQ13",
+        "CQ14" ;
+    bp:conceptID "C030",
+        "C031",
+        "C032",
+        "C033" ;
+    bp:patternID "P09" ;
+    bp:requirementID "FR07" .
+
+bp:ReviewStatus a owl:Class ;
+    rdfs:label "Review Status"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> .
+
+bp:ValidationFinding a owl:Class ;
+    rdfs:label "Validation Finding"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ExperimentalViolation; ParameterViolation; SequenceViolation; StateViolation; ResourceViolation; EvidenceViolation; CriticalOmission; ScientificReviewRequirement. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> ;
+    bp:competencyQuestionID "CQ02",
+        "CQ07",
+        "CQ08",
+        "CQ10",
+        "CQ14",
+        "CQ15",
+        "CQ19" ;
+    bp:conceptID "C049",
+        "C050",
+        "C051",
+        "C052",
+        "C053",
+        "C054",
+        "C055",
+        "C056" ;
+    bp:patternID "P12" ;
+    bp:requirementID "FR08",
+        "FR10" .
+
+bp:CanonicalTypeRef a owl:Class ;
+    rdfs:label "Canonical Type Ref"@en ;
+    rdfs:comment "A local reference record pointing to a canonical concept IRI; not the external class or a physical item."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> ;
+    owl:disjointWith bp:PhysicalItem .
+
+prov:Entity a owl:Class .
+
+bp:FindingKind a owl:Class ;
+    rdfs:label "Finding Kind"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> .
+
+bp:ParameterBinding a owl:Class ;
+    rdfs:label "Parameter Binding"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Parameter assignment. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M03> ;
+    rdfs:subClassOf bp:PlanElement ;
+    bp:competencyQuestionID "CQ05",
+        "CQ07" ;
+    bp:conceptID "C016" ;
+    bp:patternID "P03" ;
+    bp:requirementID "FR03" .
+
+bp:PhysicalItem a owl:Class ;
+    rdfs:label "Physical Item"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M02> .
+
+bp:PlanVersion a owl:Class ;
+    rdfs:label "Plan Version"@en ;
+    rdfs:comment "An identifiable specification of a proposed experiment; not the execution of that experiment."@en,
+        "Local representation of D2 requirement(s): Versioned protocol plan. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M01> ;
+    rdfs:subClassOf prov:Entity,
+        bp:PlanElement ;
+    owl:disjointWith bp:StepSpec ;
+    bp:competencyQuestionID "CQ01",
+        "CQ19" ;
+    bp:conceptID "C003" ;
+    bp:patternID "P01" ;
+    bp:requirementID "FR01",
+        "FR10" .
+
+bp:RepairCandidate a owl:Class ;
+    rdfs:label "Repair Candidate"@en ;
+    rdfs:comment "A proposed patch associated with a precise base plan version and editable scope; not an applied or approved repair."@en,
+        "Local representation of D2 requirement(s): RepairCandidate. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M07> ;
+    owl:disjointWith bp:ProtocolRepair ;
+    bp:competencyQuestionID "CQ17" ;
+    bp:conceptID "C058" ;
+    bp:patternID "P13" ;
+    bp:requirementID "FR09" .
+
+bp:StepSpec a owl:Class ;
+    rdfs:label "Step Spec"@en ;
+    rdfs:comment "A planned experimental operation in a plan version, distinct from an actual laboratory activity."@en,
+        "Local representation of D2 requirement(s): Experimental step specification. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M01> ;
+    rdfs:subClassOf prov:Entity,
+        bp:PlanElement ;
+    bp:competencyQuestionID "CQ01",
+        "CQ02" ;
+    bp:conceptID "C004" ;
+    bp:patternID "P01" ;
+    bp:requirementID "FR01" .
+

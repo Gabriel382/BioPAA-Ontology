@@ -1,0 +1,20 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad="0.13", nodesep="0.32", ranksep="0.76", splines=polyline, outputorder=edgesfirst];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin="0.15,0.11", penwidth=1.2];
+edge [fontname="DejaVu Sans", fontsize=10, color="#657586", fontcolor="#33465A", arrowsize=0.7, penwidth=1.05];
+template [label="ProtocolTemplate\nC002", fillcolor="#E1F2EE", color="#18766B"];
+plan [label="PlanVersion\nC003", fillcolor="#E1F2EE", color="#18766B"];
+objective [label="Objective\nC001", fillcolor="#E8EFF8", color="#47688D"];
+step [label="StepSpec\nC004", fillcolor="#E1F2EE", color="#18766B"];
+action [label="ActionTypeRef", fillcolor="#E8EFF8", color="#47688D"];
+old [label="Previous PlanVersion", fillcolor="#E1F2EE", color="#18766B"];
+approval [label="ApprovalDecision (M07)", fillcolor="#F0F1F4", color="#737B8B"];
+run [label="RunRecord (M08)", fillcolor="#F0F1F4", color="#737B8B"];
+template -> plan [label="instantiatedAs"];
+plan -> objective [label="hasObjective"];
+plan -> step [label="hasStep"];
+step -> action [label="describesActionType"];
+plan -> old [label="prov:wasRevisionOf", style=dashed];
+approval -> plan [label="approvesVersion"];
+run -> plan [label="implementsVersion"];
+}

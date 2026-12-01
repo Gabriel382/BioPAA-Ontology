@@ -1,5 +1,3 @@
-# D1 Requirements
+# D1-Requirements
 
-Ontology design specification and requirements.
-
-Status: reserved for implementation or migration; no results are claimed by this directory.
+Original D1 design specification in PDF and editable DOCX. See §6 for the selected ontology engineering methodology.

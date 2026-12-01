@@ -1,0 +1,20 @@
+IRI,Declaration,Reference,Upstream version,License verification,Import status
+http://purl.org/net/p-plan#correspondsToStep,http://www.w3.org/2002/07/owl#ObjectProperty,https://www.opmw.org/model/p-plan/,Not pinned,Pending,Reference only; no upstream axioms
+http://qudt.org/schema/qudt/QuantityKind,http://www.w3.org/2002/07/owl#Class,https://qudt.org/schema/qudt/,Not pinned,Pending,Reference only; no upstream axioms
+http://qudt.org/schema/qudt/QuantityValue,http://www.w3.org/2002/07/owl#Class,https://qudt.org/schema/qudt/,Not pinned,Pending,Reference only; no upstream axioms
+http://qudt.org/schema/qudt/Unit,http://www.w3.org/2002/07/owl#Class,https://qudt.org/schema/qudt/,Not pinned,Pending,Reference only; no upstream axioms
+http://qudt.org/schema/qudt/numericValue,http://www.w3.org/2002/07/owl#DatatypeProperty,https://qudt.org/schema/qudt/,Not pinned,Pending,Reference only; no upstream axioms
+http://qudt.org/schema/qudt/unit,http://www.w3.org/2002/07/owl#ObjectProperty,https://qudt.org/schema/qudt/,Not pinned,Pending,Reference only; no upstream axioms
+http://www.w3.org/2006/time#Duration,http://www.w3.org/2002/07/owl#Class,https://www.w3.org/TR/owl-time/,Not pinned,Pending,Reference only; no upstream axioms
+http://www.w3.org/2006/time#Interval,http://www.w3.org/2002/07/owl#Class,https://www.w3.org/TR/owl-time/,Not pinned,Pending,Reference only; no upstream axioms
+http://www.w3.org/ns/oa#Selector,http://www.w3.org/2002/07/owl#Class,https://www.w3.org/TR/annotation-vocab/,Not pinned,Pending,Reference only; no upstream axioms
+http://www.w3.org/ns/prov#Activity,http://www.w3.org/2002/07/owl#Class,https://www.w3.org/TR/prov-o/,Not pinned,Pending,Reference only; no upstream axioms
+http://www.w3.org/ns/prov#Agent,http://www.w3.org/2002/07/owl#Class,https://www.w3.org/TR/prov-o/,Not pinned,Pending,Reference only; no upstream axioms
+http://www.w3.org/ns/prov#Entity,http://www.w3.org/2002/07/owl#Class,https://www.w3.org/TR/prov-o/,Not pinned,Pending,Reference only; no upstream axioms
+http://www.w3.org/ns/prov#generated,http://www.w3.org/2002/07/owl#ObjectProperty,https://www.w3.org/TR/prov-o/,Not pinned,Pending,Reference only; no upstream axioms
+http://www.w3.org/ns/prov#used,http://www.w3.org/2002/07/owl#ObjectProperty,https://www.w3.org/TR/prov-o/,Not pinned,Pending,Reference only; no upstream axioms
+http://www.w3.org/ns/prov#wasAssociatedWith,http://www.w3.org/2002/07/owl#ObjectProperty,https://www.w3.org/TR/prov-o/,Not pinned,Pending,Reference only; no upstream axioms
+http://www.w3.org/ns/prov#wasDerivedFrom,http://www.w3.org/2002/07/owl#ObjectProperty,https://www.w3.org/TR/prov-o/,Not pinned,Pending,Reference only; no upstream axioms
+http://www.w3.org/ns/prov#wasGeneratedBy,http://www.w3.org/2002/07/owl#ObjectProperty,https://www.w3.org/TR/prov-o/,Not pinned,Pending,Reference only; no upstream axioms
+http://www.w3.org/ns/prov#wasRevisionOf,http://www.w3.org/2002/07/owl#ObjectProperty,https://www.w3.org/TR/prov-o/,Not pinned,Pending,Reference only; no upstream axioms
+http://www.w3.org/ns/shacl#ValidationResult,http://www.w3.org/2002/07/owl#Class,https://www.w3.org/TR/shacl/,Not pinned,Pending,Reference only; no upstream axioms

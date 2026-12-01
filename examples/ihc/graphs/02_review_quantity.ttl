@@ -1,0 +1,184 @@
+@prefix bp: <https://example.org/biopaa/ontology#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qk: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/biopaa/d6/S02/plan> a bp:PlanVersion ;
+    rdfs:label "S02 illustrative fragment" ;
+    prov:wasDerivedFrom <https://example.org/biopaa/d6/S02/document> ;
+    bp:hasObjective <https://example.org/biopaa/d6/S02/objective> ;
+    bp:hasStep <https://example.org/biopaa/d6/S02/step1>,
+        <https://example.org/biopaa/d6/S02/step2>,
+        <https://example.org/biopaa/d6/S02/step3> ;
+    bp:versionIdentifier "v1"^^xsd:string .
+
+<https://example.org/biopaa/d6/S02/primary_claim/candidate> a bp:ExtractionCandidate ;
+    rdfs:label "Unreviewed manual extraction candidate" ;
+    prov:wasGeneratedBy <https://example.org/biopaa/d6/S02/primary_claim/extraction> ;
+    bp:candidateAssertion <https://example.org/biopaa/d6/S02/primary_claim/claim> ;
+    bp:hasMention <https://example.org/biopaa/d6/S02/primary_claim/mention> ;
+    bp:hasUnresolvedField <https://example.org/biopaa/d6/S02/unknown-ab> .
+
+<https://example.org/biopaa/d6/S02/thickness_claim/candidate> a bp:ExtractionCandidate ;
+    rdfs:label "Unreviewed manual extraction candidate" ;
+    prov:wasGeneratedBy <https://example.org/biopaa/d6/S02/thickness_claim/extraction> ;
+    bp:candidateAssertion <https://example.org/biopaa/d6/S02/thickness_claim/claim> ;
+    bp:hasMention <https://example.org/biopaa/d6/S02/thickness_claim/mention> .
+
+<https://example.org/biopaa/d6/S02/wash_claim/candidate> a bp:ExtractionCandidate ;
+    rdfs:label "Unreviewed manual extraction candidate" ;
+    prov:wasGeneratedBy <https://example.org/biopaa/d6/S02/wash_claim/extraction> ;
+    bp:candidateAssertion <https://example.org/biopaa/d6/S02/wash_claim/claim> ;
+    bp:hasMention <https://example.org/biopaa/d6/S02/wash_claim/mention> .
+
+qk:Length a qudt:QuantityKind .
+
+<https://example.org/biopaa/d6/S02/action1> a bp:ActionTypeRef ;
+    rdfs:label "Sectioning" .
+
+<https://example.org/biopaa/d6/S02/action2> a bp:ActionTypeRef ;
+    rdfs:label "Primary antibody application" .
+
+<https://example.org/biopaa/d6/S02/action3> a bp:ActionTypeRef ;
+    rdfs:label "Washing" .
+
+<https://example.org/biopaa/d6/S02/objective> a bp:Objective ;
+    rdfs:label "Represent selected paraffin-IHC table entries" .
+
+<https://example.org/biopaa/d6/S02/primary_claim/claim> a bp:ScientificAssertion ;
+    rdfs:label "Primary antibody application is listed" ;
+    prov:wasDerivedFrom <https://example.org/biopaa/d6/S02/passage2> ;
+    bp:about <https://example.org/biopaa/d6/S02/step2> ;
+    bp:hasEvidence <https://example.org/biopaa/d6/S02/primary_claim/evidence> ;
+    bp:hasOrigin bp:Extracted .
+
+<https://example.org/biopaa/d6/S02/primary_claim/evidence> a bp:EvidenceRecord ;
+    rdfs:label "Source excerpt, manually transcribed" ;
+    prov:wasDerivedFrom <https://example.org/biopaa/d6/S02/passage2> .
+
+<https://example.org/biopaa/d6/S02/primary_claim/extraction> a bp:ExtractionActivity ;
+    rdfs:label "Manual mapping for D6" .
+
+<https://example.org/biopaa/d6/S02/primary_claim/mention> a bp:SourceMention ;
+    bp:inPassage <https://example.org/biopaa/d6/S02/passage2> .
+
+<https://example.org/biopaa/d6/S02/step1> a bp:StepSpec ;
+    rdfs:label "Sectioning" ;
+    bp:describesActionType <https://example.org/biopaa/d6/S02/action1> ;
+    bp:hasBinding <https://example.org/biopaa/d6/S02/tissue/binding> ;
+    bp:hasParameter <https://example.org/biopaa/d6/S02/thickness> .
+
+<https://example.org/biopaa/d6/S02/thickness/quantity> a qudt:QuantityValue ;
+    rdfs:label "Reported typical section thickness value" ;
+    qudt:numericValue 4.0 ;
+    qudt:unit unit:MicroM .
+
+<https://example.org/biopaa/d6/S02/thickness_claim/claim> a bp:ScientificAssertion ;
+    rdfs:label "Table reports typical thickness, not a universal bound" ;
+    prov:wasDerivedFrom <https://example.org/biopaa/d6/S02/passage1> ;
+    bp:about <https://example.org/biopaa/d6/S02/thickness> ;
+    bp:hasEvidence <https://example.org/biopaa/d6/S02/thickness_claim/evidence> ;
+    bp:hasOrigin bp:Extracted .
+
+<https://example.org/biopaa/d6/S02/thickness_claim/evidence> a bp:EvidenceRecord ;
+    rdfs:label "Source excerpt, manually transcribed" ;
+    prov:wasDerivedFrom <https://example.org/biopaa/d6/S02/passage1> .
+
+<https://example.org/biopaa/d6/S02/thickness_claim/extraction> a bp:ExtractionActivity ;
+    rdfs:label "Manual mapping for D6" .
+
+<https://example.org/biopaa/d6/S02/thickness_claim/mention> a bp:SourceMention ;
+    bp:inPassage <https://example.org/biopaa/d6/S02/passage1> .
+
+<https://example.org/biopaa/d6/S02/tissue/binding> a bp:MaterialBinding ;
+    rdfs:label "Paraffin tissue section (type unresolved) binding" ;
+    bp:bindsType <https://example.org/biopaa/d6/S02/tissue/type> ;
+    bp:hasRoleType <https://example.org/biopaa/d6/S02/tissue/role> .
+
+<https://example.org/biopaa/d6/S02/tissue/role> a bp:RoleType ;
+    rdfs:label "Sample" .
+
+<https://example.org/biopaa/d6/S02/tissue/type> a bp:BiologicalTypeRef ;
+    rdfs:label "Paraffin tissue section (type unresolved)" .
+
+<https://example.org/biopaa/d6/S02/unknown-ab> a bp:UnresolvedField ;
+    rdfs:label "Antibody identity and working parameters absent from selected excerpt" ;
+    bp:about <https://example.org/biopaa/d6/S02/step2> ;
+    bp:hasStatus bp:Missing .
+
+<https://example.org/biopaa/d6/S02/wash/binding> a bp:MaterialBinding ;
+    rdfs:label "TBS-T binding" ;
+    bp:bindsType <https://example.org/biopaa/d6/S02/wash/type> ;
+    bp:hasRoleType <https://example.org/biopaa/d6/S02/wash/role> .
+
+<https://example.org/biopaa/d6/S02/wash/role> a bp:RoleType ;
+    rdfs:label "Wash buffer" .
+
+<https://example.org/biopaa/d6/S02/wash/type> a bp:ReagentTypeRef ;
+    rdfs:label "TBS-T" .
+
+<https://example.org/biopaa/d6/S02/wash_claim/claim> a bp:ScientificAssertion ;
+    rdfs:label "Wash with named buffer is listed" ;
+    prov:wasDerivedFrom <https://example.org/biopaa/d6/S02/passage3> ;
+    bp:about <https://example.org/biopaa/d6/S02/step3> ;
+    bp:hasEvidence <https://example.org/biopaa/d6/S02/wash_claim/evidence> ;
+    bp:hasOrigin bp:Extracted .
+
+<https://example.org/biopaa/d6/S02/wash_claim/evidence> a bp:EvidenceRecord ;
+    rdfs:label "Source excerpt, manually transcribed" ;
+    prov:wasDerivedFrom <https://example.org/biopaa/d6/S02/passage3> .
+
+<https://example.org/biopaa/d6/S02/wash_claim/extraction> a bp:ExtractionActivity ;
+    rdfs:label "Manual mapping for D6" .
+
+<https://example.org/biopaa/d6/S02/wash_claim/mention> a bp:SourceMention ;
+    bp:inPassage <https://example.org/biopaa/d6/S02/passage3> .
+
+<https://example.org/biopaa/d6/S02/step3> a bp:StepSpec ;
+    rdfs:label "Washing" ;
+    prov:wasDerivedFrom <https://example.org/biopaa/d6/S02/passage3> ;
+    bp:describesActionType <https://example.org/biopaa/d6/S02/action3> ;
+    bp:hasBinding <https://example.org/biopaa/d6/S02/wash/binding> .
+
+<https://example.org/biopaa/d6/S02/thickness> a bp:ParameterBinding ;
+    rdfs:label "Reported typical section thickness" ;
+    prov:wasDerivedFrom <https://example.org/biopaa/d6/S02/passage1> ;
+    bp:hasQuantityKind qk:Length ;
+    bp:hasValue <https://example.org/biopaa/d6/S02/thickness/quantity> .
+
+<https://example.org/biopaa/d6/S02/step2> a bp:StepSpec ;
+    rdfs:label "Primary antibody application" ;
+    prov:wasDerivedFrom <https://example.org/biopaa/d6/S02/passage2> ;
+    bp:describesActionType <https://example.org/biopaa/d6/S02/action2> .
+
+<https://example.org/biopaa/d6/S02/document> a bp:VersionedSourceDocument ;
+    rdfs:label "Immunohistochemistry for Pathologists: Protocols, Pitfalls, and Tips (curated excerpt snapshot)" ;
+    dct:source <https://pmc.ncbi.nlm.nih.gov/articles/PMC5122731/> ;
+    prov:wasDerivedFrom <https://pmc.ncbi.nlm.nih.gov/articles/PMC5122731/> ;
+    bp:versionIdentifier "D6-excerpt-2026-12-01"^^xsd:string .
+
+<https://example.org/biopaa/d6/S02/passage1> a bp:SourcePassage ;
+    rdfs:label "Table 1, Embedding and sectioning; Add primary antibody; Wash rows; excerpt 1" ;
+    bp:exactQuote "Mostly 4 μm"^^xsd:string ;
+    bp:partOfVersion <https://example.org/biopaa/d6/S02/document> ;
+    bp:sourceOffsetEnd "11"^^xsd:nonNegativeInteger ;
+    bp:sourceOffsetStart "0"^^xsd:nonNegativeInteger .
+
+<https://example.org/biopaa/d6/S02/passage2> a bp:SourcePassage ;
+    rdfs:label "Table 1, Embedding and sectioning; Add primary antibody; Wash rows; excerpt 2" ;
+    bp:exactQuote "Add primary antibody"^^xsd:string ;
+    bp:partOfVersion <https://example.org/biopaa/d6/S02/document> ;
+    bp:sourceOffsetEnd "32"^^xsd:nonNegativeInteger ;
+    bp:sourceOffsetStart "12"^^xsd:nonNegativeInteger .
+
+<https://example.org/biopaa/d6/S02/passage3> a bp:SourcePassage ;
+    rdfs:label "Table 1, Embedding and sectioning; Add primary antibody; Wash rows; excerpt 3" ;
+    bp:exactQuote "Wash (TBS-T)"^^xsd:string ;
+    bp:partOfVersion <https://example.org/biopaa/d6/S02/document> ;
+    bp:sourceOffsetEnd "45"^^xsd:nonNegativeInteger ;
+    bp:sourceOffsetStart "33"^^xsd:nonNegativeInteger .
+

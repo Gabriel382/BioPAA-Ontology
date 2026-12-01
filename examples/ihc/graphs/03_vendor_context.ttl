@@ -1,0 +1,169 @@
+@prefix bp: <https://example.org/biopaa/ontology#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qk: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/biopaa/d6/S03/control_claim/candidate> a bp:ExtractionCandidate ;
+    rdfs:label "Unreviewed manual extraction candidate" ;
+    prov:wasGeneratedBy <https://example.org/biopaa/d6/S03/control_claim/extraction> ;
+    bp:candidateAssertion <https://example.org/biopaa/d6/S03/control_claim/claim> ;
+    bp:hasMention <https://example.org/biopaa/d6/S03/control_claim/mention> ;
+    bp:hasUnresolvedField <https://example.org/biopaa/d6/S03/control_unknown> .
+
+<https://example.org/biopaa/d6/S03/rec> a bp:ExperimentalRecommendation ;
+    rdfs:label "Vendor-context wash recommendation" ;
+    bp:appliesIn <https://example.org/biopaa/d6/S03/context> ;
+    bp:recommends <https://example.org/biopaa/d6/S03/wash_duration>,
+        <https://example.org/biopaa/d6/S03/wash_repetitions> ;
+    bp:supportedBy <https://example.org/biopaa/d6/S03/wash_claim/claim> .
+
+<https://example.org/biopaa/d6/S03/wash_claim/candidate> a bp:ExtractionCandidate ;
+    rdfs:label "Unreviewed manual extraction candidate" ;
+    prov:wasGeneratedBy <https://example.org/biopaa/d6/S03/wash_claim/extraction> ;
+    bp:candidateAssertion <https://example.org/biopaa/d6/S03/wash_claim/claim> ;
+    bp:hasMention <https://example.org/biopaa/d6/S03/wash_claim/mention> .
+
+qk:Dimensionless a qudt:QuantityKind .
+
+qk:Time a qudt:QuantityKind .
+
+<https://example.org/biopaa/d6/S03/action1> a bp:ActionTypeRef ;
+    rdfs:label "Wash" .
+
+<https://example.org/biopaa/d6/S03/applicability> a bp:ApplicabilityCondition ;
+    rdfs:label "Scope of source protocol" ;
+    bp:hasExpression <https://example.org/biopaa/d6/S03/context_expression> .
+
+<https://example.org/biopaa/d6/S03/context> a bp:ExperimentalContext ;
+    rdfs:label "Vendor chromogenic paraffin-embedded tissue workflow; no transfer assumed" ;
+    bp:hasCondition <https://example.org/biopaa/d6/S03/applicability> .
+
+<https://example.org/biopaa/d6/S03/context_expression> a bp:ConditionExpression ;
+    rdfs:label "Source workflow context" ;
+    bp:expressionText "Chromogenic IHC of paraffin-embedded tissue, within the referenced vendor workflow."^^xsd:string .
+
+<https://example.org/biopaa/d6/S03/control_claim/claim> a bp:ScientificAssertion ;
+    rdfs:label "Source describes negative control without primary antibody" ;
+    prov:wasDerivedFrom <https://example.org/biopaa/d6/S03/passage1> ;
+    bp:about <https://example.org/biopaa/d6/S03/control_req> ;
+    bp:hasEvidence <https://example.org/biopaa/d6/S03/control_claim/evidence> ;
+    bp:hasOrigin bp:Extracted .
+
+<https://example.org/biopaa/d6/S03/control_claim/evidence> a bp:EvidenceRecord ;
+    rdfs:label "Source excerpt, manually transcribed" ;
+    prov:wasDerivedFrom <https://example.org/biopaa/d6/S03/passage1> .
+
+<https://example.org/biopaa/d6/S03/control_claim/extraction> a bp:ExtractionActivity ;
+    rdfs:label "Manual mapping for D6" .
+
+<https://example.org/biopaa/d6/S03/control_claim/mention> a bp:SourceMention ;
+    bp:inPassage <https://example.org/biopaa/d6/S03/passage1> .
+
+<https://example.org/biopaa/d6/S03/control_expr> a bp:ConditionExpression ;
+    bp:expressionText "Negative control uses incubation buffer without primary antibody."^^xsd:string .
+
+<https://example.org/biopaa/d6/S03/control_unknown> a bp:UnresolvedField ;
+    rdfs:label "Control branch execution and details are not modeled in this fragment" ;
+    bp:about <https://example.org/biopaa/d6/S03/control_req> ;
+    bp:hasStatus bp:Missing .
+
+<https://example.org/biopaa/d6/S03/objective> a bp:Objective ;
+    rdfs:label "Represent selected vendor-scoped chromogenic IHC statements" .
+
+<https://example.org/biopaa/d6/S03/plan> a bp:PlanVersion ;
+    rdfs:label "S03 illustrative fragment" ;
+    prov:wasDerivedFrom <https://example.org/biopaa/d6/S03/document> ;
+    bp:hasObjective <https://example.org/biopaa/d6/S03/objective> ;
+    bp:hasRequirement <https://example.org/biopaa/d6/S03/control_req> ;
+    bp:hasStep <https://example.org/biopaa/d6/S03/step1> ;
+    bp:versionIdentifier "v1"^^xsd:string .
+
+<https://example.org/biopaa/d6/S03/step1> a bp:StepSpec ;
+    rdfs:label "Wash" ;
+    bp:describesActionType <https://example.org/biopaa/d6/S03/action1> ;
+    bp:hasBinding <https://example.org/biopaa/d6/S03/wash/binding> ;
+    bp:hasParameter <https://example.org/biopaa/d6/S03/wash_duration>,
+        <https://example.org/biopaa/d6/S03/wash_repetitions> .
+
+<https://example.org/biopaa/d6/S03/wash/binding> a bp:MaterialBinding ;
+    rdfs:label "Wash buffer (identity not resolved) binding" ;
+    bp:bindsType <https://example.org/biopaa/d6/S03/wash/type> ;
+    bp:hasRoleType <https://example.org/biopaa/d6/S03/wash/role> .
+
+<https://example.org/biopaa/d6/S03/wash/role> a bp:RoleType ;
+    rdfs:label "Wash buffer" .
+
+<https://example.org/biopaa/d6/S03/wash/type> a bp:ReagentTypeRef ;
+    rdfs:label "Wash buffer (identity not resolved)" .
+
+<https://example.org/biopaa/d6/S03/wash_claim/evidence> a bp:EvidenceRecord ;
+    rdfs:label "Source excerpt, manually transcribed" ;
+    prov:wasDerivedFrom <https://example.org/biopaa/d6/S03/passage2> .
+
+<https://example.org/biopaa/d6/S03/wash_claim/extraction> a bp:ExtractionActivity ;
+    rdfs:label "Manual mapping for D6" .
+
+<https://example.org/biopaa/d6/S03/wash_claim/mention> a bp:SourceMention ;
+    bp:inPassage <https://example.org/biopaa/d6/S03/passage2> .
+
+<https://example.org/biopaa/d6/S03/wash_duration/quantity> a qudt:QuantityValue ;
+    rdfs:label "Duration per wash value" ;
+    qudt:numericValue 5.0 ;
+    qudt:unit unit:MIN .
+
+<https://example.org/biopaa/d6/S03/wash_repetitions/quantity> a qudt:QuantityValue ;
+    rdfs:label "Number of washes value" ;
+    qudt:numericValue 3.0 ;
+    qudt:unit unit:UNITLESS .
+
+<https://example.org/biopaa/d6/S03/wash_claim/claim> a bp:ScientificAssertion ;
+    rdfs:label "Vendor describes repeated washes; duration interpreted per wash" ;
+    prov:wasDerivedFrom <https://example.org/biopaa/d6/S03/passage2> ;
+    bp:about <https://example.org/biopaa/d6/S03/wash_duration>,
+        <https://example.org/biopaa/d6/S03/wash_repetitions> ;
+    bp:hasEvidence <https://example.org/biopaa/d6/S03/wash_claim/evidence> ;
+    bp:hasOrigin bp:Extracted .
+
+<https://example.org/biopaa/d6/S03/control_req> a bp:Requirement ;
+    rdfs:label "Negative control requirement (source-scoped)" ;
+    prov:wasDerivedFrom <https://example.org/biopaa/d6/S03/passage1> ;
+    bp:appliesTo <https://example.org/biopaa/d6/S03/plan> ;
+    bp:hasCondition <https://example.org/biopaa/d6/S03/control_expr> ;
+    bp:hasModality bp:Hard .
+
+<https://example.org/biopaa/d6/S03/document> a bp:VersionedSourceDocument ;
+    rdfs:label "Chromogenic IHC Staining Protocol of Paraffin-embedded Tissue (curated excerpt snapshot)" ;
+    dct:source <https://www.rndsystems.com/resources/protocols/protocol-preparation-and-chromogenic-ihc-staining-paraffin-embedded-tissue> ;
+    prov:wasDerivedFrom <https://www.rndsystems.com/resources/protocols/protocol-preparation-and-chromogenic-ihc-staining-paraffin-embedded-tissue> ;
+    bp:versionIdentifier "D6-excerpt-2026-12-01"^^xsd:string .
+
+<https://example.org/biopaa/d6/S03/wash_duration> a bp:ParameterBinding ;
+    rdfs:label "Duration per wash" ;
+    prov:wasDerivedFrom <https://example.org/biopaa/d6/S03/passage2> ;
+    bp:hasQuantityKind qk:Time ;
+    bp:hasValue <https://example.org/biopaa/d6/S03/wash_duration/quantity> .
+
+<https://example.org/biopaa/d6/S03/wash_repetitions> a bp:ParameterBinding ;
+    rdfs:label "Number of washes" ;
+    prov:wasDerivedFrom <https://example.org/biopaa/d6/S03/passage2> ;
+    bp:hasQuantityKind qk:Dimensionless ;
+    bp:hasValue <https://example.org/biopaa/d6/S03/wash_repetitions/quantity> .
+
+<https://example.org/biopaa/d6/S03/passage1> a bp:SourcePassage ;
+    rdfs:label "Staining protocol step 8 note and step 9; excerpt 1" ;
+    bp:exactQuote "negative control using the incubation buffer with no primary antibody"^^xsd:string ;
+    bp:partOfVersion <https://example.org/biopaa/d6/S03/document> ;
+    bp:sourceOffsetEnd "69"^^xsd:nonNegativeInteger ;
+    bp:sourceOffsetStart "0"^^xsd:nonNegativeInteger .
+
+<https://example.org/biopaa/d6/S03/passage2> a bp:SourcePassage ;
+    rdfs:label "Staining protocol step 8 note and step 9; excerpt 2" ;
+    bp:exactQuote "Wash 3 times with wash buffer for 5 minutes"^^xsd:string ;
+    bp:partOfVersion <https://example.org/biopaa/d6/S03/document> ;
+    bp:sourceOffsetEnd "113"^^xsd:nonNegativeInteger ;
+    bp:sourceOffsetStart "70"^^xsd:nonNegativeInteger .
+

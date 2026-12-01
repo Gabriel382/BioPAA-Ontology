@@ -1,5 +1,3 @@
-# D2 Coverage
+# D2-Coverage
 
-Literature coverage matrix.
-
-Status: reserved for implementation or migration; no results are claimed by this directory.
+Original D2 literature coverage workbook. The Concept register contains 70 conceptual requirements; Review queue groups decisions R01–R08. D3 corrects the P-Plan predicate spelling; this workbook is preserved unmodified.

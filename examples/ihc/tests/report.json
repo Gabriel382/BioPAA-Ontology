@@ -1,0 +1,271 @@
+{
+  "mode": "restricted D5 offline subset; not standards-conformant SHACL",
+  "profile_tests": [
+    {
+      "graph": "01_review_sequence",
+      "profile": "draft",
+      "expected": true,
+      "actual": true,
+      "pass_": true,
+      "findings": []
+    },
+    {
+      "graph": "01_review_sequence",
+      "profile": "ready",
+      "expected": false,
+      "actual": false,
+      "pass_": true,
+      "findings": [
+        "<https://example.org/biopaa/d6/S01/missing-conditions>: Unresolved fields must be adjudicated before expert review.",
+        "<https://example.org/biopaa/d6/S01/missing-primary>: Unresolved fields must be adjudicated before expert review."
+      ]
+    },
+    {
+      "graph": "02_review_quantity",
+      "profile": "draft",
+      "expected": true,
+      "actual": true,
+      "pass_": true,
+      "findings": []
+    },
+    {
+      "graph": "02_review_quantity",
+      "profile": "ready",
+      "expected": false,
+      "actual": false,
+      "pass_": true,
+      "findings": [
+        "<https://example.org/biopaa/d6/S02/unknown-ab>: Unresolved fields must be adjudicated before expert review."
+      ]
+    },
+    {
+      "graph": "03_vendor_context",
+      "profile": "draft",
+      "expected": true,
+      "actual": true,
+      "pass_": true,
+      "findings": []
+    },
+    {
+      "graph": "03_vendor_context",
+      "profile": "ready",
+      "expected": false,
+      "actual": false,
+      "pass_": true,
+      "findings": [
+        "<https://example.org/biopaa/d6/S03/control_unknown>: Unresolved fields must be adjudicated before expert review."
+      ]
+    },
+    {
+      "graph": "04_synthetic_baseline",
+      "profile": "draft",
+      "expected": true,
+      "actual": true,
+      "pass_": true,
+      "findings": []
+    },
+    {
+      "graph": "04_synthetic_baseline",
+      "profile": "ready",
+      "expected": true,
+      "actual": true,
+      "pass_": true,
+      "findings": []
+    },
+    {
+      "graph": "05_missing_unit",
+      "profile": "draft",
+      "expected": false,
+      "actual": false,
+      "pass_": true,
+      "findings": [
+        "<https://example.org/biopaa/d6/T01/mock_param/quantity> <http://qudt.org/schema/qudt/unit>: http://www.w3.org/ns/shacl#minCount"
+      ]
+    },
+    {
+      "graph": "05_missing_unit",
+      "profile": "ready",
+      "expected": false,
+      "actual": false,
+      "pass_": true,
+      "findings": [
+        "<https://example.org/biopaa/d6/T01/mock_param/quantity> <http://qudt.org/schema/qudt/unit>: http://www.w3.org/ns/shacl#minCount"
+      ]
+    },
+    {
+      "graph": "06_missing_value",
+      "profile": "draft",
+      "expected": true,
+      "actual": true,
+      "pass_": true,
+      "findings": []
+    },
+    {
+      "graph": "06_missing_value",
+      "profile": "ready",
+      "expected": false,
+      "actual": false,
+      "pass_": true,
+      "findings": [
+        "<https://example.org/biopaa/d6/T01/mock_param>: Parameter requires numeric value or explicit dilution before expert review.",
+        "<https://example.org/biopaa/d6/T01/unresolved>: Unresolved fields must be adjudicated before expert review."
+      ]
+    },
+    {
+      "graph": "07_cycle",
+      "profile": "draft",
+      "expected": false,
+      "actual": false,
+      "pass_": true,
+      "findings": [
+        "<https://example.org/biopaa/d6/T01/step3>: Direct precedence must not contain a cycle; use explicit bounded control flow for loops.",
+        "<https://example.org/biopaa/d6/T01/step1>: Direct precedence must not contain a cycle; use explicit bounded control flow for loops.",
+        "<https://example.org/biopaa/d6/T01/step2>: Direct precedence must not contain a cycle; use explicit bounded control flow for loops."
+      ]
+    },
+    {
+      "graph": "07_cycle",
+      "profile": "ready",
+      "expected": false,
+      "actual": false,
+      "pass_": true,
+      "findings": [
+        "<https://example.org/biopaa/d6/T01/step3>: Direct precedence must not contain a cycle; use explicit bounded control flow for loops.",
+        "<https://example.org/biopaa/d6/T01/step1>: Direct precedence must not contain a cycle; use explicit bounded control flow for loops.",
+        "<https://example.org/biopaa/d6/T01/step2>: Direct precedence must not contain a cycle; use explicit bounded control flow for loops."
+      ]
+    },
+    {
+      "graph": "08_missing_provenance",
+      "profile": "draft",
+      "expected": false,
+      "actual": false,
+      "pass_": true,
+      "findings": [
+        "<https://example.org/biopaa/d6/T01/rec>: Claim must link to an exact source passage."
+      ]
+    },
+    {
+      "graph": "08_missing_provenance",
+      "profile": "ready",
+      "expected": false,
+      "actual": false,
+      "pass_": true,
+      "findings": [
+        "<https://example.org/biopaa/d6/T01/rec>: Claim must link to an exact source passage."
+      ]
+    },
+    {
+      "graph": "09_revised_plan",
+      "profile": "draft",
+      "expected": true,
+      "actual": true,
+      "pass_": true,
+      "findings": []
+    },
+    {
+      "graph": "09_revised_plan",
+      "profile": "ready",
+      "expected": true,
+      "actual": true,
+      "pass_": true,
+      "findings": []
+    },
+    {
+      "graph": "10_repair_record",
+      "profile": "draft",
+      "expected": true,
+      "actual": true,
+      "pass_": true,
+      "findings": []
+    },
+    {
+      "graph": "10_repair_record",
+      "profile": "ready",
+      "expected": true,
+      "actual": true,
+      "pass_": true,
+      "findings": []
+    },
+    {
+      "graph": "11_wrong_scope",
+      "profile": "draft",
+      "expected": false,
+      "actual": false,
+      "pass_": true,
+      "findings": [
+        "<https://example.org/biopaa/d6/R01/candidate>: Repair must target a scope containing elements of the base plan (V1 step/plan/parameter/binding scope)."
+      ]
+    },
+    {
+      "graph": "11_wrong_scope",
+      "profile": "ready",
+      "expected": false,
+      "actual": false,
+      "pass_": true,
+      "findings": [
+        "<https://example.org/biopaa/d6/R01/candidate>: Repair must target a scope containing elements of the base plan (V1 step/plan/parameter/binding scope)."
+      ]
+    },
+    {
+      "graph": "12_simulated_execution",
+      "profile": "draft",
+      "expected": true,
+      "actual": true,
+      "pass_": true,
+      "findings": []
+    },
+    {
+      "graph": "12_simulated_execution",
+      "profile": "ready",
+      "expected": true,
+      "actual": true,
+      "pass_": true,
+      "findings": []
+    },
+    {
+      "graph": "13_corrected_unit",
+      "profile": "draft",
+      "expected": true,
+      "actual": true,
+      "pass_": true,
+      "findings": []
+    },
+    {
+      "graph": "13_corrected_unit",
+      "profile": "ready",
+      "expected": true,
+      "actual": true,
+      "pass_": true,
+      "findings": []
+    }
+  ],
+  "passed": 26,
+  "total": 26,
+  "source_passages_offset_verified": 7,
+  "patch_exact_delta": {
+    "removed": 1,
+    "added": 1,
+    "revision_matches": true,
+    "nonedited_triples_preserved": true
+  },
+  "unit_repair_exact_delta": {
+    "added": 1,
+    "removed": 0,
+    "restores_baseline": true,
+    "revision_matches": true
+  },
+  "cq_smoke_test_rows": {
+    "CQ01": 7,
+    "CQ02": 4,
+    "CQ03": 3,
+    "CQ05": 4,
+    "CQ09": 6,
+    "CQ10": 2,
+    "CQ13": 3,
+    "CQ16": 1,
+    "CQ17": 1
+  },
+  "owl_reasoner": "not executed",
+  "biological_validation": "not performed"
+}

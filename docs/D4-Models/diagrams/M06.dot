@@ -1,0 +1,38 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad="0.13", nodesep="0.32", ranksep="0.76", splines=polyline, outputorder=edgesfirst];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin="0.15,0.11", penwidth=1.2];
+edge [fontname="DejaVu Sans", fontsize=10, color="#657586", fontcolor="#33465A", arrowsize=0.7, penwidth=1.05];
+rec [label="ExperimentalRecommendation\nC037, C038", fillcolor="#E1F2EE", color="#18766B"];
+param [label="ParameterBinding (M03)", fillcolor="#F0F1F4", color="#737B8B"];
+context [label="ExperimentalContext (M05)", fillcolor="#F0F1F4", color="#737B8B"];
+claim [label="ScientificAssertion\nC042, C047", fillcolor="#E1F2EE", color="#18766B"];
+conflict [label="ConflictAssessment\nC039", fillcolor="#E1F2EE", color="#18766B"];
+evidence [label="EvidenceRecord\nC041", fillcolor="#E1F2EE", color="#18766B"];
+eco [label="ECO evidence type", fillcolor="#E8EFF8", color="#47688D"];
+passage [label="SourcePassage\nC040", fillcolor="#E1F2EE", color="#18766B"];
+selector [label="OA Selector", fillcolor="#E8EFF8", color="#47688D"];
+doc [label="VersionedSourceDocument", fillcolor="#E1F2EE", color="#18766B"];
+candidate [label="ExtractionCandidate\nC043", fillcolor="#E1F2EE", color="#18766B"];
+activity [label="Extraction / Inference\nActivity\nC048", fillcolor="#E8EFF8", color="#47688D"];
+agent [label="prov:Agent", fillcolor="#E8EFF8", color="#47688D"];
+unknown [label="UnresolvedField\nC044, C045, C046", fillcolor="#E1F2EE", color="#18766B"];
+ref [label="Parameter / Entity\nreference", fillcolor="#F0F1F4", color="#737B8B"];
+status [label="UnknownKind /\nReviewStatus", fillcolor="#FFF1D8", color="#AA792B"];
+rec -> param [label="recommends"];
+rec -> context [label="appliesIn"];
+rec -> claim [label="supportedBy"];
+conflict -> rec [label="compares"];
+conflict -> context [label="inContext"];
+claim -> evidence [label="hasEvidence"];
+evidence -> eco [label="hasEvidenceType"];
+claim -> passage [label="prov:wasDerivedFrom", style=dashed];
+passage -> doc [label="partOfVersion"];
+passage -> selector [label="hasSelector"];
+candidate -> claim [label="candidateAssertion"];
+candidate -> activity [label="prov:wasGeneratedBy", style=dashed];
+activity -> passage [label="prov:used", style=dashed];
+activity -> agent [label="prov:wasAssociatedWith", style=dashed];
+unknown -> ref [label="about"];
+unknown -> status [label="hasStatus"];
+candidate -> unknown [label="hasUnresolvedField"];
+}

@@ -1,5 +1,3 @@
-# D7 Decisions
+# D7-Decisions
 
-Consolidated expert decision register.
-
-Status: reserved for implementation or migration; no results are claimed by this directory.
+Original consolidated expert review packet in PDF and editable DOCX. Respond with A, B or D for each R01–R08 decision; blank means pending. The BioPAA team implements and validates changes.

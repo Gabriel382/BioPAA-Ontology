@@ -1,0 +1,2 @@
+negative control using the incubation buffer with no primary antibody
+Wash 3 times with wash buffer for 5 minutes

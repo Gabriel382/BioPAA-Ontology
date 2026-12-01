@@ -1,0 +1,33 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad="0.13", nodesep="0.32", ranksep="0.76", splines=polyline, outputorder=edgesfirst];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin="0.15,0.11", penwidth=1.2];
+edge [fontname="DejaVu Sans", fontsize=10, color="#657586", fontcolor="#33465A", arrowsize=0.7, penwidth=1.05];
+step [label="StepSpec (M01)", fillcolor="#F0F1F4", color="#737B8B"];
+binding [label="MaterialBinding (M02)", fillcolor="#F0F1F4", color="#737B8B"];
+param [label="ParameterBinding\nC016", fillcolor="#E1F2EE", color="#18766B"];
+value [label="qudt:QuantityValue\nC011", fillcolor="#E8EFF8", color="#47688D"];
+unit [label="qudt:Unit", fillcolor="#E8EFF8", color="#47688D"];
+kind [label="QuantityKind", fillcolor="#E8EFF8", color="#47688D"];
+numeric [label="Numeric literal", fillcolor="#FFF1D8", color="#AA792B"];
+ratio [label="DilutionSpecification\nC012", fillcolor="#E1F2EE", color="#18766B"];
+basis [label="RatioBasis / Convention", fillcolor="#FFF1D8", color="#AA792B"];
+condition [label="PhysicalCondition\nC015", fillcolor="#E1F2EE", color="#18766B"];
+duration [label="time:Duration\nC013", fillcolor="#E8EFF8", color="#47688D"];
+transfer [label="TransferSpec", fillcolor="#E1F2EE", color="#18766B"];
+container [label="ContainerRef\nC014", fillcolor="#E1F2EE", color="#18766B"];
+step -> param [label="hasParameter"];
+param -> binding [label="forBinding"];
+param -> value [label="hasValue"];
+value -> unit [label="qudt:unit"];
+value -> numeric [label="qudt:numericValue"];
+param -> kind [label="hasQuantityKind"];
+param -> ratio [label="hasDilution"];
+ratio -> basis [label="hasBasis"];
+ratio -> value [label="targetVolume"];
+step -> condition [label="hasCondition"];
+condition -> value [label="hasValue"];
+step -> duration [label="intendedDuration"];
+transfer -> container [label="sourceContainer"];
+transfer -> container [label="destinationContainer"];
+transfer -> step [label="describesStep"];
+}

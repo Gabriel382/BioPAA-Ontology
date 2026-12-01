@@ -1,0 +1,33 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad="0.13", nodesep="0.32", ranksep="0.76", splines=polyline, outputorder=edgesfirst];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin="0.15,0.11", penwidth=1.2];
+edge [fontname="DejaVu Sans", fontsize=10, color="#657586", fontcolor="#33465A", arrowsize=0.7, penwidth=1.05];
+step [label="StepSpec (M01)", fillcolor="#F0F1F4", color="#737B8B"];
+next [label="Successor StepSpec (M01)", fillcolor="#F0F1F4", color="#737B8B"];
+flow [label="ControlFlow / Guard\nC017", fillcolor="#E1F2EE", color="#18766B"];
+var [label="Variable / IO binding\nC024", fillcolor="#E1F2EE", color="#18766B"];
+dep [label="ExperimentalDependency\nC023", fillcolor="#E1F2EE", color="#18766B"];
+transition [label="StateTransition\nC020", fillcolor="#E1F2EE", color="#18766B"];
+state [label="StateDescription\nC018", fillcolor="#E1F2EE", color="#18766B"];
+expected [label="ExpectedState\nC019", fillcolor="#E1F2EE", color="#18766B"];
+pre [label="PreconditionExpression\nC021", fillcolor="#E1F2EE", color="#18766B"];
+effect [label="EffectExpression\nC022", fillcolor="#E1F2EE", color="#18766B"];
+material [label="MaterialRef (M02)", fillcolor="#F0F1F4", color="#737B8B"];
+step -> next [label="directlyPrecedes"];
+flow -> step [label="sourceStep"];
+flow -> next [label="targetStep"];
+step -> var [label="hasOutputVar"];
+next -> var [label="hasInputVar"];
+dep -> step [label="producer"];
+dep -> next [label="consumer"];
+dep -> var [label="viaVariable"];
+step -> transition [label="describesTransition"];
+transition -> state [label="requiresState"];
+transition -> expected [label="expectsState"];
+expected -> state [label="is-a", arrowhead=empty, color="#18766B"];
+step -> pre [label="hasPrecondition"];
+step -> effect [label="hasEffect"];
+pre -> state [label="describesRequiredState"];
+effect -> expected [label="describesExpectedState"];
+state -> material [label="describes"];
+}

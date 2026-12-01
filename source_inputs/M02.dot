@@ -1,0 +1,27 @@
+digraph G {
+graph [rankdir=LR, bgcolor="transparent", pad="0.13", nodesep="0.32", ranksep="0.76", splines=polyline, outputorder=edgesfirst];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin="0.15,0.11", penwidth=1.2];
+edge [fontname="DejaVu Sans", fontsize=10, color="#657586", fontcolor="#33465A", arrowsize=0.7, penwidth=1.05];
+step [label="StepSpec (M01)", fillcolor="#F0F1F4", color="#737B8B"];
+binding [label="MaterialBinding\nC009", fillcolor="#E1F2EE", color="#18766B"];
+material [label="BiologicalTypeRef\nC005", fillcolor="#E1F2EE", color="#18766B"];
+reagent [label="Chemical / ReagentTypeRef\nC006", fillcolor="#E1F2EE", color="#18766B"];
+equip [label="Equipment /\nContainerTypeRef\nC007", fillcolor="#E1F2EE", color="#18766B"];
+role [label="RoleType\nC008", fillcolor="#E8EFF8", color="#47688D"];
+quality [label="MaterialQuality\nC010", fillcolor="#E8EFF8", color="#47688D"];
+item [label="PhysicalItem", fillcolor="#E8EFF8", color="#47688D"];
+product [label="ProductRecord", fillcolor="#E1F2EE", color="#18766B"];
+lot [label="LotRecord", fillcolor="#E1F2EE", color="#18766B"];
+ref [label="CanonicalTypeRef", fillcolor="#E1F2EE", color="#18766B"];
+step -> binding [label="hasBinding"];
+binding -> item [label="bindsItem"];
+binding -> role [label="hasRoleType"];
+binding -> ref [label="bindsType"];
+item -> ref [label="hasCanonicalTypeRef"];
+item -> product [label="hasProductRecord"];
+item -> lot [label="hasLotRecord"];
+item -> quality [label="hasQuality"];
+material -> ref [label="is-a", arrowhead=empty, color="#18766B"];
+reagent -> ref [label="is-a", arrowhead=empty, color="#18766B"];
+equip -> ref [label="is-a", arrowhead=empty, color="#18766B"];
+}

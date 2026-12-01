@@ -1,0 +1,193 @@
+@prefix bp: <https://example.org/biopaa/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+bp:Compatible a owl:NamedIndividual,
+        bp:AssessmentKind ;
+    rdfs:label "Compatible" .
+
+bp:ExperimentalContext a owl:Class ;
+    rdfs:label "Experimental Context"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ExperimentalContext. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> ;
+    bp:competencyQuestionID "CQ11",
+        "CQ13" ;
+    bp:conceptID "C025" ;
+    bp:patternID "P07" ;
+    bp:requirementID "FR05",
+        "FR07" .
+
+bp:Hard a owl:NamedIndividual,
+        bp:RequirementModality ;
+    rdfs:label "Hard" .
+
+bp:Incompatible a owl:NamedIndividual,
+        bp:AssessmentKind ;
+    rdfs:label "Incompatible" .
+
+bp:OptimizationObjective a owl:Class ;
+    rdfs:label "Optimization Objective"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): OptimizationObjective. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> ;
+    bp:competencyQuestionID "CQ13",
+        "CQ22" ;
+    bp:conceptID "C034" ;
+    bp:patternID "P09" ;
+    bp:requirementID "FR07",
+        "FR12" .
+
+bp:Soft a owl:NamedIndividual,
+        bp:RequirementModality ;
+    rdfs:label "Soft" .
+
+bp:Substitution a owl:NamedIndividual,
+        bp:AssessmentKind ;
+    rdfs:label "Substitution" .
+
+bp:appliesTo a owl:ObjectProperty ;
+    rdfs:label "applies To"@en .
+
+bp:candidateVersion a owl:ObjectProperty ;
+    rdfs:label "candidate Version"@en ;
+    rdfs:domain bp:ProtocolAlternative ;
+    rdfs:range bp:PlanVersion .
+
+bp:expressionText a owl:DatatypeProperty ;
+    rdfs:label "expression Text"@en ;
+    rdfs:range xsd:string .
+
+bp:hasAssessmentKind a owl:ObjectProperty ;
+    rdfs:label "has Assessment Kind"@en ;
+    rdfs:domain bp:QualifiedAssessment ;
+    rdfs:range bp:AssessmentKind .
+
+bp:hasEvidence a owl:ObjectProperty ;
+    rdfs:label "has Evidence"@en .
+
+bp:hasExpression a owl:ObjectProperty ;
+    rdfs:label "has Expression"@en ;
+    rdfs:domain bp:ApplicabilityCondition ;
+    rdfs:range bp:ConditionExpression .
+
+bp:hasModality a owl:ObjectProperty ;
+    rdfs:label "has Modality"@en ;
+    rdfs:domain bp:Requirement ;
+    rdfs:range bp:RequirementModality .
+
+bp:hasRequirement a owl:ObjectProperty ;
+    rdfs:label "has Requirement"@en ;
+    rdfs:domain bp:PlanVersion ;
+    rdfs:range bp:Requirement .
+
+bp:inContext a owl:ObjectProperty ;
+    rdfs:label "in Context"@en .
+
+bp:object a owl:ObjectProperty ;
+    rdfs:label "object"@en .
+
+bp:priority a owl:DatatypeProperty ;
+    rdfs:label "priority"@en ;
+    rdfs:range xsd:integer .
+
+bp:proposesAlternative a owl:ObjectProperty ;
+    rdfs:label "proposes Alternative"@en ;
+    rdfs:domain bp:AdaptationRequest ;
+    rdfs:range bp:ProtocolAlternative .
+
+bp:subject a owl:ObjectProperty ;
+    rdfs:label "subject"@en .
+
+bp:usesResourceObservation a owl:ObjectProperty ;
+    rdfs:label "uses Resource Observation"@en ;
+    rdfs:domain bp:Requirement ;
+    rdfs:range bp:ResourceObservation .
+
+bp:yields a owl:ObjectProperty ;
+    rdfs:label "yields"@en ;
+    rdfs:domain bp:AdaptationRequest ;
+    rdfs:range bp:Requirement .
+
+bp:ApplicabilityCondition a owl:Class ;
+    rdfs:label "Applicability Condition"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ApplicabilityCondition. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> ;
+    bp:competencyQuestionID "CQ11" ;
+    bp:conceptID "C026" ;
+    bp:patternID "P07" ;
+    bp:requirementID "FR05",
+        "FR07" .
+
+bp:ConditionExpression a owl:Class ;
+    rdfs:label "Condition Expression"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> .
+
+bp:QualifiedAssessment a owl:Class ;
+    rdfs:label "Qualified Assessment"@en ;
+    rdfs:comment "Contextual assessment of compatibility, incompatibility or substitution, not an unconditional relationship."@en,
+        "Local representation of D2 requirement(s): ExperimentalCompatibility; ExperimentalIncompatibility; ConditionalSubstitution. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> ;
+    bp:competencyQuestionID "CQ11",
+        "CQ14",
+        "CQ16",
+        "CQ17" ;
+    bp:conceptID "C027",
+        "C028",
+        "C029" ;
+    bp:patternID "P08" ;
+    bp:requirementID "FR05",
+        "FR07",
+        "FR09" .
+
+bp:ResourceObservation a owl:Class ;
+    rdfs:label "Resource Observation"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> .
+
+bp:AdaptationRequest a owl:Class ;
+    rdfs:label "Adaptation Request"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): AdaptationRequest. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> ;
+    bp:competencyQuestionID "CQ13",
+        "CQ16" ;
+    bp:conceptID "C035" ;
+    bp:patternID "P09" ;
+    bp:requirementID "FR07",
+        "FR09" .
+
+bp:ProtocolAlternative a owl:Class ;
+    rdfs:label "Protocol Alternative"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ProtocolAlternative. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> ;
+    bp:competencyQuestionID "CQ17",
+        "CQ18" ;
+    bp:conceptID "C036" ;
+    bp:patternID "P09" ;
+    bp:requirementID "FR07",
+        "FR09" .
+
+bp:RequirementModality a owl:Class ;
+    rdfs:label "Requirement Modality"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> .
+
+bp:AssessmentKind a owl:Class ;
+    rdfs:label "Assessment Kind"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> .
+
+bp:Requirement a owl:Class ;
+    rdfs:label "Requirement"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ExperimentalRequirement; UserConstraint; UserPreference; ResourceConstraint. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M05> ;
+    bp:competencyQuestionID "CQ13",
+        "CQ14" ;
+    bp:conceptID "C030",
+        "C031",
+        "C032",
+        "C033" ;
+    bp:patternID "P09" ;
+    bp:requirementID "FR07" .
+
+<https://example.org/biopaa/ontology/M05> a owl:Ontology ;
+    rdfs:label "BioPAA M05 — Constraints & Resources"@en ;
+    owl:versionIRI <https://example.org/biopaa/ontology/0.1.0/M05> ;
+    owl:versionInfo "0.1.0 experimental" .
+

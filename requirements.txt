@@ -1,2 +1,1 @@
-# No runtime dependencies required by this starter.
-# Add and pin dependencies once an implementation is selected.
+rdflib==7.5.0

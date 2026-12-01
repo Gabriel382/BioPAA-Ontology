@@ -1,0 +1,13 @@
+{
+  "base_sha256": "3198fc4112bbb0c8b7d3a6bf3b374a1be9719a64d99293640bd405cedfcb1741",
+  "remove": [],
+  "add": [
+    [
+      "<https://example.org/biopaa/d6/T01/mock_param/quantity>",
+      "<http://qudt.org/schema/qudt/unit>",
+      "<http://qudt.org/vocab/unit/UNITLESS>"
+    ]
+  ],
+  "scope_parameter": "https://example.org/biopaa/d6/T01/mock_param",
+  "note": "Repair synthetic missing-unit defect using known fixture ground truth; not inference from a real protocol."
+}

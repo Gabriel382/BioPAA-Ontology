@@ -1,0 +1,268 @@
+@prefix bp: <https://example.org/biopaa/ontology#> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+bp:Ambiguous a owl:NamedIndividual,
+        bp:FieldStatus ;
+    rdfs:label "Ambiguous" .
+
+bp:Curated a owl:NamedIndividual,
+        bp:AssertionOrigin ;
+    rdfs:label "Curated" .
+
+bp:Extracted a owl:NamedIndividual,
+        bp:AssertionOrigin ;
+    rdfs:label "Extracted" .
+
+bp:InferenceActivity a owl:Class ;
+    rdfs:label "Inference Activity"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> ;
+    rdfs:subClassOf bp:ExtractionActivity .
+
+bp:Inferred a owl:NamedIndividual,
+        bp:AssertionOrigin ;
+    rdfs:label "Inferred" .
+
+bp:Missing a owl:NamedIndividual,
+        bp:FieldStatus ;
+    rdfs:label "Missing" .
+
+bp:NotApplicable a owl:NamedIndividual,
+        bp:FieldStatus ;
+    rdfs:label "NotApplicable" .
+
+bp:Unresolved a owl:NamedIndividual,
+        bp:FieldStatus ;
+    rdfs:label "Unresolved" .
+
+bp:about a owl:ObjectProperty ;
+    rdfs:label "about"@en .
+
+bp:appliesIn a owl:ObjectProperty ;
+    rdfs:label "applies In"@en ;
+    rdfs:domain bp:ExperimentalRecommendation ;
+    rdfs:range bp:ExperimentalContext .
+
+bp:candidateAssertion a owl:ObjectProperty ;
+    rdfs:label "candidate Assertion"@en ;
+    rdfs:domain bp:ExtractionCandidate ;
+    rdfs:range bp:ScientificAssertion .
+
+bp:compares a owl:ObjectProperty ;
+    rdfs:label "compares"@en ;
+    rdfs:domain bp:ConflictAssessment ;
+    rdfs:range bp:ExperimentalRecommendation .
+
+bp:confidence a owl:DatatypeProperty ;
+    rdfs:label "confidence"@en ;
+    rdfs:range xsd:decimal .
+
+bp:exactQuote a owl:DatatypeProperty ;
+    rdfs:label "exact Quote"@en ;
+    rdfs:range xsd:string .
+
+bp:hasEvidenceType a owl:ObjectProperty ;
+    rdfs:label "has Evidence Type"@en ;
+    rdfs:domain bp:EvidenceRecord ;
+    rdfs:range bp:EvidenceTypeRef .
+
+bp:hasMappingCandidate a owl:ObjectProperty ;
+    rdfs:label "has Mapping Candidate"@en ;
+    rdfs:domain bp:ExtractionCandidate ;
+    rdfs:range bp:MappingCandidate .
+
+bp:hasMention a owl:ObjectProperty ;
+    rdfs:label "has Mention"@en ;
+    rdfs:domain bp:ExtractionCandidate ;
+    rdfs:range bp:SourceMention .
+
+bp:hasOrigin a owl:ObjectProperty ;
+    rdfs:label "has Origin"@en ;
+    rdfs:domain bp:ScientificAssertion ;
+    rdfs:range bp:AssertionOrigin .
+
+bp:hasReviewStatus a owl:ObjectProperty ;
+    rdfs:label "has Review Status"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( bp:ExtractionCandidate bp:ValidationFinding ) ] ;
+    rdfs:range bp:ReviewStatus .
+
+bp:hasSelector a owl:ObjectProperty ;
+    rdfs:label "has Selector"@en ;
+    rdfs:domain bp:SourcePassage ;
+    rdfs:range oa:Selector .
+
+bp:hasStatus a owl:ObjectProperty ;
+    rdfs:label "has Status"@en ;
+    rdfs:domain bp:UnresolvedField ;
+    rdfs:range bp:FieldStatus .
+
+bp:hasUnresolvedField a owl:ObjectProperty ;
+    rdfs:label "has Unresolved Field"@en ;
+    rdfs:domain bp:ExtractionCandidate ;
+    rdfs:range bp:UnresolvedField .
+
+bp:inPassage a owl:ObjectProperty ;
+    rdfs:label "in Passage"@en ;
+    rdfs:domain bp:SourceMention ;
+    rdfs:range bp:SourcePassage .
+
+bp:mapsTo a owl:ObjectProperty ;
+    rdfs:label "maps To"@en ;
+    rdfs:domain bp:MappingCandidate ;
+    rdfs:range bp:CanonicalTypeRef .
+
+bp:partOfVersion a owl:ObjectProperty ;
+    rdfs:label "part Of Version"@en ;
+    rdfs:domain bp:SourcePassage ;
+    rdfs:range bp:VersionedSourceDocument .
+
+bp:sourceOffsetEnd a owl:DatatypeProperty ;
+    rdfs:label "source Offset End"@en ;
+    rdfs:range xsd:nonNegativeInteger .
+
+bp:sourceOffsetStart a owl:DatatypeProperty ;
+    rdfs:label "source Offset Start"@en ;
+    rdfs:range xsd:nonNegativeInteger .
+
+bp:supportedBy a owl:ObjectProperty ;
+    rdfs:label "supported By"@en ;
+    rdfs:domain bp:ExperimentalRecommendation ;
+    rdfs:range bp:ScientificAssertion .
+
+bp:supportsRecommendation a owl:ObjectProperty ;
+    rdfs:label "supports Recommendation"@en ;
+    rdfs:domain bp:ParameterBinding ;
+    rdfs:range bp:ExperimentalRecommendation ;
+    owl:inverseOf bp:recommends .
+
+bp:ConflictAssessment a owl:Class ;
+    rdfs:label "Conflict Assessment"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ConflictingRecommendation. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> ;
+    bp:competencyQuestionID "CQ11" ;
+    bp:conceptID "C039" ;
+    bp:patternID "P08" ;
+    bp:requirementID "FR05" .
+
+bp:EvidenceRecord a owl:Class ;
+    rdfs:label "Evidence Record"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Scientific evidence and evidence type. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> ;
+    bp:competencyQuestionID "CQ10",
+        "CQ11" ;
+    bp:conceptID "C041" ;
+    bp:patternID "P10" ;
+    bp:requirementID "FR05" .
+
+bp:EvidenceTypeRef a owl:Class ;
+    rdfs:label "Evidence Type Ref"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> .
+
+bp:ExtractionActivity a owl:Class ;
+    rdfs:label "Extraction Activity"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Agent / extraction / approval provenance. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> ;
+    rdfs:subClassOf prov:Activity ;
+    bp:competencyQuestionID "CQ12",
+        "CQ19" ;
+    bp:conceptID "C048" ;
+    bp:patternID "P11" ;
+    bp:requirementID "FR06",
+        "FR10" .
+
+bp:VersionedSourceDocument a owl:Class ;
+    rdfs:label "Versioned Source Document"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> ;
+    rdfs:subClassOf prov:Entity .
+
+bp:recommends a owl:ObjectProperty ;
+    rdfs:label "recommends"@en ;
+    rdfs:domain bp:ExperimentalRecommendation ;
+    rdfs:range bp:ParameterBinding .
+
+bp:MappingCandidate a owl:Class ;
+    rdfs:label "Mapping Candidate"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> .
+
+bp:SourceMention a owl:Class ;
+    rdfs:label "Source Mention"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> .
+
+bp:UnresolvedField a owl:Class ;
+    rdfs:label "Unresolved Field"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): UnresolvedParameter; UnresolvedReference; KnowledgeGap. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> ;
+    bp:competencyQuestionID "CQ04",
+        "CQ07",
+        "CQ12" ;
+    bp:conceptID "C044",
+        "C045",
+        "C046" ;
+    bp:patternID "P11" ;
+    bp:requirementID "FR06",
+        "FR08" .
+
+bp:ScientificAssertion a owl:Class ;
+    rdfs:label "Scientific Assertion"@en ;
+    rdfs:comment "A claim record whose origin and supporting evidence can be tracked independently of its truth."@en,
+        "Local representation of D2 requirement(s): ExtractedExperimentalAssertion; InferredExperimentalAssertion. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> ;
+    rdfs:subClassOf prov:Entity ;
+    bp:competencyQuestionID "CQ12" ;
+    bp:conceptID "C042",
+        "C047" ;
+    bp:patternID "P11" ;
+    bp:requirementID "FR06" .
+
+bp:SourcePassage a owl:Class ;
+    rdfs:label "Source Passage"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): Source document and passage. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> ;
+    rdfs:subClassOf prov:Entity ;
+    bp:competencyQuestionID "CQ10",
+        "CQ12" ;
+    bp:conceptID "C040" ;
+    bp:patternID "P10" ;
+    bp:requirementID "FR05",
+        "FR06" .
+
+bp:AssertionOrigin a owl:Class ;
+    rdfs:label "Assertion Origin"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> .
+
+bp:ExperimentalRecommendation a owl:Class ;
+    rdfs:label "Experimental Recommendation"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ExperimentalRecommendation; ParameterRecommendation. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> ;
+    bp:competencyQuestionID "CQ05",
+        "CQ10",
+        "CQ11" ;
+    bp:conceptID "C037",
+        "C038" ;
+    bp:patternID "P07" ;
+    bp:requirementID "FR05" .
+
+bp:ExtractionCandidate a owl:Class ;
+    rdfs:label "Extraction Candidate"@en ;
+    rdfs:comment "Local representation of D2 requirement(s): ExtractionCandidate. See metadata/traceability.csv for scope."@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> ;
+    bp:competencyQuestionID "CQ07",
+        "CQ12" ;
+    bp:conceptID "C043" ;
+    bp:patternID "P11" ;
+    bp:requirementID "FR06" .
+
+bp:FieldStatus a owl:Class ;
+    rdfs:label "Field Status"@en ;
+    rdfs:isDefinedBy <https://example.org/biopaa/ontology/M06> .
+
+<https://example.org/biopaa/ontology/M06> a owl:Ontology ;
+    rdfs:label "BioPAA M06 — Evidence & Provenance"@en ;
+    owl:versionIRI <https://example.org/biopaa/ontology/0.1.0/M06> ;
+    owl:versionInfo "0.1.0 experimental" .
+

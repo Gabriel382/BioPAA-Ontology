@@ -1,0 +1,6 @@
+cff-version: 1.2.0
+message: "Please cite the versioned research artifact once an approved citation is available."
+title: "BioPAA-Ontology"
+authors:
+  - name: "BioPAA project"
+version: "0.1.0-dev"

@@ -1,0 +1,11 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.ttl text eol=lf
+*.owl text eol=lf
+*.rq text eol=lf
+
+# Selected binary or large artifacts. Install Git LFS before staging.
+docs/**/*.pdf filter=lfs diff=lfs merge=lfs -text
+docs/**/*.docx filter=lfs diff=lfs merge=lfs -text
+docs/**/*.xlsx filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,41 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets/
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+# JavaScript / build
+node_modules/
+dist/
+build/
+.cache/
+# Editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+# Restricted or generated data
+/data/raw/
+/data/private/
+/datasets/raw/
+/datasets/private/
+/outputs/
+/logs/
+/checkpoints/
+/runs/
+*.sqlite
+*.sqlite3
+*.db
